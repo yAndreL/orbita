@@ -78,14 +78,14 @@
 @media (max-width: 760px) {
   .hero { height: 560vh; }
   .arte--zuzu { left: -14%; top: 22%; width: 46vw; }
-  .arte--planeta { left: 2%; top: 9%; width: 26vw; }
+  .arte--planeta { left: 2%; top: 15%; width: 24vw; }
   .arte--flor1 { left: 4%; bottom: 4%; width: 16vw; }
   .arte--flor2 { display: none; }
-  .arte--tito { right: 22%; top: 11%; width: 20vw; }
-  .arte--escotilha { right: 2%; top: 13%; width: 15vw; }
+  .arte--tito { right: 3%; top: 15%; width: 21vw; }
+  .arte--escotilha { display: none; }
   .arte--flor3 { right: -4%; top: 52%; width: 15vw; }
   .arte--fruta { right: -4%; bottom: 13%; width: 32vw; }
   .hero__pilula { min-width: 8.5em; font-size: 1rem; }
   .cartao { width: 74vw; left: 13vw; min-height: 300px; top: 12%; }
-  .hero__arco { width: 340%; top: 10%; }
+  .hero__arco { width: 300%; max-width: none; top: 12%; }
 }

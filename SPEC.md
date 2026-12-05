@@ -75,3 +75,11 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
 ## 8. Onde achar
 - O formulário pede cidade e e-mail. Sem cidade ou com e-mail inválido, mostra o erro junto do campo e não confirma.
 - Válido: mostra a confirmação na própria tela, dizendo que nesta demonstração nada é enviado.
+
+## 9. Celular (telas até 760 px de largura)
+- Nenhum elemento empurra a página para os lados (sem rolagem horizontal).
+- A lata do hero cabe na largura com folga: altura até 48% da tela e nunca mais que 1,1× a largura. Não encosta no Zuzu nem no Tito.
+- As ilustrações do hero não ficam atrás do menu; a escotilha some no celular.
+- Os cards da descida só entram na tela quando chega a vez deles (nenhum aparece na borda no hero parado).
+- Na etapa dos cards, a lata continua visível embaixo deles: a tampa e o topo do rótulo aparecem entre 60% e 100% da altura da tela.
+- A frase em arco "Gás que sobe até a Lua" passa com letra grande (~70 px). "Você beberia todo dia?" vira dois arcos, com letra de pelo menos 34 px.
