@@ -1,13 +1,6 @@
-.abertura { overflow: visible; will-change: transform; }
-.abertura__ceu { position: absolute; inset: 0; overflow: hidden; }
-.abertura__estrelas { position: absolute; left: 0; right: 0; top: 0; height: 100%; will-change: transform; }
-.abertura__estrelas + .abertura__estrelas { top: -100%; }
-.abertura__estrelas svg { position: absolute; fill: var(--estrela); }
-.abertura__voo { position: absolute; left: 50%; top: 0; width: 0; height: 0; will-change: transform; }
-.abertura__foguete { position: absolute; left: 0; top: 0; width: clamp(72px, 8vw, 104px); max-width: none; height: auto; overflow: visible; translate: -50% -50%; }
-.abertura__chama { transform-box: fill-box; transform-origin: 50% 0; }
-.abertura__fumacas { position: absolute; left: 0; top: 0; }
-.abertura__fumacas i { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--creme); will-change: transform, opacity; }
-.abertura__legenda { position: absolute; left: 0; right: 0; bottom: 7vh; text-align: center; font: 600 clamp(1rem, .9rem + .4vw, 1.25rem)/1.2 var(--fonte-texto); }
-.abertura__pct { display: inline-block; min-width: 3.2em; text-align: left; font-variant-numeric: tabular-nums; color: var(--estrela); }
-.abertura__fumaca { position: absolute; left: 0; top: 100%; width: 100%; height: clamp(60px, 10vw, 140px); margin-top: -1px; }
+.abertura { display: grid; align-items: center; padding: 0 var(--margem); will-change: transform; }
+.abertura__frase { font: 300 clamp(3rem, 1.4rem + 7.6vw, 9rem)/.92 var(--fonte-titulo); text-transform: uppercase; letter-spacing: -.045em; max-width: 12ch; margin-left: clamp(0rem, 6vw, 8rem); }
+.abertura__frase span { display: inline-block; white-space: pre; opacity: 0; }
+.abertura__frase span.vista { opacity: 1; }
+.abertura__curva { position: absolute; left: 0; top: 100%; width: 100%; height: clamp(50px, 9vw, 120px); margin-top: -1px; }
+.reduzido .abertura__frase span { opacity: 1; }

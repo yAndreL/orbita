@@ -2,13 +2,13 @@
 
 Site de uma marca fictícia de refrigerante, feito como estudo de interface. Cada sabor é um planeta e pinta a página inteira com a sua cor.
 
-O que acontece na página:
+O que acontece na página (a tela Início segue a estrutura e o ritmo do site da MANA yerba mate, com arte e tema próprios):
 
-- **Abertura:** o foguete sobe conforme a página carrega (fontes, rótulos e cena 3D) e, em 100%, decola levando a tela junto.
-- **Transição entre telas:** o foguete atravessa a tela em diagonal, e o rastro rosa, amarelo e azul cobre tudo enquanto o conteúdo troca por baixo.
-- **Hero:** a janela do planeta abre a partir de uma linha fina (clip-path reveal) e mostra a lata 3D; o Tito, astronauta mascote, acena do lado.
-- **Lata 3D (three.js):** uma lata de verdade, feita por código, que passeia pela página: no hero, no centro da seção da lata (que fica presa enquanto a rolagem gira a lata e troca o sabor com o rótulo de costas), na coluna do Diário de bordo, e decola no Lançamento.
-- **Telas:** Sabores (mapa dos planetas), Missão e Onde achar (formulário de demonstração).
+- **Abertura:** "COM GÁS DE OUTRO PLANETA" é escrita letra por letra conforme a página carrega (fontes, rótulos e cena 3D); cada letra entra colorida e escurece.
+- **Hero preso:** a lata 3D (three.js) no centro segue o mouse; nas bordas, o Zuzu pisca, acena e mexe a antena, as flores-estrela balançam, a fruta do sabor balança numa estrela, o planeta boia, a escotilha passa estrelas e o Tito acena. ← → trocam o sabor em laço (a lata gira, a cor muda, a fruta troca).
+- **Rolando o hero:** as ilustrações saem voando, o fundo sobe com a borda curva, aparece "Órbita? Refri? De que planeta você veio?", a lata abre e solta bolhas, os cartões do Diário de bordo atravessam a tela, a frase em arco passa e a lata afunda.
+- **Depois:** duas janelas ilustradas, "SABORES" gigante, o carrossel "Sabores da casa", a chamada com o foguete e o rodapé com o joguinho do Tito (Espaço para pular).
+- **Transição entre telas:** o foguete atravessa a tela e o rastro cobre tudo enquanto o conteúdo troca. Telas: Sabores, Missão e Onde achar (formulário de demonstração).
 
 ## Rodar
 
@@ -39,7 +39,8 @@ Vite 8 sem framework (HTML, CSS e JS puros), GSAP 3.15 com ScrollTrigger, Lenis 
 | estilos de cada seção | `src/sections/*.css`, juntos em `src/styles/site.css` |
 | movimento | `src/motion/*.js` (cada arquivo explica o que faz no cabeçalho) |
 | contas testadas (lata, rotas, abertura, formulário) | `src/motion/*-math.js` |
-| modelo 3D da lata | `src/motion/lata3d.js`; percurso pela página em `src/motion/lata.js` |
+| modelo 3D da lata | `src/motion/lata3d.js`; carrossel, mouse e posição em `src/motion/lata.js`; a história do hero em `src/motion/hero.js` |
+| joguinho do rodapé | `src/motion/jogo.js` |
 | rótulo da lata | `src/motion/rotulos.js` (desenhado em canvas com as fontes da página) |
 
 Órbita, Tito, os sabores e os pontos de venda são inventados.

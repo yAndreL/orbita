@@ -6,9 +6,10 @@
 @import '../sections/transicao.css';
 @import '../sections/nav.css';
 @import '../sections/hero.css';
-@import '../sections/lata.css';
-@import '../sections/diario.css';
-@import '../sections/lancamento.css';
+@import '../sections/janelas.css';
+@import '../sections/saborespalavra.css';
+@import '../sections/produtos.css';
+@import '../sections/chamada.css';
 @import '../sections/sabores.css';
 @import '../sections/missao.css';
 @import '../sections/onde.css';

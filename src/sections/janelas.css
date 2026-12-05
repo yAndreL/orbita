@@ -1,0 +1,11 @@
+.janelas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--creme); }
+.janela-arte { position: relative; margin: 0; aspect-ratio: 6 / 4.6; overflow: hidden; background: var(--j-chao); }
+.janela-arte > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.janela-arte figcaption { position: absolute; left: 1.2rem; bottom: 1rem; font-size: .95rem; font-weight: 500; }
+.janela-arte__tito { position: absolute; left: 14%; top: 14%; width: 34%; rotate: -8deg; }
+.janela-arte__tito svg { width: 100%; height: auto; overflow: visible; }
+
+/* Lata em 2D (rótulo do canvas): carrossel, janelas e sem WebGL */
+.latinha { position: absolute; width: clamp(70px, 11vw, 150px); aspect-ratio: 74 / 150; border-radius: 14% / 7%; background-color: #ccc; background-size: auto 92%; background-position: 50% 60%; background-repeat: no-repeat; box-shadow: inset 10px 0 18px rgba(255,255,255,.35), inset -14px 0 22px rgba(20,24,60,.35), 0 14px 26px rgba(20,24,60,.28); }
+.latinha::before { content: ''; position: absolute; left: 4%; right: 4%; top: -2%; height: 9%; border-radius: 50%; background: linear-gradient(#eef1f6, #aab1bf); }
+@media (max-width: 640px) { .janelas { grid-template-columns: minmax(0, 1fr); } }

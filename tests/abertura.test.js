@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { progressoCarga, PESOS } from '../src/motion/abertura-math.js'
+import { progressoCarga, PESOS, letrasVisiveis } from '../src/motion/abertura-math.js'
 
 describe('progressoCarga', () => {
   it('os pesos somam 100', () => {
@@ -15,5 +15,21 @@ describe('progressoCarga', () => {
   })
   it('ignora tarefas desconhecidas', () => {
     expect(progressoCarga({ fontes: true, outra: true })).toBe(30)
+  })
+})
+
+describe('letrasVisiveis', () => {
+  it('nenhuma letra em 0% e todas em 100%', () => {
+    expect(letrasVisiveis(0, 24)).toBe(0)
+    expect(letrasVisiveis(100, 24)).toBe(24)
+  })
+  it('arredonda para cima', () => {
+    expect(letrasVisiveis(1, 24)).toBe(1)
+    expect(letrasVisiveis(50, 24)).toBe(12)
+    expect(letrasVisiveis(51, 24)).toBe(13)
+  })
+  it('fica dentro dos limites', () => {
+    expect(letrasVisiveis(-5, 24)).toBe(0)
+    expect(letrasVisiveis(140, 24)).toBe(24)
   })
 })

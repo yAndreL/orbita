@@ -1,0 +1,4 @@
+.palavra { position: relative; background: var(--creme); padding: clamp(3rem, 8vw, 6rem) var(--margem) clamp(2rem, 5vw, 4rem); display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+.palavra__titulo { font-weight: 300; color: var(--tinta); }
+.palavra__texto { max-width: 26rem; font-size: 1.05rem; text-transform: uppercase; letter-spacing: .01em; line-height: 1.35; }
+.palavra__brilhos { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }

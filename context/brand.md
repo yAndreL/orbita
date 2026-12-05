@@ -29,5 +29,11 @@ Cores fixas: tinta espacial #1E2459 (texto e formas escuras), creme lunar #FFF4D
 - Rodada 2 de ajustes pedida pelo André: o Tito e o anel do planeta ficaram esquisitos (redesenhados: contorno em tudo, anel com a metade da frente recortada); a tampa e o fundo da lata precisavam girar junto (virou modelo 3D); nenhuma tela pode mostrar a próxima seção sem rolar.
 - Evitar: gradiente roxo-azul de "IA", cards com emoji, hero centralizado com dois botões e mockup, sombra suave em tudo.
 
+## Rodada 3 (pedido do André): estrutura da MANA, tema nosso
+- O André mostrou que o resultado estava "bem diferente" do exemplo. Estudo do site da MANA no ar (antes só havia a página salva, que não roda o JS): abertura com a frase escrita letra por letra em cores; hero longo e preso com a lata 3D (three.js) no centro, ilustrações animadas nas bordas, carrossel de sabor (← → e pílula); ao rolar, as ilustrações saem, o fundo sobe com borda curva, aparece a pergunta, a lata abre e solta bolhas, cartões atravessam a tela, frase em arco; depois duas fotos, palavra gigante, carrossel de produtos, chamada com foguete e rodapé com joguinho.
+- Pedido: manter o nosso tema (espaço), mas com a estrutura parecida com a da MANA, e personagens e elementos animados (piscar, acenar, balançar) e a lata respondendo ao mouse. A abertura deve seguir a ideia da MANA (letras), não o foguete.
+- Feito com arte própria: Zuzu (alienígena que pisca, acena e mexe a antena), flores-estrela, fruta do sabor numa estrela que explode, planeta com anel, escotilha e o Tito. Títulos em Unbounded 300 (fino), no espírito da MANA.
+- Fora: a faixa de fotos do Instagram (eram fotos reais); as duas fotos viraram dois painéis ilustrados.
+
 ## Em aberto
 - Logo definitivo (hoje é só o nome em Unbounded com o "O" em anel).

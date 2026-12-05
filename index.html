@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Órbita · refrigerante espacial</title>
     <meta name="description" content="Órbita, refrigerante de fruta com gás. Quatro sabores, quatro planetas. Marca fictícia, estudo de interface." />
-    <meta name="theme-color" content="#1E2459" />
+    <meta name="theme-color" content="#B5DC5A" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
     <!-- ?pronto pula a abertura; movimento reduzido decidido antes de qualquer arquivo -->
@@ -21,9 +21,9 @@
 
     <!-- Estilo crítico: a abertura já nasce cobrindo a tela -->
     <style>
-      html { background: #1E2459; }
+      html { background: #FFF4DE; }
       body { margin: 0; }
-      .abertura { position: fixed; inset: 0; z-index: 200; background: #1E2459; color: #FFF4DE; }
+      .abertura { position: fixed; inset: 0; z-index: 200; background: #FFF4DE; color: #1E2459; }
       .pronto .abertura { display: none; }
       .tela[hidden] { display: none !important; }
     </style>
@@ -37,10 +37,12 @@
     <main id="conteudo">
       <div class="tela" data-tela="inicio" data-titulo="Órbita · refrigerante espacial">
         <!-- @secao hero -->
-        <!-- @secao lata -->
-        <!-- @secao diario -->
-        <!-- @secao lancamento -->
+        <!-- @secao janelas -->
+        <!-- @secao saborespalavra -->
+        <!-- @secao produtos -->
+        <!-- @secao chamada -->
         <canvas class="lata3d" aria-hidden="true"></canvas>
+        <div class="lata__plana" aria-hidden="true"></div>
       </div>
       <!-- @secao sabores -->
       <!-- @secao missao -->

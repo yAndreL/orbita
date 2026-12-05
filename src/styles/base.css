@@ -29,14 +29,14 @@ button, input { font: inherit; color: inherit; }
 
 .gigante {
   font-family: var(--fonte-titulo);
-  font-weight: 900;
-  line-height: .86;
-  letter-spacing: -.02em;
+  font-weight: 300;
+  line-height: .9;
+  letter-spacing: -.035em;
   text-transform: uppercase;
 }
 .titulo {
   font-family: var(--fonte-titulo);
-  font-weight: 800;
+  font-weight: 400;
   font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem);
   line-height: 1.02;
   letter-spacing: -.02em;
