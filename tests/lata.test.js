@@ -89,3 +89,19 @@ describe('saborDoCarrossel', () => {
     expect(saborDoCarrossel(saborDaFatia(900, 180, 1e6), 4)).toBe(1)
   })
 })
+
+import { deslocamentoTextura } from '../src/motion/lata-math.js'
+
+describe('deslocamentoTextura', () => {
+  it('desloca o rótulo do sabor do mesmo jeito que as faixas', () => {
+    for (let s = 0; s < 6; s++) {
+      for (let a = 0; a < 360; a += 30) {
+        const pelaTextura = ((a / 360 + deslocamentoTextura(s)) % 1 + 1) % 1
+        expect(pelaTextura).toBeCloseTo(deslocamentoRotulo(a, s))
+      }
+    }
+  })
+  it('fica entre 0 e 1', () => {
+    for (let s = -3; s < 8; s++) { const d = deslocamentoTextura(s); expect(d).toBeGreaterThanOrEqual(0); expect(d).toBeLessThan(1) }
+  })
+})

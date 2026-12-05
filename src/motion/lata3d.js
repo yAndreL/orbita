@@ -13,7 +13,7 @@ import {
   Vector2, Vector3, PMREMGenerator, DirectionalLight, HemisphereLight, MathUtils, DoubleSide, RepeatWrapping,
 } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import { faixasDoRotulo, deslocamentoRotulo } from './lata-math.js'
+import { faixasDoRotulo, deslocamentoTextura } from './lata-math.js'
 import { ROTULO } from './rotulos.js'
 
 const R = 0.5
@@ -59,17 +59,26 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
   const textura = new CanvasTexture(comp)
   textura.colorSpace = SRGBColorSpace
   textura.anisotropy = renderer.capabilities.getMaxAnisotropy()
+  // rótulo de um sabor só: a própria textura do sabor, deslocada (sem recompor nada)
+  const texSabores = rotulos.map((r) => {
+    const t = new CanvasTexture(r.canvas)
+    t.colorSpace = SRGBColorSpace
+    t.wrapS = RepeatWrapping
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy()
+    return t
+  })
   let chave = ''
+  /** Escolhe o rótulo: com `fixo`, a textura do sabor; sem ele, o rótulo composto em faixas (troca de sabor). */
   function comporRotulo(angulo, fixo) {
-    const passo = 360 / FAIXAS
-    const faixas = fixo == null
-      ? faixasDoRotulo(angulo, FAIXAS, total)
-      : Array.from({ length: FAIXAS }, (_, i) => {
-        let origem = deslocamentoRotulo(passo * (i + 0.5), fixo) - passo / 720
-        if (origem < 0) origem += 1
-        return { sabor: fixo, origem }
-      })
-    const nova = faixas.map((f) => f.sabor).join(',') + (fixo == null ? '' : 'f')
+    if (fixo != null) {
+      const t = texSabores[((fixo % N) + N) % N]
+      t.offset.x = deslocamentoTextura(fixo)
+      if (rotuloMat.map !== t) { rotuloMat.map = t; rotuloMat.needsUpdate = true }
+      return
+    }
+    if (rotuloMat.map !== textura) { rotuloMat.map = textura; rotuloMat.needsUpdate = true; chave = '' }
+    const faixas = faixasDoRotulo(angulo, FAIXAS, total)
+    const nova = faixas.map((f) => f.sabor).join(',')
     if (nova === chave) return
     chave = nova
     const W = comp.width, H = comp.height, w = W / FAIXAS
@@ -223,6 +232,7 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
    */
   async function fotografar(poses, largura = 560, altura = 900) {
     const fotos = []
+    canvas.style.visibility = 'hidden' // o tamanho temporário não aparece nem com ?pronto
     renderer.setSize(largura, altura, false)
     camera.aspect = largura / altura
     camera.updateProjectionMatrix()
@@ -238,8 +248,46 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
     }
     W = salvar.W; H = salvar.H
     redimensionar()
+    canvas.style.visibility = ''
     return fotos
   }
 
-  return { definir, renderizar: () => renderer.render(cena, camera), redimensionar, topoNaTela, fotografar }
+  /**
+   * Desenha a lata num canvas 2D qualquer (os cards da tela Sabores): renderiza num canto do
+   * próprio canvas WebGL e copia esse pedaço. pose = { angulo, inclinaZ, inclinaX, fixo, faixa }.
+   */
+  function renderizarEm(destino, pose) {
+    const w = destino.clientWidth, h2 = destino.clientHeight
+    if (!w || !h2 || w > W || h2 > H) return
+    const dpr = renderer.getPixelRatio()
+    if (destino.width !== Math.round(w * dpr)) { destino.width = Math.round(w * dpr); destino.height = Math.round(h2 * dpr) }
+    camera.aspect = w / h2
+    camera.updateProjectionMatrix()
+    const hv = alturaVisivel()
+    pivo.position.set(0, 0, 0)
+    pivo.scale.setScalar((0.86 * hv) / ALTURA_TOTAL)
+    pivo.rotation.set(MathUtils.degToRad(pose.inclinaX || 0), 0, MathUtils.degToRad(pose.inclinaZ || 0))
+    lata.rotation.y = -MathUtils.degToRad(pose.angulo)
+    dobradica.rotation.x = 0
+    buraco.visible = false
+    const tf = texFaixas[((pose.faixa % N) + N) % N]
+    if (faixaMat.map !== tf) { faixaMat.map = tf; faixaMat.needsUpdate = true }
+    comporRotulo(pose.angulo, pose.fixo)
+    renderer.setScissorTest(true)
+    renderer.setViewport(0, 0, w, h2)
+    renderer.setScissor(0, 0, w, h2)
+    renderer.setClearColor(0x000000, 0)
+    renderer.clear()
+    renderer.render(cena, camera)
+    const ctx2 = destino.getContext('2d')
+    ctx2.clearRect(0, 0, destino.width, destino.height)
+    const alturaBuffer = renderer.domElement.height
+    ctx2.drawImage(renderer.domElement, 0, alturaBuffer - destino.height, destino.width, destino.height, 0, 0, destino.width, destino.height)
+    renderer.setScissorTest(false)
+    renderer.setViewport(0, 0, W, H)
+    camera.aspect = W / H
+    camera.updateProjectionMatrix()
+  }
+
+  return { definir, renderizar: () => renderer.render(cena, camera), redimensionar, topoNaTela, fotografar, renderizarEm }
 }

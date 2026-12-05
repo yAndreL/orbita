@@ -48,5 +48,7 @@ Cores fixas: tinta espacial #1E2459 (texto e formas escuras), creme lunar #FFF4D
 - Saiu o joguinho do rodapé: rodapé simples (marca grande, links, contato de exemplo, nota).
 - Cartões com ícones de verdade (Phosphor, cheios). Lata: na descida tomba de lado, nos cartões fica pequena e quase em pé girando uma volta só, como na MANA; tampa refeita com base em fotos de tampas reais (friso em gota, linha de corte, aba com furo e fenda, rebite).
 
+- Rodada 6: a lata 3D entrou nos cards da tela Sabores (gira devagar e inclina com o mouse); o Tito da Missão aparecia sem capacete (degradês presos ao Tito escondido do Início) e foi consertado.
+
 ## Em aberto
 - Logo definitivo (hoje é só o nome em Unbounded com o "O" em anel).
