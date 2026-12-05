@@ -9,12 +9,15 @@ import { SABORES } from './dados/sabores.js'
 import { criarSmooth } from './motion/smooth.js'
 import { ajustarTudo } from './motion/fit.js'
 import { abertura } from './motion/abertura.js'
-import { gerarRotulos } from './motion/rotulos.js'
+import { gerarRotulos, desenharFaixa } from './motion/rotulos.js'
 import { aplicarSabor } from './motion/sabor.js'
 import { montarHero } from './motion/hero.js'
 import { montarLata, TOTAL_CARROSSEL } from './motion/lata.js'
 import { montarProdutos } from './motion/produtos.js'
 import { montarJogo } from './motion/jogo.js'
+import { montarFotos } from './motion/fotos.js'
+import { montarDobras } from './motion/dobras.js'
+import { montarDigitar } from './motion/digitar.js'
 import { montarMapa } from './motion/mapa.js'
 import { montarOnde } from './motion/onde.js'
 import { criarTransicao } from './motion/transicao.js'
@@ -44,17 +47,25 @@ async function iniciar() {
   const cenaP = rotulosP.then(async (rotulos) => {
     await proximoQuadro()
     const { criarLata3D } = await import('./motion/lata3d.js')
-    return criarLata3D({ canvas: document.querySelector('.lata3d'), rotulos, total: TOTAL_CARROSSEL })
-  }).catch(() => null)
+    const cena3d = criarLata3D({ canvas: document.querySelector('.lata3d'), rotulos, faixas: SABORES.map(desenharFaixa), total: TOTAL_CARROSSEL })
+    if (!cena3d) return { cena3d: null, fotos: rotulos.map((r) => r.url), deitadas: rotulos.map((r) => r.url) }
+    // fotos do produto, renderizadas do próprio modelo enquanto a abertura cobre a tela
+    const fotos = await cena3d.fotografar(SABORES.map((_, i) => ({ angulo: i * 180 + 14, inclinaZ: -5, inclinaX: 5, fixo: i, faixa: i })))
+    const deitadas = await cena3d.fotografar(SABORES.map((_, i) => ({ angulo: i * 180 - 10, inclinaZ: 0, inclinaX: 10, fixo: i, faixa: i })))
+    return { cena3d, fotos, deitadas }
+  }).catch(() => ({ cena3d: null, fotos: [], deitadas: [] }))
   const fimAbertura = abertura({ reduzido, tarefas: { fontes, rotulos: rotulosP, cena: cenaP } })
 
-  const [rotulos, cena3d] = await Promise.all([rotulosP, cenaP])
+  const [rotulos, { cena3d, fotos, deitadas }] = await Promise.all([rotulosP, cenaP])
   ajustarTudo()
   const lenis = criarSmooth()
   lenis.stop()
   document.body.classList.add('travado')
 
-  montarProdutos(rotulos)
+  montarProdutos({ fotos: fotos.length ? fotos : rotulos.map((r) => r.url) })
+  montarFotos({ fotosDeitadas: deitadas.length ? deitadas : rotulos.map((r) => r.url), reduzido })
+  montarDobras({ reduzido })
+  montarDigitar()
   const hero = montarHero({ reduzido })
   montarLata({ rotulos, reduzido, cena3d, historia: hero.historia, aoTrocar: (i) => hero.trocarSabor(i, SABORES[i].nome) })
   montarJogo({ reduzido })

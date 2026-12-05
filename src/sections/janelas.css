@@ -1,11 +1,10 @@
-.janelas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--creme); }
-.janela-arte { position: relative; margin: 0; aspect-ratio: 6 / 4.6; overflow: hidden; background: var(--j-chao); }
-.janela-arte > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.janela-arte figcaption { position: absolute; left: 1.2rem; bottom: 1rem; font-size: .95rem; font-weight: 500; }
-.janela-arte__tito { position: absolute; left: 14%; top: 14%; width: 34%; rotate: -8deg; }
-.janela-arte__tito svg { width: 100%; height: auto; overflow: visible; }
-
-/* Lata em 2D (rótulo do canvas): carrossel, janelas e sem WebGL */
-.latinha { position: absolute; width: clamp(70px, 11vw, 150px); aspect-ratio: 74 / 150; border-radius: 14% / 7%; background-color: #ccc; background-size: auto 92%; background-position: 50% 60%; background-repeat: no-repeat; box-shadow: inset 10px 0 18px rgba(255,255,255,.35), inset -14px 0 22px rgba(20,24,60,.35), 0 14px 26px rgba(20,24,60,.28); }
-.latinha::before { content: ''; position: absolute; left: 4%; right: 4%; top: -2%; height: 9%; border-radius: 50%; background: linear-gradient(#eef1f6, #aab1bf); }
+.janelas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--creme); gap: 2px; }
+.janela-foto { position: relative; margin: 0; aspect-ratio: 1 / 1.07; overflow: hidden; background: var(--j-chao, #ddd); }
+.janela-foto__img { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 1.2s var(--ease-out); }
+/* sem a foto: a lata renderizada, deitada, sobre a cor do sabor */
+.janela-foto.sem-foto .janela-foto__img { background-size: auto 92%; background-repeat: no-repeat; inset: -10%; rotate: -24deg; }
+@media (hover: hover) { .janela-foto:hover .janela-foto__img { transform: scale(1.04); } }
 @media (max-width: 640px) { .janelas { grid-template-columns: minmax(0, 1fr); } }
+
+/* lata em 2D (rótulo do canvas): telas sem WebGL */
+.latinha { position: absolute; width: clamp(70px, 11vw, 150px); aspect-ratio: 74 / 150; border-radius: 14% / 7%; background-color: #ccc; background-size: auto 92%; background-position: 50% 60%; background-repeat: no-repeat; box-shadow: inset 10px 0 18px rgba(255,255,255,.35), inset -14px 0 22px rgba(20,24,60,.35), 0 14px 26px rgba(20,24,60,.28); }

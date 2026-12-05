@@ -7,10 +7,16 @@
 .produtos__trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .produtos__trilho::-webkit-scrollbar { display: none; }
 .produto { flex: 0 0 min(50vw, 720px); scroll-snap-align: start; min-width: 0; }
-.produto a { position: relative; display: grid; justify-items: center; align-content: start; height: clamp(420px, 70vh, 640px); background: var(--p-chao); text-decoration: none; overflow: hidden; border-right: 2px solid var(--tinta); }
-.produto h3 { margin-top: 1.4rem; font: 300 clamp(1.6rem, 1.2rem + 1.6vw, 2.6rem)/1 var(--fonte-titulo); text-transform: uppercase; letter-spacing: -.01em; }
-.produto p { position: absolute; bottom: 1.2rem; font-weight: 500; padding: .35em .9em; border-radius: 999px; background: var(--creme); }
-.produto .latinha { position: absolute; left: 50%; top: 52%; translate: -50% -50%; width: clamp(110px, 13vw, 180px); transition: transform var(--dur-2) var(--ease-out); }
-.produto__planeta { position: absolute; left: 50%; top: 52%; width: 58%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--p-tinta); opacity: .9; }
-@media (hover: hover) { .produto a:hover .latinha { transform: rotate(-6deg) scale(1.04); } }
+.produto a { position: relative; display: grid; justify-items: center; align-content: start; height: clamp(440px, 74vh, 660px); background: var(--p-chao); text-decoration: none; overflow: hidden; border-right: 2px solid var(--creme); }
+.produto h3 { position: relative; z-index: 3; margin-top: 1.4rem; font: 300 clamp(1.6rem, 1.2rem + 1.6vw, 2.6rem)/1 var(--fonte-titulo); text-transform: uppercase; letter-spacing: -.01em; }
+.produto__foto { position: absolute; z-index: 2; left: 50%; top: 54%; height: 70%; aspect-ratio: 560 / 900; translate: -50% -50%; background-size: contain; background-repeat: no-repeat; background-position: center; transition: transform var(--dur-3) var(--ease-out); }
+/* fundo do hover: ilustração chapada do sabor, revelada por três círculos que crescem */
+.produto__fundo { position: absolute; inset: 0; z-index: 1; }
+.produto__fundo svg { width: 100%; height: 100%; display: block; }
+.produto__botoes { position: absolute; z-index: 3; left: 0; right: 0; bottom: 1.4rem; display: flex; justify-content: center; gap: .6rem; opacity: 0; translate: 0 12px; transition: opacity var(--dur-2) var(--ease-out), translate var(--dur-2) var(--ease-out); }
+.produto__botoes span { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.3em; border-radius: 999px; background: var(--tinta); color: var(--creme); font-weight: 600; white-space: nowrap; }
+.produto__botoes span + span { background: var(--creme); color: var(--tinta); }
+.produto a:hover .produto__botoes, .produto a:focus-visible .produto__botoes { opacity: 1; translate: 0 0; }
+.produto a:focus-visible { outline: 3px solid var(--tinta); outline-offset: -6px; }
+@media (hover: hover) { .produto a:hover .produto__foto { transform: rotate(-5deg) scale(1.03); } }
 @media (max-width: 760px) { .produto { flex-basis: 86vw; } .produtos__topo { grid-template-columns: 1fr 1fr; } .produtos__titulo { grid-column: 1 / -1; grid-row: 1; } .produtos .botao { padding: .8em 1.1em; } }

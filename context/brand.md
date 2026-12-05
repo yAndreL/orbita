@@ -35,5 +35,12 @@ Cores fixas: tinta espacial #1E2459 (texto e formas escuras), creme lunar #FFF4D
 - Feito com arte própria: Zuzu (alienígena que pisca, acena e mexe a antena), flores-estrela, fruta do sabor numa estrela que explode, planeta com anel, escotilha e o Tito. Títulos em Unbounded 300 (fino), no espírito da MANA.
 - Fora: a faixa de fotos do Instagram (eram fotos reais); as duas fotos viraram dois painéis ilustrados.
 
+## Rodada 4 (pedido do André)
+- Reprovados: o topo da lata e os desenhos (Zuzu, Tito). Refeitos: lata fina de 350 ml com recravação, painel rebaixado, abertura, aba com furo e rebite, e faixa de texto no ombro; desenhos sem contorno grosso, com degradês e padrões em linha fina, no espírito das ilustrações da MANA.
+- A lata gira no próprio eixo ao descer e com os cartões, fica mais baixa nos cartões e segue o mouse; os cartões passam um de cada vez.
+- Produtos: só o nome e a foto da lata (renderizada do modelo 3D); no hover, a ilustração chapada aparece por três círculos e surgem os botões (como na MANA).
+- Títulos com digitação colorida ao aparecer; dobra curva que se estica com a rolagem (creme → amarelo); faixa amarela com polaroides.
+- Fotos das janelas e das polaroides: o André vai gerar com IA a partir dos prompts que mandei; os arquivos entram em `public/img/fotos/` (ver LEIA-ME de lá).
+
 ## Em aberto
 - Logo definitivo (hoje é só o nome em Unbounded com o "O" em anel).

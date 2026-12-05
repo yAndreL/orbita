@@ -23,8 +23,8 @@
 .arte--fruta { right: 5%; bottom: 7%; width: clamp(130px, 15vw, 230px); }
 
 .zuzu__olhos { transform-box: fill-box; transform-origin: 50% 55%; }
-.zuzu__antena { transform-box: view-box; transform-origin: 168px 34px; }
-.zuzu__mao { transform-box: view-box; transform-origin: 250px 170px; }
+.zuzu__antena { transform-box: view-box; transform-origin: 172px 40px; }
+.zuzu__mao { transform-box: view-box; transform-origin: 252px 190px; }
 .flor { transform-box: view-box; transform-origin: 80px 320px; }
 .flor__cabeca { transform-box: view-box; transform-origin: 80px 80px; }
 .fruta__estouro { transform-box: fill-box; transform-origin: 50% 50%; }
@@ -48,15 +48,16 @@
 .hero__pergunta p { font-size: clamp(1rem, .9rem + .4vw, 1.3rem); }
 
 /* Cards que atravessam a tela */
-.hero__cartoes { position: absolute; left: 0; top: 12%; display: flex; gap: clamp(1.2rem, 3vw, 3rem); padding: 2rem 0; z-index: 7; will-change: transform; }
+.hero__cartoes { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
 .cartao {
-  flex: none; width: clamp(240px, 22vw, 320px); min-height: clamp(300px, 36vh, 380px);
-  display: grid; grid-template-rows: auto auto 1fr; gap: 1rem; padding: 1.4rem 1.4rem 1.6rem;
-  background: #fff; border-radius: 22px; box-shadow: 0 2px 0 rgba(30,36,89,.08);
+  position: absolute; left: calc(50% - clamp(130px, 13vw, 180px)); top: 9%;
+  width: clamp(260px, 26vw, 360px); min-height: clamp(340px, 44vh, 440px);
+  display: grid; grid-template-rows: auto auto 1fr; gap: 1.2rem; padding: 0 1.6rem 1.8rem;
+  background: #fff; border-radius: 26px; will-change: transform;
 }
 .cartao:nth-child(odd) { rotate: -6deg; }
-.cartao:nth-child(even) { rotate: 5deg; translate: 0 2.5rem; }
-.cartao__titulo { justify-self: stretch; text-align: center; padding: .7em 1em; border-radius: 12px; background: var(--sabor-tinta); color: var(--creme); font: 500 1rem/1.15 var(--fonte-texto); text-transform: uppercase; letter-spacing: .02em; transition: background-color var(--dur-3); }
+.cartao:nth-child(even) { rotate: 5deg; top: 12%; }
+.cartao__titulo { margin: -.9rem -.8rem 0; text-align: center; padding: .9em 1em; border-radius: 16px; rotate: -1.5deg; background: var(--sabor-tinta); color: var(--creme); font: 500 1rem/1.15 var(--fonte-texto); text-transform: uppercase; letter-spacing: .02em; transition: background-color var(--dur-3); }
 .cartao p { font-size: .98rem; line-height: 1.45; text-align: center; }
 .cartao__icone { align-self: end; justify-self: center; width: 84px; height: 84px; color: var(--sabor-tinta); }
 
@@ -85,6 +86,6 @@
   .arte--flor3 { right: -4%; top: 52%; width: 15vw; }
   .arte--fruta { right: -4%; bottom: 13%; width: 32vw; }
   .hero__pilula { min-width: 8.5em; font-size: 1rem; }
-  .cartao { width: 72vw; min-height: 300px; }
+  .cartao { width: 74vw; left: 13vw; min-height: 300px; top: 12%; }
   .hero__arco { width: 260%; top: 10%; }
 }

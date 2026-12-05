@@ -3,7 +3,7 @@
  * e devolve, por sabor, o canvas (textura da lata 3D) e um URL blob: (miniaturas). O rótulo dá a volta na lata: a frente fica no meio (x = 50%),
  * o verso (ingredientes e código de barras) fica nas pontas, que se encontram atrás.
  */
-export const ROTULO = { largura: 1257, altura: 760 } // 2× (circunferência 628 px × 380 px)
+export const ROTULO = { largura: 1257, altura: 814 } // proporção de lata fina de 350 ml (circunferência ÷ altura do rótulo ≈ 1,545)
 
 const CREME = '#FFF4DE', TINTA = '#1E2459', ESTRELA = '#FFD447', RASTRO = '#FF5FA2'
 
@@ -97,4 +97,22 @@ function desenhar(s) {
 
 export async function gerarRotulos(sabores) {
   return Promise.all(sabores.map(desenhar))
+}
+
+/** Faixa do ombro da lata: a cor escura do sabor com um texto que dá a volta. */
+export function desenharFaixa(s) {
+  const c = document.createElement('canvas')
+  c.width = 2048; c.height = 128
+  const ctx = c.getContext('2d')
+  ctx.fillStyle = s.tinta; ctx.fillRect(0, 0, c.width, c.height)
+  ctx.fillStyle = '#FFF4DE'
+  ctx.font = '500 46px "Instrument Sans Variable"'
+  ctx.textBaseline = 'middle'
+  const frase = `ÓRBITA  ✦  REFRIGERANTE DE ${s.nome.toUpperCase()}  ✦  COM GÁS DE OUTRO PLANETA  ✦  `
+  // a frase cabe um número inteiro de vezes na volta: sem emenda cortada
+  const w = ctx.measureText(frase).width
+  const vezes = Math.max(1, Math.round(c.width / w))
+  ctx.setTransform(c.width / (vezes * w), 0, 0, 1, 0, 0)
+  for (let i = 0; i < vezes; i++) ctx.fillText(frase, i * w, 70)
+  return c
 }

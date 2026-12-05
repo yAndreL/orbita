@@ -20,7 +20,7 @@ export function montarLata({ rotulos, reduzido, cena3d, historia, aoTrocar }) {
   const tela = document.querySelector('.tela[data-tela="inicio"]')
   const plana = document.querySelector('.lata__plana')
   const bolhas = document.querySelector('.hero__bolhas')
-  const estado = { passo: 0, angulo: BASE }
+  const estado = { passo: 0, angulo: BASE, fixo: 0 }
   const mouse = { x: 0, y: 0, ax: 0, ay: 0 }
 
   function irPara(passo) {
@@ -29,8 +29,10 @@ export function montarLata({ rotulos, reduzido, cena3d, historia, aoTrocar }) {
     aplicarSabor(s)
     aoTrocar?.(s)
     plana.style.backgroundImage = `url(${rotulos[s].url})`
-    if (reduzido) estado.angulo = BASE + passo * 180
-    else gsap.to(estado, { angulo: BASE + passo * 180, duration: 0.9, ease: 'power3.inOut', overwrite: true })
+    if (reduzido) { estado.angulo = BASE + passo * 180; estado.fixo = passo; return }
+    // durante a troca, cada faixa mostra o sabor do seu próximo momento de frente; depois, o rótulo todo é do novo sabor
+    estado.fixo = null
+    gsap.to(estado, { angulo: BASE + passo * 180, duration: 0.9, ease: 'power3.inOut', overwrite: true, onComplete: () => { if (estado.passo === passo) estado.fixo = passo } })
   }
   plana.style.backgroundImage = `url(${rotulos[0].url})`
 
@@ -66,16 +68,21 @@ export function montarLata({ rotulos, reduzido, cena3d, historia, aoTrocar }) {
     mouse.ay += (mouse.y - mouse.ay) * 0.07
     const W = innerWidth, H = innerHeight, celular = W < 760
     const d = suave(historia.desce), fundo = suave(historia.afunda)
-    const solto = 1 - d // peso do mouse e do balanço (só no hero parado)
+    const c = historia.cartoes, emCartoes = c > 0 && c < 1, baixa = suave(Math.min(1, c * 5))
+    // peso do mouse: total com o hero parado, menor enquanto os cartões passam
+    const solto = Math.max(1 - d, emCartoes ? 0.55 : 0)
     const balanco = reduzido ? 0 : 1
     cena3d.definir({
       x: W / 2 + mouse.ax * W * 0.025 * solto,
-      y: mix(H * (celular ? 0.47 : 0.5), H * 0.99, d) + fundo * H * 0.8 + Math.sin(t * 1.2) * 8 * solto * balanco,
-      alt: mix(H * (celular ? 0.5 : 0.68), H * (celular ? 0.6 : 0.8), d),
-      angulo: estado.angulo + mouse.ax * 18 * solto + Math.sin(t * 0.7) * 6 * solto * balanco,
-      inclinaZ: mix(-16, 0, d) + mouse.ax * 6 * solto,
-      inclinaX: mix(8, 34, d) - mouse.ay * 12 * solto,
+      y: mix(H * (celular ? 0.47 : 0.5), H * 0.99, d) + baixa * H * 0.12 + fundo * H * 0.8 + Math.sin(t * 1.2) * 8 * (1 - d) * balanco,
+      alt: mix(H * (celular ? 0.56 : 0.74), H * (celular ? 0.62 : 0.84), d) * mix(1, 0.86, baixa),
+      // gira no próprio eixo ao descer (uma volta) e com os cartões (duas voltas)
+      angulo: estado.angulo + d * 360 + c * 720 + mouse.ax * 22 * solto + Math.sin(t * 0.7) * 6 * (1 - d) * balanco,
+      inclinaZ: mix(-18, 0, d) + mouse.ax * 6 * solto,
+      inclinaX: mix(6, 30, d) - mouse.ay * 12 * solto,
       tampa: historia.tampa,
+      fixo: estado.fixo,
+      faixa: saborDoCarrossel(estado.passo, N),
     })
     cena3d.renderizar()
     if (!reduzido && historia.tampa > 0.85 && historia.afunda < 0.5 && t - ultimaBolha > 0.12) {
