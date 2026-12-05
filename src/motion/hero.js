@@ -8,6 +8,7 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { posicaoCartao } from './cartoes-math.js'
+import { espacoCartoes } from './lata-math.js'
 import { digitar } from './digitar.js'
 
 const $ = (s, r = document) => r.querySelector(s)
@@ -58,7 +59,7 @@ export function montarHero({ reduzido }) {
   const tocar = (sim) => { if (sim !== tocando) { tocando = sim; animacoes.forEach((a) => (sim ? a.play() : a.pause())) } }
 
   const listaCartoes = $$('.cartao')
-  const posicionarCartoes = () => listaCartoes.forEach((el, i) => gsap.set(el, { x: posicaoCartao(i, historia.cartoes, listaCartoes.length) * innerWidth }))
+  const posicionarCartoes = () => listaCartoes.forEach((el, i) => gsap.set(el, { x: posicaoCartao(i, historia.cartoes, listaCartoes.length) * innerWidth * espacoCartoes(innerWidth) }))
   posicionarCartoes()
   const pergunta = $('.hero__pergunta h2')
   const arco = $('.hero__arco')

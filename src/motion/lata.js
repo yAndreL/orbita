@@ -6,7 +6,7 @@
  */
 import gsap from 'gsap'
 import { SABORES } from '../dados/sabores.js'
-import { saborDoCarrossel } from './lata-math.js'
+import { saborDoCarrossel, enquadramento } from './lata-math.js'
 import { aplicarSabor } from './sabor.js'
 
 const N = SABORES.length
@@ -66,7 +66,7 @@ export function montarLata({ rotulos, reduzido, cena3d, historia, aoTrocar }) {
     if (!historia.ativo && historia.afunda >= 1) return
     mouse.ax += (mouse.x - mouse.ax) * 0.07
     mouse.ay += (mouse.y - mouse.ay) * 0.07
-    const W = innerWidth, H = innerHeight, celular = W < 760
+    const W = innerWidth, H = innerHeight, e = enquadramento(W, H)
     const d = suave(historia.desce), fundo = suave(historia.afunda)
     const c = historia.cartoes, baixa = suave(Math.min(1, c * 5))
     const parado = 1 - d // peso do balanço e do mouse no hero parado
@@ -75,8 +75,8 @@ export function montarLata({ rotulos, reduzido, cena3d, historia, aoTrocar }) {
     const tombo = Math.sin(Math.PI * d) * -26
     cena3d.definir({
       x: W / 2 + mouse.ax * W * 0.025 * parado,
-      y: mix(H * (celular ? 0.47 : 0.5), H * 0.99, d) + baixa * H * 0.16 + fundo * H * 0.8 + Math.sin(t * 1.2) * 8 * parado * balanco,
-      alt: mix(H * (celular ? 0.56 : 0.74), H * (celular ? 0.6 : 0.8), d) * mix(1, 0.62, baixa),
+      y: mix(e.heroY, e.desceY, d) + baixa * e.cartoesDy + fundo * H * 0.8 + Math.sin(t * 1.2) * 8 * parado * balanco,
+      alt: mix(e.heroAlt, e.desceAlt, d) * mix(1, e.cartoesEscala, baixa),
       // nos cartões: uma volta inteira, devagar, ao longo de todos eles; o mouse não mexe no giro
       angulo: estado.angulo + d * 40 + c * 360 + mouse.ax * 22 * parado + Math.sin(t * 0.7) * 6 * parado * balanco,
       inclinaZ: mix(-18, 0, d) + tombo + mouse.ax * (parado * 6 + baixa * 4),

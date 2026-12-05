@@ -105,3 +105,40 @@ describe('deslocamentoTextura', () => {
     for (let s = -3; s < 8; s++) { const d = deslocamentoTextura(s); expect(d).toBeGreaterThanOrEqual(0); expect(d).toBeLessThan(1) }
   })
 })
+
+import { enquadramento, espacoCartoes } from '../src/motion/lata-math.js'
+import { posicaoCartao } from '../src/motion/cartoes-math.js'
+
+describe('enquadramento no celular', () => {
+  const telas = [[360, 740], [390, 844], [430, 932]]
+  it('a lata do hero cabe na largura e na altura', () => {
+    for (const [W, H] of telas) {
+      const e = enquadramento(W, H)
+      expect(e.heroAlt).toBeLessThanOrEqual(H * 0.48)
+      expect(e.heroAlt).toBeLessThanOrEqual(W * 1.1)
+    }
+  })
+  it('nos cards, o topo da lata fica visível entre 60% e 100% da tela', () => {
+    for (const [W, H] of telas) {
+      const e = enquadramento(W, H)
+      const alt = e.desceAlt * e.cartoesEscala
+      const topo = e.desceY + e.cartoesDy - alt / 2
+      expect(topo).toBeGreaterThan(H * 0.6)
+      expect(topo).toBeLessThan(H)
+    }
+  })
+  it('no computador continua como antes', () => {
+    const e = enquadramento(1440, 900)
+    expect(e.heroAlt).toBeCloseTo(900 * 0.74)
+    expect(e.desceY).toBeCloseTo(900 * 0.99)
+  })
+})
+
+describe('cards no celular', () => {
+  it('nenhum card aparece na borda com o hero parado', () => {
+    for (const W of [360, 390, 430]) {
+      const esquerda = 0.13 * W + posicaoCartao(0, 0, 5) * W * espacoCartoes(W)
+      expect(esquerda).toBeGreaterThanOrEqual(W)
+    }
+  })
+})
