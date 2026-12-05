@@ -14,7 +14,6 @@ import { aplicarSabor } from './motion/sabor.js'
 import { montarHero } from './motion/hero.js'
 import { montarLata, TOTAL_CARROSSEL } from './motion/lata.js'
 import { montarProdutos } from './motion/produtos.js'
-import { montarJogo } from './motion/jogo.js'
 import { montarFotos } from './motion/fotos.js'
 import { montarDobras } from './motion/dobras.js'
 import { montarDigitar } from './motion/digitar.js'
@@ -68,7 +67,6 @@ async function iniciar() {
   montarDigitar()
   const hero = montarHero({ reduzido })
   montarLata({ rotulos, reduzido, cena3d, historia: hero.historia, aoTrocar: (i) => hero.trocarSabor(i, SABORES[i].nome) })
-  montarJogo({ reduzido })
   montarMapa(rotulos)
   montarOnde()
   if (!pronto && !reduzido) hero.esconder()

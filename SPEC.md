@@ -27,14 +27,15 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
 - O hero fica preso enquanto a rolagem conta uma pequena história (cerca de 5 telas de rolagem):
   1. **Parado:** fundo da cor do sabor, lata 3D grande e inclinada no centro, ilustrações animadas nas bordas (ver seção 5), e embaixo os botões ← → com a pílula do nome do sabor.
   2. **A lata segue o mouse:** inclina na direção do ponteiro (até ~12°) e volta ao centro quando o ponteiro sai. Em telas de toque, não há esse efeito.
-  3. **Rolando:** as ilustrações saem voando para fora da tela; o fundo colorido sobe com a borda de baixo curva e revela o creme; a lata gira no próprio eixo enquanto endireita e desce até a base da tela, mostrando a tampa.
+  3. **Rolando:** as ilustrações saem voando para fora da tela; o fundo colorido sobe com a borda de baixo curva e revela o creme; a lata tomba de lado enquanto desce (inclina até ~40°) e depois endireita na base da tela, mostrando a tampa.
   4. **A pergunta:** "ÓRBITA? REFRI? DE QUE PLANETA VOCÊ VEIO?" e "(a gente explica)" aparecem no meio; o lacre da lata abre e sobem bolhas.
-  5. **Os cards:** a pergunta sai inclinando e os cards inclinados (os itens do Diário de bordo, cada um com pílula de título, texto e ícone) atravessam a tela da direita para a esquerda **um de cada vez** (o espaço entre eles é de uma tela). A lata fica mais baixa (aparece menos, só a parte de cima), gira no próprio eixo com a rolagem e continua seguindo o mouse.
+  5. **Os cards:** a pergunta sai inclinando e os cards inclinados (os itens do Diário de bordo, cada um com pílula de título, texto e ícone) atravessam a tela da direita para a esquerda **um de cada vez** (o espaço entre eles é de uma tela). A lata fica menor e mais baixa (só a parte de cima aparece), quase em pé, e gira devagar no próprio eixo: uma volta inteira ao longo de todos os cards, então só a faixa do ombro e o rótulo correm de lado. O mouse só inclina a lata um pouco (não muda o giro).
+  - Cada card tem um ícone de verdade (pictograma cheio, de uma cor, da biblioteca Phosphor, licença MIT): faísca (gás), fatia de laranja (fruta), reciclagem (lata), floco de neve (gelada), gota cortada (sem corante), selo de aprovado (Tito).
   6. **A frase em arco:** "GÁS QUE SOBE ATÉ A LUA" passa em curva enquanto a lata afunda e sai pela base.
 - **Carrossel de sabores:** ← e → trocam o sabor em laço (depois do guaraná vem o limão). A lata gira meia volta até o próximo sabor (o rótulo troca de costas), o chão muda de cor e a fruta da ilustração troca. Setas do teclado ← → fazem o mesmo quando o hero está na tela.
 - O sabor `n` do carrossel é `n mod 4` (limão, laranja, uva, guaraná), e a lata fica de frente para ele no ângulo `n × 180°`.
 - Fora da troca de sabor, o rótulo inteiro (frente e verso) é do sabor atual, então a lata pode girar à vontade sem mostrar outro sabor. Só durante a troca as faixas de costas já mostram o próximo.
-- **A lata parece uma lata:** proporção de lata fina de 350 ml, tampa com recravação na borda, painel rebaixado, abertura marcada, aba com furo presa por um rebite, e uma faixa no ombro, na cor escura do sabor, com texto correndo em volta.
+- **A lata parece uma lata:** proporção de lata fina de 350 ml, tampa com recravação na borda e painel rebaixado escovado, um friso em relevo em forma de gota contornando a aba e a abertura, a linha de corte da abertura, a aba alongada com o furo do dedo e a fenda perto do rebite, e o rebite em domo. Aberta, a aba levanta e a abertura vira um furo escuro. No ombro, uma faixa na cor escura do sabor com texto correndo em volta.
 - Na posição do card `i` (0 a 5), com o progresso `p` (0 a 1) da etapa dos cards, o card fica em `x = (i × 1 − p × (total − 1 + 1,6) + 0,8)` larguras de tela a partir da esquerda: começa fora à direita, cada um passa pelo centro numa fração de `1 / (total − 1 + 1,6)` da etapa, e o último sai pela esquerda no fim.
 - Com `prefers-reduced-motion`, as ilustrações ficam paradas, a lata não segue o mouse nem balança, e as etapas só se movem junto com a rolagem da pessoa (nada anda sozinho).
 - Sem WebGL, aparece a lata em 2D (o rótulo do sabor atual).
@@ -54,8 +55,9 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
 - **SABORES:** a palavra gigante com as letras nas cores dos sabores e um parágrafo curto.
 - **Carrossel de produtos:** "Sabores da casa", setas ← → e o botão "Ver todos os sabores" (vai para `#/sabores`). Cada painel mostra só o nome e a foto da lata (renderizada a partir do modelo 3D) na cor do sabor. Ao passar o mouse (ou focar), uma segunda imagem de fundo, chapada e ilustrada, aparece por três círculos que crescem; a lata continua no centro e surgem os botões "Conhecer o sabor" e "Onde achar".
 - **Faixa amarela "Na sua órbita":** fotos inclinadas, como polaroides, que se mexem um pouco com a rolagem; fotos em `public/img/fotos/`, com a lata renderizada no lugar enquanto não existem.
-- **Chamada:** "VOCÊ BEBERIA TODO DIA?" em arco, o foguete com rastro e o botão "Pedir Órbita na minha cidade" (vai para `#/onde`).
-- **Rodapé com joguinho:** o Tito corre sobre uma linha e asteroides vêm na direção dele; Espaço (ou toque no botão) faz ele pular. Bateu, o placar zera e recomeça. O jogo só roda enquanto o rodapé está na tela. Com `prefers-reduced-motion`, o jogo só começa quando a pessoa aperta o botão.
+- **Chamada:** "VOCÊ BEBERIA TODO DIA?" em arco, inteira na tela (nenhuma letra cortada nem coberta), o foguete com rastro abaixo dela e o botão "Pedir Órbita na minha cidade" (vai para `#/onde`).
+- **Rodapé:** a marca grande, os links das telas, o contato de exemplo e a nota de marca fictícia (sem joguinho).
+- As frases em arco (a do hero e a da chamada) aparecem inteiras: o caminho é mais longo que o texto.
 
 ## 7. Movimentos que se repetem pela página
 - **Digitação colorida:** alguns títulos (a pergunta do hero, "SABORES", "Sabores da casa", os títulos das telas e a frase em arco da chamada) aparecem letra por letra quando entram na tela, uma vez só, com cada letra entrando colorida e escurecendo, como na abertura.

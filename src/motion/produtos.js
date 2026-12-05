@@ -1,7 +1,7 @@
 /**
  * produtos.js — o carrossel "Sabores da casa": cada painel mostra só o nome e a foto da lata
  * (renderizada do modelo 3D). No hover ou foco, uma ilustração chapada do sabor aparece por três
- * círculos que crescem, e surgem os botões. Também põe as cópias do Tito (joguinho e Missão).
+ * círculos que crescem, e surgem os botões. Também põe a cópia do Tito na Missão.
  */
 import gsap from 'gsap'
 import { SABORES } from '../dados/sabores.js'
