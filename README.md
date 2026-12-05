@@ -7,7 +7,7 @@ O que acontece na página (a tela Início segue a estrutura e o ritmo do site da
 - **Abertura:** "COM GÁS DE OUTRO PLANETA" é escrita letra por letra conforme a página carrega (fontes, rótulos e cena 3D); cada letra entra colorida e escurece.
 - **Hero preso:** a lata 3D (three.js) no centro segue o mouse; nas bordas, o Zuzu pisca, acena e mexe a antena, as flores-estrela balançam, a fruta do sabor balança numa estrela, o planeta boia, a escotilha passa estrelas e o Tito acena. ← → trocam o sabor em laço (a lata gira, a cor muda, a fruta troca).
 - **Rolando o hero:** as ilustrações saem voando, o fundo sobe com a borda curva, aparece "Órbita? Refri? De que planeta você veio?", a lata abre e solta bolhas, os cartões do Diário de bordo atravessam a tela, a frase em arco passa e a lata afunda.
-- **Depois:** duas janelas ilustradas, "SABORES" gigante, o carrossel "Sabores da casa", a chamada com o foguete e o rodapé com o joguinho do Tito (Espaço para pular).
+- **Depois:** duas janelas ilustradas, "SABORES" gigante, o carrossel "Sabores da casa", a chamada com o foguete, a faixa amarela com fotos e o rodapé.
 - **Transição entre telas:** o foguete atravessa a tela e o rastro cobre tudo enquanto o conteúdo troca. Telas: Sabores, Missão e Onde achar (formulário de demonstração).
 
 ## Rodar
@@ -40,7 +40,12 @@ Vite 8 sem framework (HTML, CSS e JS puros), GSAP 3.15 com ScrollTrigger, Lenis 
 | movimento | `src/motion/*.js` (cada arquivo explica o que faz no cabeçalho) |
 | contas testadas (lata, rotas, abertura, formulário) | `src/motion/*-math.js` |
 | modelo 3D da lata | `src/motion/lata3d.js`; carrossel, mouse e posição em `src/motion/lata.js`; a história do hero em `src/motion/hero.js` |
-| joguinho do rodapé | `src/motion/jogo.js` |
+| fotos (janelas e polaroides) | `public/img/fotos/` + `fotos.json` (ver o LEIA-ME de lá) |
 | rótulo da lata | `src/motion/rotulos.js` (desenhado em canvas com as fontes da página) |
 
 Órbita, Tito, os sabores e os pontos de venda são inventados.
+
+## Créditos
+
+- Ícones dos cartões: [Phosphor Icons](https://phosphoricons.com), licença MIT.
+- Fotos de exemplo geradas com IA para o estudo.

@@ -1,13 +1,11 @@
-.rodape { background: var(--creme); padding: clamp(2rem, 5vw, 4rem) var(--margem) 1.6rem; display: grid; gap: 1.6rem; grid-template-columns: minmax(0, 1fr); }
-.jogo { position: relative; height: clamp(260px, 38vh, 340px); overflow: hidden; }
-.jogo__cena { position: absolute; inset: 0; width: 100%; height: 100%; }
-.jogo__tito { position: absolute; left: 12%; bottom: calc(20.7% - 2px); width: clamp(70px, 7vw, 96px); will-change: transform; }
-.jogo__tito svg { width: 100%; height: auto; overflow: visible; }
-.jogo__pedras i { position: absolute; bottom: calc(20.7% - 2px); left: 0; width: 38px; height: 34px; border-radius: 46% 54% 40% 60% / 55% 50% 50% 45%; background: #8C8FB0; box-shadow: inset -6px -4px 0 #6C6F94, inset 6px 4px 0 #A9ACC8; border: 2px solid var(--tinta); will-change: transform; }
-.jogo__placar { position: absolute; right: 0; top: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
-.jogo__botao { position: absolute; left: 50%; bottom: 6%; translate: -50% 0; }
-.botao--estrela { background: var(--estrela); border-color: var(--tinta); box-shadow: 0 4px 0 var(--tinta); }
-.rodape__linha { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; }
-.rodape__links { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; }
-.rodape__links a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 600; text-underline-offset: .25em; }
-.rodape__nota { font-size: .95rem; max-width: 52ch; }
+.rodape { background: var(--creme); padding: clamp(5rem, 10vw, 8rem) var(--margem) 1.6rem; display: grid; gap: clamp(1.6rem, 3vw, 2.4rem); grid-template-columns: minmax(0, 1fr); }
+.rodape__marca { color: var(--tinta); font-weight: 300; }
+.rodape__grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 1.6rem 2rem; align-items: start; border-top: 1.5px solid var(--tinta); padding-top: 1.6rem; }
+.rodape__links { display: grid; gap: .2rem; }
+.rodape__links a { display: inline-flex; min-height: 40px; align-items: center; font-size: 1.15rem; text-decoration: none; }
+.rodape__links a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.rodape__contato { display: grid; gap: .3rem; }
+.rodape__contato p:first-child { font-weight: 600; }
+.rodape__nota { font-size: .95rem; max-width: 40ch; justify-self: end; }
+.rodape__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; font-size: .9rem; padding-top: 1rem; }
+@media (max-width: 760px) { .rodape__grade { grid-template-columns: minmax(0, 1fr); } .rodape__nota { justify-self: start; } }

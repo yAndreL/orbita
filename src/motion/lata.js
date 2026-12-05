@@ -68,18 +68,19 @@ export function montarLata({ rotulos, reduzido, cena3d, historia, aoTrocar }) {
     mouse.ay += (mouse.y - mouse.ay) * 0.07
     const W = innerWidth, H = innerHeight, celular = W < 760
     const d = suave(historia.desce), fundo = suave(historia.afunda)
-    const c = historia.cartoes, emCartoes = c > 0 && c < 1, baixa = suave(Math.min(1, c * 5))
-    // peso do mouse: total com o hero parado, menor enquanto os cartões passam
-    const solto = Math.max(1 - d, emCartoes ? 0.55 : 0)
+    const c = historia.cartoes, baixa = suave(Math.min(1, c * 5))
+    const parado = 1 - d // peso do balanço e do mouse no hero parado
     const balanco = reduzido ? 0 : 1
+    // ao descer, a lata tomba de lado (até ~40° no meio) e endireita na base
+    const tombo = Math.sin(Math.PI * d) * -26
     cena3d.definir({
-      x: W / 2 + mouse.ax * W * 0.025 * solto,
-      y: mix(H * (celular ? 0.47 : 0.5), H * 0.99, d) + baixa * H * 0.12 + fundo * H * 0.8 + Math.sin(t * 1.2) * 8 * (1 - d) * balanco,
-      alt: mix(H * (celular ? 0.56 : 0.74), H * (celular ? 0.62 : 0.84), d) * mix(1, 0.86, baixa),
-      // gira no próprio eixo ao descer (uma volta) e com os cartões (duas voltas)
-      angulo: estado.angulo + d * 360 + c * 720 + mouse.ax * 22 * solto + Math.sin(t * 0.7) * 6 * (1 - d) * balanco,
-      inclinaZ: mix(-18, 0, d) + mouse.ax * 6 * solto,
-      inclinaX: mix(6, 30, d) - mouse.ay * 12 * solto,
+      x: W / 2 + mouse.ax * W * 0.025 * parado,
+      y: mix(H * (celular ? 0.47 : 0.5), H * 0.99, d) + baixa * H * 0.16 + fundo * H * 0.8 + Math.sin(t * 1.2) * 8 * parado * balanco,
+      alt: mix(H * (celular ? 0.56 : 0.74), H * (celular ? 0.6 : 0.8), d) * mix(1, 0.62, baixa),
+      // nos cartões: uma volta inteira, devagar, ao longo de todos eles; o mouse não mexe no giro
+      angulo: estado.angulo + d * 40 + c * 360 + mouse.ax * 22 * parado + Math.sin(t * 0.7) * 6 * parado * balanco,
+      inclinaZ: mix(-18, 0, d) + tombo + mouse.ax * (parado * 6 + baixa * 4),
+      inclinaX: mix(6, 24, d) - mix(0, 6, baixa) - mouse.ay * (parado * 12 + baixa * 6),
       tampa: historia.tampa,
       fixo: estado.fixo,
       faixa: saborDoCarrossel(estado.passo, N),

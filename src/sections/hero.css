@@ -59,11 +59,11 @@
 .cartao:nth-child(even) { rotate: 5deg; top: 12%; }
 .cartao__titulo { margin: -.9rem -.8rem 0; text-align: center; padding: .9em 1em; border-radius: 16px; rotate: -1.5deg; background: var(--sabor-tinta); color: var(--creme); font: 500 1rem/1.15 var(--fonte-texto); text-transform: uppercase; letter-spacing: .02em; transition: background-color var(--dur-3); }
 .cartao p { font-size: .98rem; line-height: 1.45; text-align: center; }
-.cartao__icone { align-self: end; justify-self: center; width: 84px; height: 84px; color: var(--sabor-tinta); }
+.cartao__icone { align-self: end; justify-self: center; width: clamp(88px, 9vw, 120px); height: auto; fill: var(--sabor-tinta); color: var(--sabor-tinta); transition: fill var(--dur-3); }
 
 /* Frase em arco */
-.hero__arco { position: absolute; left: 0; top: 4%; width: 140%; height: auto; overflow: visible; z-index: 3; will-change: transform; }
-.hero__arco text { font: 300 140px/1 var(--fonte-titulo); text-transform: uppercase; letter-spacing: -.02em; fill: var(--tinta); }
+.hero__arco { position: absolute; left: 0; top: 2%; width: 190%; height: auto; overflow: visible; z-index: 3; will-change: transform; }
+.hero__arco text { font: 300 150px/1 var(--fonte-titulo); text-transform: uppercase; letter-spacing: -.02em; fill: var(--tinta); }
 
 /* Bolhas que sobem da lata aberta */
 .hero__bolhas { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
@@ -87,5 +87,5 @@
   .arte--fruta { right: -4%; bottom: 13%; width: 32vw; }
   .hero__pilula { min-width: 8.5em; font-size: 1rem; }
   .cartao { width: 74vw; left: 13vw; min-height: 300px; top: 12%; }
-  .hero__arco { width: 260%; top: 10%; }
+  .hero__arco { width: 340%; top: 10%; }
 }

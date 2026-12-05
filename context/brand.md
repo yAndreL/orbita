@@ -42,5 +42,11 @@ Cores fixas: tinta espacial #1E2459 (texto e formas escuras), creme lunar #FFF4D
 - Títulos com digitação colorida ao aparecer; dobra curva que se estica com a rolagem (creme → amarelo); faixa amarela com polaroides.
 - Fotos das janelas e das polaroides: o André vai gerar com IA a partir dos prompts que mandei; os arquivos entram em `public/img/fotos/` (ver LEIA-ME de lá).
 
+## Rodada 5 (pedido do André)
+- Fotos geradas por ele entraram nas janelas e nas polaroides.
+- Frases em arco precisam aparecer inteiras; o foguete não pode cobrir o texto.
+- Saiu o joguinho do rodapé: rodapé simples (marca grande, links, contato de exemplo, nota).
+- Cartões com ícones de verdade (Phosphor, cheios). Lata: na descida tomba de lado, nos cartões fica pequena e quase em pé girando uma volta só, como na MANA; tampa refeita com base em fotos de tampas reais (friso em gota, linha de corte, aba com furo e fenda, rebite).
+
 ## Em aberto
 - Logo definitivo (hoje é só o nome em Unbounded com o "O" em anel).
