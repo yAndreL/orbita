@@ -71,12 +71,15 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
   /** Escolhe o rótulo: com `fixo`, a textura do sabor; sem ele, o rótulo composto em faixas (troca de sabor). */
   function comporRotulo(angulo, fixo) {
     if (fixo != null) {
-      const t = texSabores[((fixo % N) + N) % N]
+      const s = ((fixo % N) + N) % N
+      const t = texSabores[s]
       t.offset.x = deslocamentoTextura(fixo)
       if (rotuloMat.map !== t) { rotuloMat.map = t; rotuloMat.needsUpdate = true }
+      if (faixaMat.map !== texFaixas[s]) { faixaMat.map = texFaixas[s]; faixaMat.needsUpdate = true }
       return
     }
     if (rotuloMat.map !== textura) { rotuloMat.map = textura; rotuloMat.needsUpdate = true; chave = '' }
+    if (faixaMat.map !== texFaixaComposta) { faixaMat.map = texFaixaComposta; faixaMat.needsUpdate = true }
     const faixas = faixasDoRotulo(angulo, FAIXAS, total)
     const nova = faixas.map((f) => f.sabor).join(',')
     if (nova === chave) return
@@ -90,6 +93,13 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
       if (largura < w + 1) ctx.drawImage(fonte, 0, 0, w + 1 - largura, H, dx + largura, 0, w + 1 - largura, H)
     })
     textura.needsUpdate = true
+    // a faixa do ombro não tem frente: cada faixa só copia a mesma posição da faixa do sabor dela
+    const WF = compFaixa.width, HF = compFaixa.height, wf = WF / FAIXAS
+    faixas.forEach((f, i) => {
+      const x = i * wf, larg = Math.min(wf + 1, WF - x)
+      ctxFaixa.drawImage(faixasSabor[((f.sabor % N) + N) % N], x, 0, larg, HF, x, 0, larg, HF)
+    })
+    texFaixaComposta.needsUpdate = true
   }
 
   // faixa do ombro (uma textura por sabor)
@@ -100,6 +110,14 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
     t.anisotropy = renderer.capabilities.getMaxAnisotropy()
     return t
   })
+
+  // faixa do ombro composta: na troca de sabor, cada faixa vertical segue o mesmo sabor do rótulo
+  const compFaixa = document.createElement('canvas')
+  compFaixa.width = faixasSabor[0].width; compFaixa.height = faixasSabor[0].height
+  const ctxFaixa = compFaixa.getContext('2d')
+  const texFaixaComposta = new CanvasTexture(compFaixa)
+  texFaixaComposta.colorSpace = SRGBColorSpace
+  texFaixaComposta.anisotropy = renderer.capabilities.getMaxAnisotropy()
 
   // ---------- materiais ----------
   const aluminio = new MeshPhysicalMaterial({ color: 0xd9dde4, metalness: 1, roughness: 0.22, clearcoat: 0.4, clearcoatRoughness: 0.3, side: DoubleSide })
@@ -201,7 +219,7 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
   /**
    * Põe a lata na tela: x e y em px (centro), alt = altura em px, angulo = giro em graus,
    * inclinações em graus, tampa 0–1 (aba levantando), fixo = passo do sabor que cobre o rótulo
-   * inteiro (ou null), faixa = índice do sabor da faixa do ombro.
+   * inteiro (ou null: troca de sabor, rótulo e faixa do ombro compostos faixa por faixa).
    */
   function definir({ x, y, alt, angulo, inclinaZ = 0, inclinaX = 0, tampa = 0, fixo = null, faixa = 0 }) {
     const hv = alturaVisivel(), wv = hv * camera.aspect
@@ -212,8 +230,6 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
     // abrir: a ponta do dedo sobe e o nariz empurra a abertura para dentro
     dobradica.rotation.x = -tampa * 0.75
     buraco.visible = tampa >= 0.45
-    const tf = texFaixas[((faixa % N) + N) % N]
-    if (faixaMat.map !== tf) { faixaMat.map = tf; faixaMat.needsUpdate = true }
     comporRotulo(angulo, fixo)
   }
 
@@ -270,8 +286,6 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
     lata.rotation.y = -MathUtils.degToRad(pose.angulo)
     dobradica.rotation.x = 0
     buraco.visible = false
-    const tf = texFaixas[((pose.faixa % N) + N) % N]
-    if (faixaMat.map !== tf) { faixaMat.map = tf; faixaMat.needsUpdate = true }
     comporRotulo(pose.angulo, pose.fixo)
     renderer.setScissorTest(true)
     renderer.setViewport(0, 0, w, h2)

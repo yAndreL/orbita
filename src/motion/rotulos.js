@@ -78,19 +78,49 @@ function desenhar(s) {
   pilula(ctx, cx + 100, H * 0.87, '350 ml', '650 26px "Instrument Sans Variable"', s.tinta, CREME)
   ctx.fillStyle = RASTRO; estrela(ctx, cx + 150, H * 0.3, 18)
 
-  // verso: texto e código de barras, nas duas pontas (que se encontram atrás da lata)
-  const verso = (x0) => {
-    ctx.fillStyle = CREME
-    ctx.beginPath(); ctx.roundRect(x0, 70, 220, H - 140, 26); ctx.fill()
-    ctx.lineWidth = 5; ctx.strokeStyle = TINTA; ctx.stroke()
-    ctx.fillStyle = TINTA; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'
-    ctx.font = '800 24px "Unbounded Variable"'; ctx.fillText(s.planeta.toUpperCase(), x0 + 20, 118)
-    ctx.font = '500 21px "Instrument Sans Variable"'
-    const linhas = ['Refrigerante gaseificado', `sabor ${s.nome.toLowerCase()}.`, '', 'Água gaseificada, suco', `de ${s.nome.toLowerCase()}, açúcar e`, 'ácido cítrico.', '', 'Sirva a 4 °C.', 'Marca fictícia.']
-    linhas.forEach((l, i) => ctx.fillText(l, x0 + 20, 160 + i * 30))
-    for (let i = 0; i < 34; i++) { const w = [2, 3, 5][i % 3]; ctx.fillRect(x0 + 24 + i * 5.2, H - 210, w, 90) }
+  // verso: um painel só, centralizado nas costas da lata (x = 0 = W, onde as pontas se encontram).
+  // Desenhado nas duas pontas do canvas; cada metade é cortada pela borda e as duas formam o painel.
+  const LARG = 330, MARGEM = 26, util = LARG - 2 * MARGEM
+  const quebrar = (texto, fonte) => {
+    ctx.font = fonte
+    const linhas = []
+    let atual = ''
+    for (const p of texto.split(' ')) {
+      const teste = atual ? `${atual} ${p}` : p
+      if (ctx.measureText(teste).width > util && atual) { linhas.push(atual); atual = p } else atual = teste
+    }
+    if (atual) linhas.push(atual)
+    return linhas
   }
-  verso(40); verso(W - 260)
+  const fonteTexto = '500 22px "Instrument Sans Variable"'
+  const blocos = [
+    `Refrigerante gaseificado sabor ${s.nome.toLowerCase()}.`,
+    `Água gaseificada, suco de ${s.nome.toLowerCase()}, açúcar e ácido cítrico.`,
+    'Sirva a 4 °C. Marca fictícia.',
+  ].map((t) => quebrar(t, fonteTexto))
+  const verso = (centro) => {
+    const x0 = centro - LARG / 2, topo = 70, alt = H - 140
+    ctx.fillStyle = CREME
+    ctx.beginPath(); ctx.roundRect(x0, topo, LARG, alt, 26); ctx.fill()
+    ctx.lineWidth = 5; ctx.strokeStyle = TINTA; ctx.stroke()
+    ctx.save()
+    ctx.beginPath(); ctx.roundRect(x0, topo, LARG, alt, 26); ctx.clip()
+    ctx.fillStyle = TINTA; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'
+    let fonteTitulo = 30
+    ctx.font = `800 ${fonteTitulo}px "Unbounded Variable"`
+    while (ctx.measureText(s.planeta.toUpperCase()).width > util && fonteTitulo > 14) { fonteTitulo -= 1; ctx.font = `800 ${fonteTitulo}px "Unbounded Variable"` }
+    let y = topo + 60
+    ctx.fillText(s.planeta.toUpperCase(), x0 + MARGEM, y)
+    ctx.font = fonteTexto
+    y += 46
+    for (const linhas of blocos) { for (const l of linhas) { ctx.fillText(l, x0 + MARGEM, y); y += 30 } y += 16 }
+    const barrasY = topo + alt - 150
+    for (let i = 0; i < 46; i++) { const w = [2, 3, 5][(i * 7) % 3]; ctx.fillRect(x0 + MARGEM + i * (util / 46), barrasY, w, 96) }
+    ctx.font = '500 18px "Instrument Sans Variable"'
+    ctx.fillText('7 891234 567890', x0 + MARGEM, barrasY + 122)
+    ctx.restore()
+  }
+  verso(0); verso(W)
 
   return new Promise((ok) => c.toBlob((b) => ok({ canvas: c, url: URL.createObjectURL(b) }), 'image/png'))
 }
