@@ -61,12 +61,16 @@ export function montarLata({ rotulos, reduzido, cena3d, historia, aoTrocar }) {
     })
   }
 
+  // altura de referência: só muda quando a largura muda (girar o celular), não quando a barra do
+  // navegador aparece ou some ao rolar; assim a lata não dá um pulo de tamanho
+  const tela0 = { W: innerWidth, H: innerHeight }
+
   function quadro(t) {
     if (tela.hidden || !cena3d) return
     if (!historia.ativo && historia.afunda >= 1) return
     mouse.ax += (mouse.x - mouse.ax) * 0.07
     mouse.ay += (mouse.y - mouse.ay) * 0.07
-    const W = innerWidth, H = innerHeight, e = enquadramento(W, H)
+    const W = innerWidth, H = tela0.H, e = enquadramento(W, H)
     const d = suave(historia.desce), fundo = suave(historia.afunda)
     const c = historia.cartoes, baixa = suave(Math.min(1, c * 5))
     const parado = 1 - d // peso do balanço e do mouse no hero parado
@@ -94,6 +98,7 @@ export function montarLata({ rotulos, reduzido, cena3d, historia, aoTrocar }) {
   }
 
   if (cena3d) {
+    window.addEventListener('resize', () => { if (innerWidth !== tela0.W) { tela0.W = innerWidth; tela0.H = innerHeight } })
     gsap.ticker.add((t) => quadro(t))
     window.addEventListener('resize', () => cena3d.redimensionar())
   } else {

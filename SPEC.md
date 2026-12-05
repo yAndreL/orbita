@@ -83,3 +83,5 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
 - Os cards da descida só entram na tela quando chega a vez deles (nenhum aparece na borda no hero parado).
 - Na etapa dos cards, a lata continua visível embaixo deles: a tampa e o topo do rótulo aparecem entre 60% e 100% da altura da tela.
 - A frase em arco "Gás que sobe até a Lua" passa com letra grande (~70 px). "Você beberia todo dia?" vira dois arcos, com letra de pelo menos 34 px.
+- A lata não muda de tamanho quando a barra do navegador aparece ou some ao rolar; só ao girar o celular.
+- As fotos de lata renderizadas (Sabores da casa, janelas) mostram a lata inteira em qualquer densidade de tela.
