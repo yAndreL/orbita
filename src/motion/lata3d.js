@@ -7,7 +7,7 @@
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, CylinderGeometry, LatheGeometry, TorusGeometry,
   BoxGeometry, MeshStandardMaterial, DoubleSide, CanvasTexture, SRGBColorSpace, ACESFilmicToneMapping, Vector2,
-  PMREMGenerator, DirectionalLight, HemisphereLight, MathUtils,
+  PMREMGenerator, DirectionalLight, HemisphereLight, MathUtils, Vector3,
 } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { faixasDoRotulo } from './lata-math.js'
@@ -57,7 +57,7 @@ export function criarLata3D({ canvas, rotulos, total }) {
     chave = nova
     const W = comp.width, H = comp.height, w = W / FAIXAS
     faixas.forEach((f, i) => {
-      const fonte = rotulos[f.sabor].canvas
+      const fonte = rotulos[f.sabor % rotulos.length].canvas
       const sx = f.origem * W, dx = i * w
       const largura = Math.min(w + 1, W - sx)
       ctx.drawImage(fonte, sx, 0, largura, H, dx, 0, largura, H)
@@ -77,13 +77,16 @@ export function criarLata3D({ canvas, rotulos, total }) {
   lata.add(new Mesh(new LatheGeometry(topo.map(([x, y]) => new Vector2(x, y)).reverse(), 96), aluminio))
   const fundo = [[RAIO, -h], [RAIO - 0.03, -h - 0.07], [RAIO - 0.11, -h - 0.15], [RAIO - 0.2, -h - 0.14], [RAIO - 0.3, -h - 0.09], [0, -h - 0.08]]
   lata.add(new Mesh(new LatheGeometry(fundo.map(([x, y]) => new Vector2(x, y)), 96), aluminioEscuro))
+  // lacre: o anel e a aba giram juntos na dobradiça (perto do centro) quando a lata abre
+  const dobradica = new Group()
+  dobradica.position.set(0, h + 0.17, 0.0)
   const lacre = new Mesh(new TorusGeometry(0.1, 0.025, 12, 32), aluminioEscuro)
   lacre.rotation.x = Math.PI / 2
-  lacre.position.set(0, h + 0.17, 0.12)
-  lata.add(lacre)
+  lacre.position.set(0, 0, 0.16)
   const aba = new Mesh(new BoxGeometry(0.16, 0.02, 0.3), aluminioEscuro)
-  aba.position.set(0, h + 0.165, -0.04)
-  lata.add(aba)
+  aba.position.set(0, -0.005, 0.02)
+  dobradica.add(lacre, aba)
+  lata.add(dobradica)
   lata.position.y = 0
   const pivo = new Group()
   pivo.add(lata)
@@ -104,15 +107,25 @@ export function criarLata3D({ canvas, rotulos, total }) {
    * Põe a lata na tela. x e y em px da janela (centro da lata), alt = altura da lata em px,
    * angulo = giro em graus (define o rótulo), inclinação em graus.
    */
-  function definir({ x, y, alt, angulo, inclinaZ = 0, inclinaX = 0 }) {
+  function definir({ x, y, alt, angulo, inclinaZ = 0, inclinaX = 0, tampa = 0 }) {
     const hv = alturaVisivel(), wv = hv * camera.aspect
     pivo.position.set((x / W - 0.5) * wv, (0.5 - y / H) * hv, 0)
     const escala = (alt / H) * hv / ALTURA_TOTAL
     pivo.scale.setScalar(Math.max(0.0001, escala))
     pivo.rotation.set(MathUtils.degToRad(inclinaX), 0, MathUtils.degToRad(inclinaZ))
     lata.rotation.y = -MathUtils.degToRad(angulo)
+    dobradica.rotation.x = -tampa * 1.25
     comporRotulo(angulo)
   }
 
-  return { definir, renderizar: () => renderer.render(cena, camera), redimensionar }
+  const pontoTopo = new Vector3()
+  /** Onde fica, na tela (px), o centro da tampa: de lá saem as bolhas. */
+  function topoNaTela() {
+    pontoTopo.set(0, h + 0.17, 0)
+    lata.localToWorld(pontoTopo)
+    pontoTopo.project(camera)
+    return { x: (pontoTopo.x * 0.5 + 0.5) * W, y: (-pontoTopo.y * 0.5 + 0.5) * H }
+  }
+
+  return { definir, renderizar: () => renderer.render(cena, camera), redimensionar, topoNaTela }
 }

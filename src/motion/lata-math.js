@@ -38,3 +38,6 @@ export function faixasDoRotulo(angulo, faixas, total) {
     return { sabor, origem }
   })
 }
+
+/** Sabor (0 a total-1) do passo n do carrossel, que dá a volta nos dois sentidos. */
+export const saborDoCarrossel = (n, total) => ((n % total) + total) % total

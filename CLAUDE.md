@@ -1,6 +1,6 @@
 # Órbita — refrigerante espacial
 
-Site de uma marca fictícia de refrigerante (estudo de interface do André): cada sabor é um planeta, com abertura em que o foguete sobe conforme a página carrega, transição de foguete entre telas e uma lata 3D (three.js) que se abre por clip-path no início e passeia pela página girando com a rolagem.
+Site de uma marca fictícia de refrigerante (estudo de interface do André): cada sabor é um planeta. A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referência do André), com arte e tema próprios: abertura escrita letra por letra, hero longo com a lata 3D (three.js) seguindo o mouse e ilustrações animadas, e transição de foguete entre telas.
 
 ## Contexto do projeto — Read only when needed
 Não leia estes arquivos no início da sessão nem "por garantia". Abra um arquivo só quando a tarefa atual tocar no tema dele:

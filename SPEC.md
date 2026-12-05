@@ -1,14 +1,14 @@
 # SPEC — Órbita
 
 Comportamento esperado do site. Mudou algo aqui: atualize os testes em `tests/` e só depois o código.
+A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referência do André), com arte, textos e tema próprios (espaço).
 
 ## 1. Abertura (loading)
-- Ao abrir, a tela inteira fica coberta pela abertura: céu escuro e o foguete na base.
-- O foguete sobe conforme a página carrega. O progresso (0 a 100%) é a soma dos pesos das tarefas concluídas: fontes (30), rótulos da lata (30) e cena 3D da lata (40). O número aparece embaixo do foguete.
-- A altura do foguete segue o progresso de forma suave (nunca desce). As estrelas descem mais rápido quando ele acelera, e a fumaça sai do bocal.
-- Em 100% (e com pelo menos ~1,4 s de abertura), o foguete acelera para fora da tela pelo topo e a abertura sobe atrás dele, com a fumaça na borda.
-- A rolagem fica travada durante a abertura.
-- `?pronto` pula a abertura. Com `prefers-reduced-motion`, não há subida: mostra só o número e some com um fade curto.
+- Fundo creme cobrindo a tela. A frase "COM GÁS DE OUTRO PLANETA" vai sendo escrita letra por letra, grande, em caixa alta fina.
+- O número de letras visíveis acompanha o carregamento: progresso (0 a 100%) = soma dos pesos das tarefas concluídas, fontes (30), rótulos da lata (30) e cena 3D (40). Letras visíveis = arredondamento para cima de `progresso / 100 × total de letras` (espaços contam como letra). Nunca diminui.
+- Cada letra nova entra colorida (as cores giram entre as dos sabores e o rosa) e escurece para a cor da tinta logo depois.
+- Com a frase completa (e pelo menos ~1,6 s de abertura), a abertura sobe e sai pelo topo, com a borda de baixo curva.
+- A rolagem fica travada durante a abertura. `?pronto` pula a abertura. Com `prefers-reduced-motion`, a frase aparece inteira e some com um fade curto.
 
 ## 2. Telas e rotas
 - As telas são: `inicio`, `sabores`, `missao`, `onde`.
@@ -23,24 +23,36 @@ Comportamento esperado do site. Mudou algo aqui: atualize os testes em `tests/` 
 - Com a tela coberta, o conteúdo é trocado; depois as faixas saem pelo outro lado, a de tinta primeiro.
 - Cobrir e descobrir levam ~0,5 s cada. Com `prefers-reduced-motion`, vira um fade de 0,2 s.
 
-## 4. Lata 3D
-- A lata é um modelo 3D (three.js) de verdade, feito por código: corpo, tampa com anel e fundo giram juntos. Fica numa camada fixa por cima da página e passeia por ela conforme a rolagem.
-- Percurso no desktop:
-  1. **Início:** a lata aparece à direita, dentro de uma janela que se abre a partir de uma linha fina (clip-path reveal), logo depois da abertura. Parada, ela balança devagar.
-  2. **Seção da lata:** a lata vai para o centro, a seção fica presa e a rolagem gira a lata no eixo vertical.
-  3. **Diário de bordo:** a lata encolhe para a coluna da esquerda, abaixo do título, e gira devagar com a rolagem.
-  4. **Lançamento:** a lata decola pelo topo da tela e some antes do rodapé.
-- No celular (até 860 px), a lata faz os passos 1 e 2 e depois sobe e some.
-- A lata só aparece na tela Início.
-- Há 4 sabores, em ordem: limão, laranja, uva, guaraná. O sabor `i` fica de frente quando o ângulo é `i × 180°`.
-- O rótulo é dividido em 36 faixas verticais. Cada faixa mostra o sabor cujo momento de ficar de frente está mais próximo; ela só troca de sabor quando está de costas (escondida), então a troca nunca aparece.
-- O sabor atual é o arredondamento de `ângulo / 180`, limitado entre 0 e 3. Quando muda, o chão da página e o painel de texto mudam juntos.
-- Com `prefers-reduced-motion`, a lata não passeia nem balança: fica na posição de cada seção e troca de sabor sem girar.
-- Sem WebGL, aparece a lata em 2D (o rótulo do sabor atual) no lugar.
+## 4. Início — hero (preso, longo)
+- O hero fica preso enquanto a rolagem conta uma pequena história (cerca de 5 telas de rolagem):
+  1. **Parado:** fundo da cor do sabor, lata 3D grande e inclinada no centro, ilustrações animadas nas bordas (ver seção 5), e embaixo os botões ← → com a pílula do nome do sabor.
+  2. **A lata segue o mouse:** inclina na direção do ponteiro (até ~12°) e volta ao centro quando o ponteiro sai. Em telas de toque, não há esse efeito.
+  3. **Rolando:** as ilustrações saem voando para fora da tela; o fundo colorido sobe com a borda de baixo curva e revela o creme; a lata endireita e desce até a base da tela, mostrando a tampa.
+  4. **A pergunta:** "ÓRBITA? REFRI? DE QUE PLANETA VOCÊ VEIO?" e "(a gente explica)" aparecem no meio; o lacre da lata abre e sobem bolhas.
+  5. **Os cards:** a pergunta sai inclinando e uma fileira de cards inclinados (os itens do Diário de bordo, cada um com pílula de título, texto e ícone) atravessa a tela da direita para a esquerda, por cima da lata.
+  6. **A frase em arco:** "GÁS QUE SOBE ATÉ A LUA" passa em curva enquanto a lata afunda e sai pela base.
+- **Carrossel de sabores:** ← e → trocam o sabor em laço (depois do guaraná vem o limão). A lata gira meia volta até o próximo sabor (o rótulo troca de costas), o chão muda de cor e a fruta da ilustração troca. Setas do teclado ← → fazem o mesmo quando o hero está na tela.
+- O sabor `n` do carrossel é `n mod 4` (limão, laranja, uva, guaraná), e a lata fica de frente para ele no ângulo `n × 180°`.
+- Com `prefers-reduced-motion`, as ilustrações ficam paradas, a lata não segue o mouse nem balança, e as etapas só se movem junto com a rolagem da pessoa (nada anda sozinho).
+- Sem WebGL, aparece a lata em 2D (o rótulo do sabor atual).
 
-## 5. Diário de bordo
-- Seis cards em duas colunas, à direita do título. Sem deformação ao rolar.
+## 5. Ilustrações do hero
+- Desenhos próprios, chapados, com degradê nas flores, animados em laço suave enquanto o hero está na tela:
+  - **Zuzu, o alienígena** (borda esquerda): pisca a cada poucos segundos, acena com a mão e a antena balança.
+  - **Flores-estrela** (duas ou três): balançam no caule.
+  - **Fruta do sabor** sobre uma estrela que explode: limão, laranja, uva ou guaraná; balança e troca junto com o sabor.
+  - **Planeta com anel** na frente de um sol: boia.
+  - **Escotilha** oval com o espaço e estrelas passando.
+  - **Tito**, o astronauta: flutua e acena.
+- Cada movimento usa só transform e opacity e para quando o hero sai da tela.
 
-## 6. Onde achar
+## 6. Início — depois do hero
+- **Duas janelas:** dois painéis lado a lado, ilustrados (lata e planetas), no lugar das fotos da referência.
+- **SABORES:** a palavra gigante com as letras nas cores dos sabores e um parágrafo curto.
+- **Carrossel de produtos:** "Sabores da casa", setas ← → e o botão "Ver todos os sabores" (vai para `#/sabores`); um painel por sabor, na cor dele, com o nome e a lata.
+- **Chamada:** "VOCÊ BEBERIA TODO DIA?" em arco, o foguete com rastro e o botão "Pedir Órbita na minha cidade" (vai para `#/onde`).
+- **Rodapé com joguinho:** o Tito corre sobre uma linha e asteroides vêm na direção dele; Espaço (ou toque no botão) faz ele pular. Bateu, o placar zera e recomeça. O jogo só roda enquanto o rodapé está na tela. Com `prefers-reduced-motion`, o jogo só começa quando a pessoa aperta o botão.
+
+## 7. Onde achar
 - O formulário pede cidade e e-mail. Sem cidade ou com e-mail inválido, mostra o erro junto do campo e não confirma.
 - Válido: mostra a confirmação na própria tela, dizendo que nesta demonstração nada é enviado.

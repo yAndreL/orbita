@@ -74,3 +74,18 @@ describe('faixasDoRotulo', () => {
     for (const x of faixasDoRotulo(275, 36, 4)) { expect(x.origem).toBeGreaterThanOrEqual(0); expect(x.origem).toBeLessThan(1) }
   })
 })
+
+import { saborDoCarrossel } from '../src/motion/lata-math.js'
+
+describe('saborDoCarrossel', () => {
+  it('dá a volta nos quatro sabores', () => {
+    expect([0, 1, 2, 3, 4, 5].map((n) => saborDoCarrossel(n, 4))).toEqual([0, 1, 2, 3, 0, 1])
+  })
+  it('funciona para trás (negativos)', () => {
+    expect([-1, -2, -4, -5].map((n) => saborDoCarrossel(n, 4))).toEqual([3, 2, 0, 3])
+  })
+  it('com saborDaFatia num total enorme, o laço segue trocando só de costas', () => {
+    // n = 5 (laranja) de frente em 900°: a fatia da frente mostra 5 → laranja
+    expect(saborDoCarrossel(saborDaFatia(900, 180, 1e6), 4)).toBe(1)
+  })
+})

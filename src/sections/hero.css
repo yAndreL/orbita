@@ -1,42 +1,90 @@
-.hero {
-  position: relative; isolation: isolate;
-  min-height: max(100svh, 660px);
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
-  column-gap: 2rem;
-  padding: clamp(6rem, 13vh, 8.5rem) var(--margem) clamp(.8rem, 2.4vh, 1.6rem);
-}
-.hero__cena { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-.hero__texto { grid-column: 1; grid-row: 1; align-self: start; display: grid; gap: 1.4rem; max-width: 30rem; }
-.hero__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
-.hero__girar { background: none; border: 0; padding: .6em 0; min-height: 44px; cursor: pointer; text-decoration: underline; }
+/* Hero longo: o palco fica preso (sticky) enquanto a rolagem conta a história (hero.js). */
+.hero { position: relative; height: 620vh; background: var(--creme); }
+.hero__palco { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; }
 
-/* A janela: o planeta do sabor numa cápsula escura; a lata 3D é desenhada por cima, no centro */
-.hero__janela {
-  grid-column: 2; grid-row: 1; justify-self: center; align-self: stretch;
-  position: relative; width: min(100%, 470px); min-height: 380px; margin-bottom: 1.2rem;
-  border-radius: 999px; overflow: hidden; background: var(--sabor-tinta);
-  border: var(--borda); box-shadow: 8px 8px 0 var(--tinta);
+/* Fundo da cor do sabor, com a borda de baixo curva; sobe ao rolar */
+.hero__fundo {
+  position: absolute; left: -10%; right: -10%; top: 0; height: calc(100% + 16vh); z-index: -1;
+  background: var(--chao); transition: background-color var(--dur-3) var(--ease-in-out);
+  border-radius: 0 0 50% 50% / 0 0 14vh 14vh; will-change: transform;
 }
-.hero__planeta { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero__tito { grid-column: 2; grid-row: 1; justify-self: start; align-self: end; width: clamp(130px, 12vw, 190px); margin: 0 0 -1.5rem -3.5rem; z-index: 6; position: relative; }
-.tito { width: 100%; height: auto; overflow: visible; }
-.tito__braco { transform-origin: 104px 176px; transform-box: view-box; }
-.hero__titulo { grid-column: 1 / -1; grid-row: 2; position: relative; z-index: 1; display: grid; color: var(--tinta); }
-.hero__linha--duas { display: none !important; }
-.hero__linha + .hero__linha { margin-top: -.02em; }
 
+/* Ilustrações nas bordas */
+.hero__arte { position: absolute; inset: 0; pointer-events: none; }
+.arte { position: absolute; will-change: transform; }
+.arte svg { width: 100%; height: auto; overflow: visible; display: block; }
+.arte--zuzu { left: -2.5%; top: 16%; width: clamp(170px, 24vw, 360px); }
+.arte--planeta { left: 17%; top: 4%; width: clamp(110px, 13vw, 200px); }
+.arte--flor1 { left: 2%; bottom: -6%; width: clamp(70px, 8vw, 120px); }
+.arte--flor2 { left: 11%; bottom: -12%; width: clamp(56px, 6.4vw, 96px); }
+.arte--tito { right: 15%; top: 9%; width: clamp(90px, 9vw, 140px); }
+.arte--escotilha { right: 3%; top: 10%; width: clamp(70px, 8vw, 120px); }
+.arte--flor3 { right: -1%; top: 44%; width: clamp(60px, 6.5vw, 100px); }
+.arte--fruta { right: 5%; bottom: 7%; width: clamp(130px, 15vw, 230px); }
+
+.zuzu__olhos { transform-box: fill-box; transform-origin: 50% 55%; }
+.zuzu__antena { transform-box: view-box; transform-origin: 168px 34px; }
+.zuzu__mao { transform-box: view-box; transform-origin: 250px 170px; }
+.flor { transform-box: view-box; transform-origin: 80px 320px; }
+.flor__cabeca { transform-box: view-box; transform-origin: 80px 80px; }
+.fruta__estouro { transform-box: fill-box; transform-origin: 50% 50%; }
+.fruta__item { transform-box: view-box; transform-origin: 130px 130px; }
+.fruta__item:not(.ativa) { opacity: 0; }
+.planetinha__sol { transform-box: fill-box; transform-origin: 50% 50%; }
+.escotilha__ceu { will-change: transform; }
+
+/* Carrossel de sabores */
+.hero__controles { position: absolute; left: 50%; bottom: clamp(1.2rem, 4vh, 2.6rem); translate: -50% 0; display: flex; align-items: center; gap: clamp(.8rem, 3vw, 2.4rem); z-index: 6; }
+.redondo { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--creme); color: var(--tinta); cursor: pointer; transition: transform var(--dur-1) var(--ease-out); }
+.redondo svg { width: 22px; height: 22px; }
+.redondo:active { transform: scale(.94); }
+@media (hover: hover) { .redondo:hover { transform: scale(1.06); } }
+.hero__pilula { display: grid; min-width: 11em; min-height: 52px; place-items: center; padding: 0 1.6em; border-radius: 999px; background: var(--sabor-tinta); color: var(--creme); font: 500 1.15rem/1 var(--fonte-texto); overflow: hidden; transition: background-color var(--dur-3); }
+.hero__pilula span { display: block; white-space: nowrap; }
+
+/* A pergunta */
+.hero__pergunta { position: absolute; left: 0; right: 0; top: 17%; text-align: center; display: grid; gap: 1.2rem; justify-items: center; opacity: 0; z-index: 2; padding: 0 var(--margem); }
+.hero__pergunta h2 { font-size: clamp(2rem, 1rem + 4.4vw, 5rem); line-height: .95; }
+.hero__pergunta p { font-size: clamp(1rem, .9rem + .4vw, 1.3rem); }
+
+/* Cards que atravessam a tela */
+.hero__cartoes { position: absolute; left: 0; top: 12%; display: flex; gap: clamp(1.2rem, 3vw, 3rem); padding: 2rem 0; z-index: 7; will-change: transform; }
+.cartao {
+  flex: none; width: clamp(240px, 22vw, 320px); min-height: clamp(300px, 36vh, 380px);
+  display: grid; grid-template-rows: auto auto 1fr; gap: 1rem; padding: 1.4rem 1.4rem 1.6rem;
+  background: #fff; border-radius: 22px; box-shadow: 0 2px 0 rgba(30,36,89,.08);
+}
+.cartao:nth-child(odd) { rotate: -6deg; }
+.cartao:nth-child(even) { rotate: 5deg; translate: 0 2.5rem; }
+.cartao__titulo { justify-self: stretch; text-align: center; padding: .7em 1em; border-radius: 12px; background: var(--sabor-tinta); color: var(--creme); font: 500 1rem/1.15 var(--fonte-texto); text-transform: uppercase; letter-spacing: .02em; transition: background-color var(--dur-3); }
+.cartao p { font-size: .98rem; line-height: 1.45; text-align: center; }
+.cartao__icone { align-self: end; justify-self: center; width: 84px; height: 84px; color: var(--sabor-tinta); }
+
+/* Frase em arco */
+.hero__arco { position: absolute; left: 0; top: 4%; width: 140%; height: auto; overflow: visible; z-index: 3; will-change: transform; }
+.hero__arco text { font: 300 140px/1 var(--fonte-titulo); text-transform: uppercase; letter-spacing: -.02em; fill: var(--tinta); }
+
+/* Bolhas que sobem da lata aberta */
+.hero__bolhas { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+.hero__bolhas i { position: absolute; left: 0; top: 0; border-radius: 50%; border: 2px solid var(--tinta); will-change: transform, opacity; }
+
+/* A lata 3D, numa camada fixa por cima (lata.js) */
 .lata3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 5; pointer-events: none; }
-.lata__plana { display: none; position: absolute; left: 50%; top: 50%; width: 42%; aspect-ratio: 74 / 140; translate: -50% -50%; border: var(--borda); border-radius: 18px; background-size: auto 100%; background-position: 50% 0; box-shadow: 4px 4px 0 var(--tinta); }
+.lata__plana { display: none; position: fixed; left: 50%; top: 50%; width: min(26vw, 190px); aspect-ratio: 74 / 140; translate: -50% -50%; z-index: 5; border-radius: 18px; background-size: auto 100%; background-position: 50% 0; box-shadow: 0 10px 30px rgba(30,36,89,.25); }
 .sem-webgl .lata__plana { display: block; }
 .sem-webgl .lata3d { display: none; }
 
 @media (max-width: 760px) {
-  .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; min-height: 0; gap: 1rem; }
-  .hero__texto { grid-column: 1; }
-  .hero__janela { grid-column: 1; grid-row: 2; width: min(78vw, 330px); min-height: 0; height: min(64vh, 440px); margin: 0; }
-  .hero__tito { grid-column: 1; grid-row: 2; justify-self: start; width: 120px; margin: 0 0 -1rem 0; }
-  .hero__titulo { grid-row: 3; }
-  .hero__linha--uma { display: none !important; }
-  .hero__linha--duas { display: block !important; }
+  .hero { height: 560vh; }
+  .arte--zuzu { left: -14%; top: 22%; width: 46vw; }
+  .arte--planeta { left: 2%; top: 9%; width: 26vw; }
+  .arte--flor1 { left: 4%; bottom: 4%; width: 16vw; }
+  .arte--flor2 { display: none; }
+  .arte--tito { right: 22%; top: 11%; width: 20vw; }
+  .arte--escotilha { right: 2%; top: 13%; width: 15vw; }
+  .arte--flor3 { right: -4%; top: 52%; width: 15vw; }
+  .arte--fruta { right: -4%; bottom: 13%; width: 32vw; }
+  .hero__pilula { min-width: 8.5em; font-size: 1rem; }
+  .cartao { width: 72vw; min-height: 300px; }
+  .hero__arco { width: 260%; top: 10%; }
 }
