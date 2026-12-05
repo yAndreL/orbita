@@ -1,4 +1,4 @@
-.chamada { position: relative; background: var(--creme); padding: clamp(3rem, 8vw, 6rem) var(--margem) clamp(3rem, 8vw, 6rem); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; overflow: hidden; min-height: 92svh; align-content: center; }
+.chamada { position: relative; z-index: 1; background: var(--creme); padding: clamp(3rem, 8vw, 6rem) var(--margem) clamp(3rem, 8vw, 6rem); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; overflow: hidden; min-height: 92svh; align-content: center; }
 .chamada__arco { width: min(1400px, 100%); height: auto; overflow: visible; }
 .chamada__arco text { font: 300 104px/1 var(--fonte-titulo); text-transform: uppercase; fill: var(--tinta); letter-spacing: -.02em; }
 .chamada__foguete { position: absolute; left: -2%; top: 46%; width: clamp(200px, 30vw, 440px); height: auto; overflow: visible; }

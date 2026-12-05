@@ -7,6 +7,8 @@
  */
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { posicaoCartao } from './cartoes-math.js'
+import { digitar } from './digitar.js'
 
 const $ = (s, r = document) => r.querySelector(s)
 const $$ = (s, r = document) => [...r.querySelectorAll(s)]
@@ -48,14 +50,17 @@ function lacos() {
 
 export function montarHero({ reduzido }) {
   const hero = $('.hero')
-  const historia = { progresso: 0, desce: 0, tampa: 0, afunda: 0, ativo: true }
+  const historia = { progresso: 0, desce: 0, tampa: 0, cartoes: 0, afunda: 0, ativo: true }
   const gatilhos = []
 
   const animacoes = reduzido ? [] : lacos()
   let tocando = false
   const tocar = (sim) => { if (sim !== tocando) { tocando = sim; animacoes.forEach((a) => (sim ? a.play() : a.pause())) } }
 
-  const cartoes = $('.hero__cartoes')
+  const listaCartoes = $$('.cartao')
+  const posicionarCartoes = () => listaCartoes.forEach((el, i) => gsap.set(el, { x: posicaoCartao(i, historia.cartoes, listaCartoes.length) * innerWidth }))
+  posicionarCartoes()
+  const pergunta = $('.hero__pergunta h2')
   const arco = $('.hero__arco')
   const tl = gsap.timeline({ defaults: { ease: 'none' } })
   $$('.arte').forEach((el) => {
@@ -66,9 +71,10 @@ export function montarHero({ reduzido }) {
     .to('.hero__fundo', { yPercent: -118, duration: 1.5, ease: 'power2.inOut' }, 0.6)
     .to(historia, { desce: 1, duration: 1.6 }, 0.6)
     .fromTo('.hero__pergunta', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 1.8)
+    .call(() => digitar(pergunta), null, 1.85)
     .to(historia, { tampa: 1, duration: 0.6, ease: 'power2.out' }, 2.4)
     .to('.hero__pergunta', { rotation: -9, xPercent: -70, opacity: 0, duration: 1.1, ease: 'power2.in' }, 3.4)
-    .fromTo(cartoes, { x: () => innerWidth }, { x: () => -cartoes.scrollWidth, duration: 4.6 }, 3.4)
+    .to(historia, { cartoes: 1, duration: 4.6, onUpdate: posicionarCartoes }, 3.4)
     .fromTo(arco, { x: () => innerWidth * 1.05 }, { x: () => -arco.getBoundingClientRect().width * 0.95, duration: 2.8 }, 7.0)
     .to(historia, { afunda: 1, duration: 1.4, ease: 'power1.in' }, 8.6)
     .to({}, { duration: 0.2 }, 9.8)

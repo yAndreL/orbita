@@ -1,0 +1,18 @@
+.faixa { position: relative; background: #FFD372; min-height: 110svh; display: grid; place-items: center; padding: 18vh var(--margem) 22vh; isolation: isolate; }
+.faixa__texto { position: relative; z-index: 1; text-align: center; display: grid; gap: 1rem; justify-items: center; max-width: min(88vw, 860px); }
+.faixa__arroba { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .02em; }
+.faixa__titulo { font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.8rem); text-wrap: balance; }
+.polaroide { position: absolute; margin: 0; width: clamp(150px, 20vw, 290px); aspect-ratio: 1; border-radius: 26px; overflow: hidden; background: var(--j-chao, #eee); box-shadow: 0 18px 40px rgba(30,36,89,.18); will-change: transform; }
+.polaroide__img { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.polaroide.sem-foto .polaroide__img { background-size: auto 88%; background-repeat: no-repeat; rotate: 18deg; inset: -8%; }
+.polaroide--1 { left: 6%; top: 52%; rotate: -10deg; }
+.polaroide--2 { right: 7%; top: 14%; rotate: 12deg; }
+.polaroide--3 { right: 14%; bottom: 6%; rotate: -6deg; width: clamp(120px, 14vw, 210px); }
+
+/* Dobra: a curva da cor da seção de cima se estica para baixo com a rolagem (dobras.js) */
+.dobra { position: absolute; left: 0; right: 0; top: 0; height: clamp(40px, 7vw, 110px); z-index: 2; pointer-events: none; transform-origin: 50% 0; }
+.dobra svg { display: block; width: 100%; height: 100%; }
+.dobra path { fill: var(--creme); }
+.dobra--amarela { top: 100%; }
+.dobra--amarela path { fill: #FFD372; }
+@media (max-width: 760px) { .polaroide--1 { top: 66%; left: 2%; } .polaroide--2 { top: 6%; right: 2%; } .polaroide--3 { display: none; } }

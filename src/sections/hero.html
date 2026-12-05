@@ -4,44 +4,50 @@
     <div class="hero__fundo"></div>
 
     <div class="hero__arte" aria-hidden="true">
-      <div class="arte arte--zuzu" data-sai="-1.2,-0.3,-35"><svg class="zuzu" viewBox="-20 -60 340 420" aria-hidden="true">
+      <div class="arte arte--zuzu" data-sai="-1.2,-0.3,-35"><svg class="zuzu" viewBox="-30 -80 380 450" aria-hidden="true">
   <defs>
-    <clipPath id="zuzu-corpo"><path d="M60 120 C40 60 110 20 170 30 C240 40 280 110 270 190 C262 260 250 320 190 340 C130 356 70 330 50 270 C36 225 74 180 60 120 Z"/></clipPath>
+    <linearGradient id="zuzu-g" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#3CCFDC"/><stop offset="1" stop-color="#1A93C2"/></linearGradient>
+    <linearGradient id="zuzu-braco" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#22A9CB"/><stop offset="1" stop-color="#46D6E0"/></linearGradient>
+    <clipPath id="zuzu-corpo"><path d="M62 128 C44 64 112 22 172 30 C244 40 282 112 272 194 C264 262 252 322 192 340 C132 356 72 332 52 272 C38 226 76 186 62 128 Z"/></clipPath>
   </defs>
+  <ellipse cx="160" cy="352" rx="96" ry="10" fill="#1E2459" opacity=".12"/>
   <g class="zuzu__antena">
-    <path d="M168 34 C166 6 176 -18 196 -34" fill="none" stroke="var(--tinta)" stroke-width="6" stroke-linecap="round"/>
-    <circle cx="198" cy="-38" r="14" fill="var(--estrela)" stroke="var(--tinta)" stroke-width="5"/>
+    <path d="M150 40 C140 10 128 -14 112 -34" fill="none" stroke="#1A93C2" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="108" cy="-40" r="13" fill="#FFE27A"/>
+    <path d="M196 40 C204 8 220 -14 240 -26" fill="none" stroke="#1A93C2" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="246" cy="-30" r="11" fill="#FF8DC2"/>
   </g>
   <g class="zuzu__mao">
-    <path d="M250 170 C280 150 296 120 300 92" fill="none" stroke="var(--tinta)" stroke-width="34" stroke-linecap="round"/>
-    <path d="M250 170 C280 150 296 120 300 92" fill="none" stroke="#3FC1C9" stroke-width="24" stroke-linecap="round"/>
-    <path d="M288 96 C280 70 284 50 294 50 C302 50 302 66 302 74 C302 56 310 40 320 44 C328 48 322 66 318 76 C326 64 336 62 338 70 C340 82 326 100 314 110 C304 118 292 112 288 96 Z" fill="#3FC1C9" stroke="var(--tinta)" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M246 178 C268 166 286 140 294 110 L314 116 C306 154 284 188 256 200 Z" fill="url(#zuzu-braco)"/>
+    <path d="M292 112 C284 84 290 60 300 58 C308 57 309 74 308 86 C312 64 322 48 332 52 C340 56 334 76 328 90 C338 78 350 78 352 86 C354 98 338 116 322 124 C308 130 296 126 292 112 Z" fill="#46D6E0"/>
   </g>
-  <path d="M60 120 C40 60 110 20 170 30 C240 40 280 110 270 190 C262 260 250 320 190 340 C130 356 70 330 50 270 C36 225 74 180 60 120 Z" fill="#3FC1C9"/>
-  <g clip-path="url(#zuzu-corpo)" fill="none" stroke="var(--tinta)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M70 210 c10 -14 26 -14 30 0 c4 14 -14 22 -22 12" />
-    <path d="M200 250 l14 -20 l10 22 l16 -18 l8 24"/>
-    <circle cx="120" cy="290" r="18" fill="#FF5FA2" stroke="none"/>
-    <ellipse cx="120" cy="290" rx="30" ry="7" transform="rotate(-18 120 290)"/>
-    <path d="M220 180 c8 0 12 6 12 12 c0 10 -14 14 -20 6 c-8 -10 2 -26 16 -24 c16 2 22 22 12 34"/>
-    <path d="M90 160 l6 10 l12 2 l-9 8 l2 12 l-11 -6 l-11 6 l2 -12 l-9 -8 l12 -2 Z" fill="var(--estrela)" stroke="none"/>
-    <path d="M160 320 q10 -10 20 0 q10 10 20 0"/>
-    <path d="M240 290 l0 0" stroke-width="10"/>
-    <circle cx="190" cy="300" r="4" fill="var(--creme)" stroke="none"/><circle cx="150" cy="230" r="4" fill="var(--creme)" stroke="none"/>
-    <circle cx="250" cy="230" r="5" fill="var(--creme)" stroke="none"/><circle cx="76" cy="250" r="5" fill="var(--creme)" stroke="none"/>
-    <path d="M130 250 c-6 -8 4 -16 10 -10 c6 -6 16 2 10 10 l-10 10 Z" fill="#FF5FA2" stroke="none"/>
+  <path d="M62 128 C44 64 112 22 172 30 C244 40 282 112 272 194 C264 262 252 322 192 340 C132 356 72 332 52 272 C38 226 76 186 62 128 Z" fill="url(#zuzu-g)"/>
+  <g clip-path="url(#zuzu-corpo)" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#A6F1F6">
+      <path d="M78 216 c8 -12 24 -12 26 2 c2 12 -14 18 -20 8"/>
+      <path d="M226 190 c8 0 12 6 12 12 c0 10 -14 14 -20 6 c-8 -10 2 -26 16 -24 c16 2 22 22 12 34"/>
+      <path d="M150 300 c-8 -10 4 -20 12 -12 c8 -8 20 2 12 12 l-12 12 Z"/>
+      <path d="M96 290 q8 -8 16 0 q8 8 16 0 q8 -8 16 0"/>
+    </g>
+    <g stroke="#FFE27A"><path d="M206 262 l12 -18 l10 20 l14 -16 l8 22"/><path d="M80 170 l0 0"/></g>
+    <g stroke="#FF8DC2">
+      <circle cx="122" cy="246" r="9"/><circle cx="122" cy="232" r="6"/><circle cx="135" cy="240" r="6"/><circle cx="131" cy="255" r="6"/><circle cx="114" cy="256" r="6"/><circle cx="109" cy="241" r="6"/>
+      <path d="M238 300 c-4 -10 8 -16 12 -8 c4 -8 16 -2 12 8 l-12 10 Z"/>
+    </g>
+    <g fill="#FFE27A" stroke="none"><path d="M98 188 l5 9 l10 1 l-7 7 l2 10 l-10 -5 l-9 5 l2 -10 l-7 -7 l10 -1 Z"/><path d="M182 230 l3 6 l7 1 l-5 5 l1 7 l-6 -3 l-6 3 l1 -7 l-5 -5 l7 -1 Z"/></g>
+    <g fill="#fff" stroke="none" opacity=".85"><circle cx="196" cy="300" r="3.5"/><circle cx="150" cy="210" r="3"/><circle cx="252" cy="232" r="4"/><circle cx="70" cy="252" r="4"/><circle cx="170" cy="268" r="2.5"/></g>
+    <g stroke="#FF8DC2" fill="#FF8DC2"><circle cx="190" cy="198" r="9" stroke="none"/></g>
+    <ellipse cx="190" cy="198" rx="18" ry="5" stroke="#FFE27A" transform="rotate(-20 190 198)"/>
   </g>
-  <path d="M60 120 C40 60 110 20 170 30 C240 40 280 110 270 190 C262 260 250 320 190 340 C130 356 70 330 50 270 C36 225 74 180 60 120 Z" fill="none" stroke="var(--tinta)" stroke-width="6"/>
-  <ellipse cx="160" cy="118" rx="74" ry="56" fill="#9BE7EC"/>
   <g class="zuzu__olhos">
-    <circle cx="130" cy="112" r="24" fill="#fff" stroke="var(--tinta)" stroke-width="5"/>
-    <circle cx="190" cy="106" r="24" fill="#fff" stroke="var(--tinta)" stroke-width="5"/>
-    <circle cx="134" cy="116" r="10" fill="var(--tinta)"/><circle cx="194" cy="110" r="10" fill="var(--tinta)"/>
-    <circle cx="138" cy="111" r="3.5" fill="#fff"/><circle cx="198" cy="105" r="3.5" fill="#fff"/>
-    <circle cx="160" cy="74" r="12" fill="#fff" stroke="var(--tinta)" stroke-width="4"/><circle cx="161" cy="76" r="5" fill="var(--tinta)"/>
+    <ellipse cx="118" cy="118" rx="19" ry="22" fill="#fff"/><ellipse cx="166" cy="104" rx="21" ry="24" fill="#fff"/><ellipse cx="214" cy="116" rx="18" ry="21" fill="#fff"/>
+    <circle cx="122" cy="122" r="9" fill="#1E2459"/><circle cx="170" cy="108" r="10" fill="#1E2459"/><circle cx="217" cy="120" r="8.5" fill="#1E2459"/>
+    <circle cx="125" cy="118" r="3" fill="#fff"/><circle cx="174" cy="104" r="3.4" fill="#fff"/><circle cx="220" cy="116" r="2.8" fill="#fff"/>
   </g>
-  <path d="M138 148 Q162 168 188 144" fill="none" stroke="var(--tinta)" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="110" cy="146" r="9" fill="#FF5FA2" opacity=".85"/><circle cx="214" cy="138" r="9" fill="#FF5FA2" opacity=".85"/>
+  <path d="M128 152 C146 176 188 178 206 150 C190 158 146 160 128 152 Z" fill="#1E2459"/>
+  <path d="M152 164 C162 172 180 172 188 162 C178 160 160 160 152 164 Z" fill="#FF8DC2"/>
+  <ellipse cx="98" cy="150" rx="13" ry="8" fill="#FF8DC2" opacity=".75"/><ellipse cx="236" cy="146" rx="12" ry="8" fill="#FF8DC2" opacity=".75"/>
+  <ellipse cx="128" cy="344" rx="26" ry="12" fill="#167FAE"/><ellipse cx="200" cy="344" rx="26" ry="12" fill="#167FAE"/>
 </svg>
 </div>
       <div class="arte arte--planeta" data-sai="-0.6,-1.2,-40"><svg class="planetinha" viewBox="0 0 260 260" aria-hidden="true">
@@ -87,50 +93,50 @@
 </svg>
 </div>
       <div class="arte arte--tito" data-sai="0.5,-1.3,30"><svg class="tito" viewBox="0 0 300 340" role="img" aria-label="Tito, o astronauta da Órbita, acenando e segurando uma lata">
-      <g stroke="var(--tinta)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M150 32 L160 8" fill="none"/>
-        <rect x="86" y="146" width="128" height="112" rx="32" fill="#3A4290"/>
-        <g fill="none">
-          <path d="M126 252 C118 276 108 292 100 304" stroke-width="40"/>
-          <path d="M176 252 C188 270 204 282 218 288" stroke-width="40"/>
-          <path d="M126 252 C118 276 108 292 100 304" stroke="var(--creme)" stroke-width="30"/>
-          <path d="M176 252 C188 270 204 282 218 288" stroke="var(--creme)" stroke-width="30"/>
-        </g>
-        <path d="M80 296 C84 318 112 326 124 312 C128 302 116 292 104 290 Z" fill="var(--rastro)"/>
-        <path d="M212 270 C236 268 250 292 236 304 C224 312 206 302 204 288 Z" fill="var(--rastro)"/>
-        <g fill="none">
-          <path d="M198 178 C214 188 226 200 232 214" stroke-width="38"/>
-          <path d="M198 178 C214 188 226 200 232 214" stroke="var(--creme)" stroke-width="28"/>
-        </g>
-        <g class="tito__lata">
-          <rect x="222" y="150" width="34" height="62" rx="8" fill="var(--chao)"/>
-          <rect x="222" y="170" width="34" height="16" fill="var(--creme)" stroke-width="4"/>
-          <ellipse cx="239" cy="151" rx="15" ry="4.5" fill="#dfe3ea" stroke-width="4"/>
-          <circle cx="231" cy="214" r="15" fill="var(--rastro)"/>
-        </g>
-        <rect x="100" y="140" width="100" height="124" rx="44" fill="var(--creme)"/>
-        <rect x="124" y="174" width="52" height="40" rx="10" fill="var(--tinta)" stroke="none"/>
-        <path d="M104 236 C134 246 166 246 196 236" fill="none" stroke-width="4" opacity=".35"/>
-        <g class="tito__braco">
-          <path d="M104 176 C84 160 70 136 64 112" fill="none" stroke-width="38"/>
-          <path d="M104 176 C84 160 70 136 64 112" fill="none" stroke="var(--creme)" stroke-width="28"/>
-          <circle cx="62" cy="102" r="17" fill="var(--rastro)"/>
-        </g>
-        <ellipse cx="150" cy="144" rx="44" ry="12" fill="#cfd5e2"/>
-        <circle cx="150" cy="86" r="66" fill="var(--creme)"/>
-        <path d="M106 90 C106 60 126 44 150 44 C174 44 194 60 194 90 C194 116 174 130 150 130 C126 130 106 116 106 90 Z" fill="var(--tinta)"/>
-      </g>
-      <circle cx="160" cy="6" r="7" fill="var(--estrela)" stroke="var(--tinta)" stroke-width="4"/>
-      <circle cx="138" cy="194" r="6" fill="var(--estrela)"/><circle cx="153" cy="194" r="6" fill="var(--rastro)"/><circle cx="168" cy="194" r="6" fill="var(--sabor-claro)"/>
-      <path d="M118 74 C122 62 132 54 144 52" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".85"/>
-      <rect x="133" y="80" width="10" height="17" rx="5" fill="#fff"/>
-      <rect x="157" y="80" width="10" height="17" rx="5" fill="#fff"/>
-      <path d="M140 107 Q150 115 160 107" stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-      <circle cx="124" cy="104" r="6" fill="var(--rastro)" opacity=".9"/><circle cx="176" cy="104" r="6" fill="var(--rastro)" opacity=".9"/>
-    </svg></div>
+  <defs>
+    <linearGradient id="tito-visor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34408F"/><stop offset="1" stop-color="#141A4A"/></linearGradient>
+    <linearGradient id="tito-capacete" x1="0" y1="0" x2="1" y2="1"><stop offset=".45" stop-color="#FFF7E8"/><stop offset="1" stop-color="#E5D7BD"/></linearGradient>
+  </defs>
+  <path d="M150 34 L162 8" stroke="#1E2459" stroke-width="4" stroke-linecap="round"/>
+  <use href="#estrela" x="152" y="-6" width="22" height="22" fill="#FFD447"/>
+  <rect x="88" y="148" width="124" height="110" rx="30" fill="#3A4290"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M126 250 C118 274 108 290 100 302" stroke="#F3E8D2" stroke-width="32"/>
+    <path d="M176 250 C188 268 204 280 218 286" stroke="#F3E8D2" stroke-width="32"/>
+  </g>
+  <path d="M82 296 C84 316 110 324 122 312 C128 302 116 292 104 290 Z" fill="#FF5FA2"/>
+  <path d="M84 306 C92 318 112 320 120 312" fill="none" stroke="#D93E84" stroke-width="5" stroke-linecap="round"/>
+  <path d="M212 270 C234 268 248 290 236 302 C224 310 206 300 204 288 Z" fill="#FF5FA2"/>
+  <path d="M198 178 C214 188 226 200 232 214" fill="none" stroke="#F3E8D2" stroke-width="28" stroke-linecap="round"/>
+  <g class="tito__lata">
+    <rect x="222" y="150" width="32" height="62" rx="8" fill="var(--chao)"/>
+    <rect x="222" y="168" width="32" height="14" fill="#FFF4DE" opacity=".9"/>
+    <ellipse cx="238" cy="151" rx="14" ry="4" fill="#DCE1E9"/>
+    <rect x="222" y="150" width="9" height="62" rx="4" fill="#fff" opacity=".25"/>
+    <circle cx="231" cy="214" r="14" fill="#FF5FA2"/>
+  </g>
+  <rect x="100" y="140" width="100" height="124" rx="44" fill="#FFF4DE"/>
+  <path d="M168 142 C196 150 202 186 198 230 C196 252 184 262 166 264 C184 240 186 182 168 142 Z" fill="#E9DCC3"/>
+  <rect x="124" y="174" width="52" height="40" rx="10" fill="#1E2459"/>
+  <circle cx="138" cy="190" r="5.5" fill="#FFD447"/><circle cx="152" cy="190" r="5.5" fill="#FF5FA2"/><circle cx="166" cy="190" r="5.5" fill="#3FC1C9"/>
+  <rect x="134" y="201" width="32" height="5" rx="2.5" fill="#FFF4DE" opacity=".45"/>
+  <path d="M106 238 C134 248 166 248 194 238" fill="none" stroke="#E9DCC3" stroke-width="5" stroke-linecap="round"/>
+  <g class="tito__braco">
+    <path d="M104 176 C84 160 70 136 64 112" fill="none" stroke="#FFF4DE" stroke-width="28" stroke-linecap="round"/>
+    <circle cx="62" cy="102" r="16" fill="#FF5FA2"/>
+  </g>
+  <ellipse cx="150" cy="144" rx="44" ry="11" fill="#D9DEE8"/>
+  <circle cx="150" cy="86" r="66" fill="url(#tito-capacete)"/>
+  <path d="M106 90 C106 60 126 44 150 44 C174 44 194 60 194 90 C194 116 174 130 150 130 C126 130 106 116 106 90 Z" fill="url(#tito-visor)"/>
+  <path d="M118 74 C122 62 132 54 144 52" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".8"/>
+  <circle cx="183" cy="108" r="4" fill="#fff" opacity=".5"/>
+  <ellipse cx="138" cy="88" rx="5.5" ry="8.5" fill="#fff"/><ellipse cx="162" cy="88" rx="5.5" ry="8.5" fill="#fff"/>
+  <path d="M140 106 Q150 114 160 106" stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <ellipse cx="125" cy="104" rx="7" ry="4.5" fill="#FF5FA2" opacity=".8"/><ellipse cx="175" cy="104" rx="7" ry="4.5" fill="#FF5FA2" opacity=".8"/>
+</svg></div>
       <div class="arte arte--escotilha" data-sai="1.3,-0.6,35"><svg class="escotilha" viewBox="0 0 160 300" aria-hidden="true">
   <defs><clipPath id="escotilha-vidro"><ellipse cx="80" cy="150" rx="62" ry="132"/></clipPath></defs>
-  <ellipse cx="80" cy="150" rx="74" ry="144" fill="#C9D3E6" stroke="var(--tinta)" stroke-width="5"/>
+  <ellipse cx="80" cy="150" rx="74" ry="144" fill="#D7DEEC"/><ellipse cx="86" cy="152" rx="70" ry="140" fill="#B9C3D8"/>
   <ellipse cx="80" cy="150" rx="62" ry="132" fill="#232A6B"/>
   <g clip-path="url(#escotilha-vidro)">
     <g class="escotilha__ceu">
@@ -180,7 +186,7 @@
   <g class="fruta__item" data-fruta="2">
     <path d="M130 46 C150 30 176 34 186 46 C168 58 146 58 130 46 Z" fill="#2F6B3A"/>
     <path d="M130 46 L128 70" stroke="#5B3A1E" stroke-width="6" stroke-linecap="round"/>
-    <g fill="#6B3FB8" stroke="#3E2385" stroke-width="4">
+    <g fill="#6B3FB8">
       <circle cx="100" cy="90" r="24"/><circle cx="148" cy="90" r="24"/><circle cx="124" cy="96" r="24"/>
       <circle cx="88" cy="132" r="24"/><circle cx="136" cy="132" r="24"/><circle cx="112" cy="134" r="24"/><circle cx="160" cy="128" r="24"/>
       <circle cx="102" cy="172" r="24"/><circle cx="148" cy="170" r="24"/><circle cx="124" cy="206" r="24"/>
@@ -188,10 +194,10 @@
     <g fill="#fff" opacity=".55"><circle cx="92" cy="82" r="6"/><circle cx="140" cy="82" r="6"/><circle cx="80" cy="124" r="6"/><circle cx="128" cy="124" r="6"/><circle cx="96" cy="164" r="6"/><circle cx="118" cy="198" r="6"/></g>
   </g>
   <g class="fruta__item" data-fruta="3">
-    <path d="M86 70 C40 90 40 180 92 200 C120 210 140 180 134 130 C130 92 116 62 86 70 Z" fill="#D7262E" stroke="#7A1712" stroke-width="5"/>
+    <path d="M86 70 C40 90 40 180 92 200 C120 210 140 180 134 130 C130 92 116 62 86 70 Z" fill="#D7262E"/>
     <ellipse cx="96" cy="140" rx="26" ry="34" fill="#fff"/>
     <circle cx="98" cy="142" r="16" fill="#1E1414"/><circle cx="103" cy="136" r="5" fill="#fff"/>
-    <path d="M170 92 C214 100 222 170 184 196 C160 212 140 190 142 150 C144 116 150 88 170 92 Z" fill="#D7262E" stroke="#7A1712" stroke-width="5"/>
+    <path d="M170 92 C214 100 222 170 184 196 C160 212 140 190 142 150 C144 116 150 88 170 92 Z" fill="#D7262E"/>
     <ellipse cx="178" cy="150" rx="22" ry="28" fill="#fff"/>
     <circle cx="179" cy="151" r="13" fill="#1E1414"/><circle cx="183" cy="146" r="4" fill="#fff"/>
     <path d="M104 66 C110 44 132 34 150 40" fill="none" stroke="#2F6B3A" stroke-width="7" stroke-linecap="round"/>

@@ -1,4 +1,4 @@
-.rodape { background: var(--creme); padding: clamp(2rem, 5vw, 4rem) var(--margem) 1.6rem; display: grid; gap: 1.6rem; grid-template-columns: minmax(0, 1fr); border-top: 2px solid var(--tinta); }
+.rodape { background: var(--creme); padding: clamp(2rem, 5vw, 4rem) var(--margem) 1.6rem; display: grid; gap: 1.6rem; grid-template-columns: minmax(0, 1fr); }
 .jogo { position: relative; height: clamp(260px, 38vh, 340px); overflow: hidden; }
 .jogo__cena { position: absolute; inset: 0; width: 100%; height: 100%; }
 .jogo__tito { position: absolute; left: 12%; bottom: calc(20.7% - 2px); width: clamp(70px, 7vw, 96px); will-change: transform; }
