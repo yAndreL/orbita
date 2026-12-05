@@ -1,4 +1,4 @@
-.tela-sabores, .tela-missao, .tela-onde { padding: clamp(7rem, 16vh, 10rem) 0 clamp(4rem, 8vw, 6rem); }
+.tela-sabores, .tela-missao, .tela-onde { min-height: 100svh; padding: clamp(7rem, 16vh, 10rem) 0 clamp(4rem, 8vw, 6rem); }
 .tela__topo { display: grid; gap: 1rem; max-width: 46rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
 .tela__topo .titulo { font-size: clamp(2.6rem, 1.6rem + 4vw, 5rem); outline: none; }
 

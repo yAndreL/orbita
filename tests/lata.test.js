@@ -55,3 +55,22 @@ describe('deslocamentoRotulo', () => {
     }
   })
 })
+
+import { faixasDoRotulo } from '../src/motion/lata-math.js'
+
+describe('faixasDoRotulo', () => {
+  it('divide a volta no número de faixas pedido', () => {
+    expect(faixasDoRotulo(0, 36, 4)).toHaveLength(36)
+  })
+  it('cada faixa segue saborDaFatia pelo seu centro', () => {
+    const f = faixasDoRotulo(190, 36, 4)
+    expect(f[18].sabor).toBe(1)  // faixa de 180° a 190°, de frente
+    expect(f[0].sabor).toBe(2)   // faixa de 0°, de costas: já mostra o próximo
+  })
+  it('a origem no rótulo começa meia faixa antes do centro e fica entre 0 e 1', () => {
+    const f = faixasDoRotulo(0, 36, 4)
+    // faixa 0 cobre 0°–10°, centro em 5°: centro no rótulo = 0,5 + 5/360
+    expect(f[0].origem).toBeCloseTo(0.5)
+    for (const x of faixasDoRotulo(275, 36, 4)) { expect(x.origem).toBeGreaterThanOrEqual(0); expect(x.origem).toBeLessThan(1) }
+  })
+})

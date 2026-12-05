@@ -23,3 +23,18 @@ export function deslocamentoRotulo(fatia, sabor) {
   const d = ((fatia - sabor * 180) / 360 + 0.5) % 1
   return d < 0 ? d + 1 : d
 }
+
+/**
+ * Divide a volta do rótulo em `faixas` faixas verticais. Para cada uma, diz qual sabor ela
+ * mostra no ângulo atual e de onde (0–1, a borda esquerda) copiar no rótulo daquele sabor.
+ */
+export function faixasDoRotulo(angulo, faixas, total) {
+  const passo = 360 / faixas
+  return Array.from({ length: faixas }, (_, i) => {
+    const centro = passo * (i + 0.5)
+    const sabor = saborDaFatia(angulo, centro, total)
+    let origem = deslocamentoRotulo(centro, sabor) - passo / 720
+    if (origem < 0) origem += 1
+    return { sabor, origem }
+  })
+}

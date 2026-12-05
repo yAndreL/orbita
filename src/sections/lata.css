@@ -15,19 +15,7 @@
 .lata__painel [data-campo] { will-change: transform, opacity; }
 
 .lata__cena { position: relative; height: 100%; display: grid; place-items: center; }
-.lata__chao { position: absolute; left: 50%; bottom: 10%; width: min(70%, 380px); aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: var(--sabor-tinta); opacity: .9; }
-.lata__escala { position: relative; transform-origin: 50% 50%; }
-.lata__corpo { position: relative; width: 200px; height: 380px; perspective: 1400px; }
-.lata__giro { position: absolute; left: 100px; top: 0; width: 0; height: 100%; transform-style: preserve-3d; will-change: transform; }
-.lata__fatia { position: absolute; top: 0; height: 100%; backface-visibility: hidden; background-repeat: no-repeat; }
-.lata__luz {
-  position: absolute; inset: 0 0 0 0; pointer-events: none; border-radius: 3px;
-  background: linear-gradient(90deg, rgba(20,24,60,.42) 0%, rgba(20,24,60,.08) 14%, rgba(255,255,255,.38) 27%, rgba(255,255,255,.04) 38%, rgba(0,0,0,0) 62%, rgba(20,24,60,.16) 82%, rgba(20,24,60,.5) 100%);
-}
-.lata__tampa, .lata__base { position: absolute; left: -10px; width: 220px; height: 60px; overflow: visible; }
-.lata__tampa { top: -30px; }
-.lata__base { bottom: -30px; }
-
+.lata__chao { position: absolute; left: 50%; top: 50%; width: min(78%, 420px); aspect-ratio: 1; translate: -50% -40%; border-radius: 50%; background: var(--sabor-tinta); opacity: .9; }
 .lata__indice { display: grid; gap: .6rem; justify-self: end; }
 .lata__indice button {
   display: flex; align-items: center; gap: .6rem; min-height: 44px; padding: 0 .9rem 0 .45rem;

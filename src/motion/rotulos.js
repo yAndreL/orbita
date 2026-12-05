@@ -1,6 +1,6 @@
 /**
  * rotulos.js — desenha o rótulo de cada sabor num canvas (com as fontes da página já carregadas)
- * e devolve um URL blob: por sabor. O rótulo dá a volta na lata: a frente fica no meio (x = 50%),
+ * e devolve, por sabor, o canvas (textura da lata 3D) e um URL blob: (miniaturas). O rótulo dá a volta na lata: a frente fica no meio (x = 50%),
  * o verso (ingredientes e código de barras) fica nas pontas, que se encontram atrás.
  */
 export const ROTULO = { largura: 1257, altura: 760 } // 2× (circunferência 628 px × 380 px)
@@ -92,7 +92,7 @@ function desenhar(s) {
   }
   verso(40); verso(W - 260)
 
-  return new Promise((ok) => c.toBlob((b) => ok(URL.createObjectURL(b)), 'image/png'))
+  return new Promise((ok) => c.toBlob((b) => ok({ canvas: c, url: URL.createObjectURL(b) }), 'image/png'))
 }
 
 export async function gerarRotulos(sabores) {

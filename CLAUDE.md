@@ -1,6 +1,6 @@
 # Órbita — refrigerante espacial
 
-Site de uma marca fictícia de refrigerante (estudo de interface do André): cada sabor é um planeta, com loading em contagem regressiva, transição de foguete entre telas, lata 3D que gira com a rolagem e cards em "genie scroll".
+Site de uma marca fictícia de refrigerante (estudo de interface do André): cada sabor é um planeta, com abertura em que o foguete sobe conforme a página carrega, transição de foguete entre telas e uma lata 3D (three.js) que se abre por clip-path no início e passeia pela página girando com a rolagem.
 
 ## Contexto do projeto — Read only when needed
 Não leia estes arquivos no início da sessão nem "por garantia". Abra um arquivo só quando a tarefa atual tocar no tema dele:

@@ -1,26 +1,18 @@
 <section class="hero" aria-labelledby="hero-titulo">
   <svg class="hero__cena" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <use href="#estouro" x="1050" y="40" width="300" height="300" fill="var(--estrela)" class="hero__sol"/>
-    <ellipse cx="1000" cy="520" rx="430" ry="78" fill="none" stroke="var(--estrela)" stroke-width="28" transform="rotate(-14 1000 520)"/>
-    <circle cx="1000" cy="520" r="260" fill="var(--sabor-tinta)"/>
-    <circle cx="905" cy="430" r="46" fill="#fff" opacity=".1"/>
-    <circle cx="1110" cy="600" r="30" fill="#fff" opacity=".1"/>
-    <circle cx="1060" cy="380" r="18" fill="#fff" opacity=".1"/>
-    <path d="M760 420 C820 330 920 286 1010 290" stroke="var(--sabor-claro)" stroke-width="14" fill="none" stroke-linecap="round" opacity=".55"/>
-    <path d="M574 560 C640 610 1360 470 1426 466" stroke="var(--estrela)" stroke-width="28" fill="none" stroke-linecap="round" transform="rotate(-14 1000 520)"/>
+    <use href="#estouro" x="1130" y="30" width="260" height="260" fill="var(--estrela)"/>
     <g class="hero__miudos">
-      <circle cx="560" cy="520" r="40" fill="var(--creme)"/>
-      <ellipse cx="560" cy="520" rx="68" ry="15" fill="none" stroke="var(--tinta)" stroke-width="6" transform="rotate(20 560 520)"/>
-      <circle cx="1390" cy="150" r="24" fill="var(--rastro)"/>
-      <use href="#estrela" x="620" y="120" width="42" height="42" fill="var(--creme)"/>
-      <use href="#estrela" x="1330" y="430" width="30" height="30" fill="var(--creme)"/>
+      <circle cx="560" cy="520" r="34" fill="var(--creme)"/>
+      <g transform="rotate(20 560 520)"><ellipse cx="560" cy="520" rx="62" ry="13" fill="none" stroke="var(--tinta)" stroke-width="6"/></g>
+      <use href="#estrela" x="640" y="130" width="40" height="40" fill="var(--creme)"/>
+      <use href="#estrela" x="1370" y="420" width="30" height="30" fill="var(--creme)"/>
       <use href="#estrela" x="90" y="560" width="34" height="34" fill="var(--tinta)"/>
-      <use href="#estrela" x="760" y="760" width="26" height="26" fill="var(--creme)"/>
       <use href="#estrela" x="470" y="330" width="22" height="22" fill="var(--tinta)"/>
+      <circle cx="1400" cy="640" r="20" fill="var(--rastro)"/>
     </g>
     <g class="hero__bolhas" fill="none" stroke="var(--creme)" stroke-width="4">
-      <circle cx="680" cy="640" r="14"/><circle cx="720" cy="560" r="8"/><circle cx="1260" cy="300" r="12"/>
-      <circle cx="1300" cy="250" r="6"/><circle cx="560" cy="460" r="10"/><circle cx="380" cy="700" r="16"/>
+      <circle cx="680" cy="640" r="14"/><circle cx="720" cy="560" r="8"/><circle cx="1300" cy="300" r="12"/>
+      <circle cx="1330" cy="250" r="6"/><circle cx="500" cy="440" r="10"/><circle cx="380" cy="660" r="16"/>
     </g>
   </svg>
 
@@ -32,41 +24,72 @@
     </div>
   </div>
 
+  <div class="hero__janela" aria-hidden="true">
+    <svg class="hero__planeta" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <clipPath id="anel-frente"><rect x="-400" y="0" width="1200" height="400"/></clipPath>
+      </defs>
+      <use href="#estrela" x="40" y="60" width="26" height="26" fill="var(--creme)"/>
+      <use href="#estrela" x="320" y="120" width="18" height="18" fill="var(--estrela)"/>
+      <use href="#estrela" x="70" y="470" width="20" height="20" fill="var(--estrela)"/>
+      <use href="#estrela" x="330" y="520" width="28" height="28" fill="var(--creme)"/>
+      <circle cx="300" cy="200" r="3" fill="var(--creme)"/><circle cx="90" cy="250" r="2.5" fill="var(--creme)"/><circle cx="240" cy="560" r="3" fill="var(--creme)"/>
+      <g transform="translate(200 330) rotate(-16)">
+        <ellipse cx="0" cy="0" rx="230" ry="44" fill="none" stroke="var(--estrela)" stroke-width="20"/>
+      </g>
+      <circle cx="200" cy="330" r="150" fill="var(--sabor-claro)"/>
+      <circle cx="146" cy="276" r="30" fill="#fff" opacity=".16"/>
+      <circle cx="262" cy="390" r="18" fill="#fff" opacity=".16"/>
+      <path d="M86 290 C106 230 150 196 200 190" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".35"/>
+      <g transform="translate(200 330) rotate(-16)">
+        <ellipse cx="0" cy="0" rx="230" ry="44" fill="none" stroke="var(--estrela)" stroke-width="20" clip-path="url(#anel-frente)"/>
+      </g>
+    </svg>
+    <div class="lata__plana" aria-hidden="true"></div>
+  </div>
+
   <div class="hero__tito">
-    <svg class="tito" viewBox="0 0 360 440" role="img" aria-label="Tito, o astronauta da Órbita, segurando uma lata">
-      <path d="M186 44 L200 12" stroke="var(--tinta)" stroke-width="6" stroke-linecap="round"/>
-      <use href="#estrela" x="188" y="-4" width="26" height="26" fill="var(--estrela)"/>
-      <rect x="98" y="176" width="164" height="150" rx="40" fill="var(--tinta)"/>
-      <path d="M150 326 C140 360 118 380 106 392" stroke="var(--creme)" stroke-width="40" stroke-linecap="round" fill="none"/>
-      <path d="M212 326 C226 352 246 366 262 372" stroke="var(--creme)" stroke-width="40" stroke-linecap="round" fill="none"/>
-      <path d="M84 384 C88 412 120 420 132 404 C138 392 120 378 106 376 Z" fill="var(--rastro)"/>
-      <path d="M252 352 C278 352 292 380 276 392 C262 400 246 388 244 372 Z" fill="var(--rastro)"/>
-      <rect x="114" y="172" width="134" height="176" rx="60" fill="var(--creme)"/>
-      <rect x="148" y="226" width="66" height="54" rx="12" fill="var(--tinta)"/>
-      <circle cx="166" cy="246" r="7" fill="var(--estrela)"/><circle cx="186" cy="246" r="7" fill="var(--rastro)"/><circle cx="206" cy="246" r="7" fill="var(--sabor-claro)"/>
-      <rect x="160" y="262" width="42" height="7" rx="3.5" fill="var(--creme)" opacity=".5"/>
-      <path d="M118 300 C160 312 204 312 246 300" stroke="var(--tinta)" stroke-width="6" fill="none" opacity=".25"/>
-      <use href="#estrela" x="126" y="188" width="18" height="18" fill="var(--rastro)"/>
-      <use href="#estrela" x="222" y="300" width="14" height="14" fill="var(--rastro)"/>
-      <g class="tito__braco">
-        <path d="M128 214 C104 196 86 164 78 138" stroke="var(--creme)" stroke-width="34" stroke-linecap="round" fill="none"/>
-        <circle cx="74" cy="126" r="22" fill="var(--rastro)"/>
+    <svg class="tito" viewBox="0 0 300 340" role="img" aria-label="Tito, o astronauta da Órbita, acenando e segurando uma lata">
+      <g stroke="var(--tinta)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M150 32 L160 8" fill="none"/>
+        <rect x="86" y="146" width="128" height="112" rx="32" fill="#3A4290"/>
+        <g fill="none">
+          <path d="M126 252 C118 276 108 292 100 304" stroke-width="40"/>
+          <path d="M176 252 C188 270 204 282 218 288" stroke-width="40"/>
+          <path d="M126 252 C118 276 108 292 100 304" stroke="var(--creme)" stroke-width="30"/>
+          <path d="M176 252 C188 270 204 282 218 288" stroke="var(--creme)" stroke-width="30"/>
+        </g>
+        <path d="M80 296 C84 318 112 326 124 312 C128 302 116 292 104 290 Z" fill="var(--rastro)"/>
+        <path d="M212 270 C236 268 250 292 236 304 C224 312 206 302 204 288 Z" fill="var(--rastro)"/>
+        <g fill="none">
+          <path d="M198 178 C214 188 226 200 232 214" stroke-width="38"/>
+          <path d="M198 178 C214 188 226 200 232 214" stroke="var(--creme)" stroke-width="28"/>
+        </g>
+        <g class="tito__lata">
+          <rect x="222" y="150" width="34" height="62" rx="8" fill="var(--chao)"/>
+          <rect x="222" y="170" width="34" height="16" fill="var(--creme)" stroke-width="4"/>
+          <ellipse cx="239" cy="151" rx="15" ry="4.5" fill="#dfe3ea" stroke-width="4"/>
+          <circle cx="231" cy="214" r="15" fill="var(--rastro)"/>
+        </g>
+        <rect x="100" y="140" width="100" height="124" rx="44" fill="var(--creme)"/>
+        <rect x="124" y="174" width="52" height="40" rx="10" fill="var(--tinta)" stroke="none"/>
+        <path d="M104 236 C134 246 166 246 196 236" fill="none" stroke-width="4" opacity=".35"/>
+        <g class="tito__braco">
+          <path d="M104 176 C84 160 70 136 64 112" fill="none" stroke-width="38"/>
+          <path d="M104 176 C84 160 70 136 64 112" fill="none" stroke="var(--creme)" stroke-width="28"/>
+          <circle cx="62" cy="102" r="17" fill="var(--rastro)"/>
+        </g>
+        <ellipse cx="150" cy="144" rx="44" ry="12" fill="#cfd5e2"/>
+        <circle cx="150" cy="86" r="66" fill="var(--creme)"/>
+        <path d="M106 90 C106 60 126 44 150 44 C174 44 194 60 194 90 C194 116 174 130 150 130 C126 130 106 116 106 90 Z" fill="var(--tinta)"/>
       </g>
-      <path d="M236 218 C258 230 272 246 280 262" stroke="var(--creme)" stroke-width="34" stroke-linecap="round" fill="none"/>
-      <g class="tito__lata">
-        <rect x="268" y="186" width="50" height="92" rx="10" fill="var(--chao)" stroke="var(--tinta)" stroke-width="4"/>
-        <rect x="268" y="214" width="50" height="22" fill="var(--creme)" stroke="var(--tinta)" stroke-width="4"/>
-        <ellipse cx="293" cy="188" rx="22" ry="6" fill="#d9dde6" stroke="var(--tinta)" stroke-width="4"/>
-        <circle cx="278" cy="266" r="20" fill="var(--rastro)"/>
-      </g>
-      <circle cx="180" cy="118" r="94" fill="var(--creme)"/>
-      <ellipse cx="180" cy="124" rx="72" ry="63" fill="var(--tinta)"/>
-      <path d="M126 96 C136 76 156 66 176 64" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none" opacity=".8"/>
-      <path d="M232 150 C228 162 220 172 210 178" stroke="var(--sabor-claro)" stroke-width="7" stroke-linecap="round" fill="none" opacity=".9"/>
-      <rect x="157" y="108" width="12" height="20" rx="6" fill="#fff" class="tito__olho"/>
-      <rect x="191" y="108" width="12" height="20" rx="6" fill="#fff" class="tito__olho"/>
-      <path d="M166 144 Q180 156 194 144" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
-      <circle cx="148" cy="140" r="7" fill="var(--rastro)" opacity=".85"/><circle cx="212" cy="140" r="7" fill="var(--rastro)" opacity=".85"/>
+      <circle cx="160" cy="6" r="7" fill="var(--estrela)" stroke="var(--tinta)" stroke-width="4"/>
+      <circle cx="138" cy="194" r="6" fill="var(--estrela)"/><circle cx="153" cy="194" r="6" fill="var(--rastro)"/><circle cx="168" cy="194" r="6" fill="var(--sabor-claro)"/>
+      <path d="M118 74 C122 62 132 54 144 52" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".85"/>
+      <rect x="133" y="80" width="10" height="17" rx="5" fill="#fff"/>
+      <rect x="157" y="80" width="10" height="17" rx="5" fill="#fff"/>
+      <path d="M140 107 Q150 115 160 107" stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+      <circle cx="124" cy="104" r="6" fill="var(--rastro)" opacity=".9"/><circle cx="176" cy="104" r="6" fill="var(--rastro)" opacity=".9"/>
     </svg>
   </div>
 
