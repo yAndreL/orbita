@@ -41,3 +41,6 @@ export function faixasDoRotulo(angulo, faixas, total) {
 
 /** Sabor (0 a total-1) do passo n do carrossel, que dá a volta nos dois sentidos. */
 export const saborDoCarrossel = (n, total) => ((n % total) + total) % total
+
+/** Deslocamento horizontal (0–1) da textura do rótulo de um sabor para a frente dele cair no ângulo sabor × 180°. */
+export const deslocamentoTextura = (sabor) => (((0.5 - sabor * 0.5) % 1) + 1) % 1

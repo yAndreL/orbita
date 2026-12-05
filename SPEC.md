@@ -59,6 +59,12 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
 - **Rodapé:** a marca grande, os links das telas, o contato de exemplo e a nota de marca fictícia (sem joguinho).
 - As frases em arco (a do hero e a da chamada) aparecem inteiras: o caminho é mais longo que o texto.
 
+## 6b. Tela Sabores
+- Cada card de sabor mostra a lata 3D (o mesmo modelo do Início), com o rótulo e a faixa daquele sabor, girando devagar no próprio eixo. Com o mouse em cima do card, a lata inclina na direção do ponteiro e gira um pouco mais rápido.
+- As latas só são desenhadas enquanto a tela Sabores está aberta e o card está visível.
+- Sem WebGL, aparece o rótulo plano no lugar. Com `prefers-reduced-motion`, a lata fica parada de frente.
+- Fora da troca de sabor, o rótulo da lata é a própria textura do sabor deslocada (`deslocamento = 0,5 − sabor × 0,5`, em voltas), igual ao que as faixas montariam para aquele sabor.
+
 ## 7. Movimentos que se repetem pela página
 - **Digitação colorida:** alguns títulos (a pergunta do hero, "SABORES", "Sabores da casa", os títulos das telas e a frase em arco da chamada) aparecem letra por letra quando entram na tela, uma vez só, com cada letra entrando colorida e escurecendo, como na abertura.
 - **Dobra entre seções:** onde uma seção creme encontra uma colorida, a borda de baixo da creme é uma curva que se estica para baixo conforme a rolagem (de reta a curva funda), por cima da seção seguinte.

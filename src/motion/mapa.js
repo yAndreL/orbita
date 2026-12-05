@@ -14,6 +14,7 @@ export function montarMapa(rotulos) {
         <circle cx="100" cy="104" r="16" fill="#fff" opacity=".14"/><circle cx="160" cy="160" r="10" fill="#fff" opacity=".14"/>
         <path d="M8 160 C60 190 240 120 252 100" fill="none" stroke="var(--estrela)" stroke-width="12" stroke-linecap="round" transform="rotate(-16 130 130)"/>
       </svg>
+      <canvas class="planeta-card__lata" role="img" aria-label="Lata de ${s.nome} em 3D"></canvas>
       <div class="planeta-card__rotulo" role="img" aria-label="Lata de ${s.nome}" style="background-image:url(${rotulos[i].url})"></div>
       </div>
       <div class="planeta-card__texto">

@@ -18,6 +18,7 @@ import { montarFotos } from './motion/fotos.js'
 import { montarDobras } from './motion/dobras.js'
 import { montarDigitar } from './motion/digitar.js'
 import { montarMapa } from './motion/mapa.js'
+import { montarVitrine } from './motion/vitrine.js'
 import { montarOnde } from './motion/onde.js'
 import { criarTransicao } from './motion/transicao.js'
 import { criarRotas } from './motion/rotas.js'
@@ -68,6 +69,7 @@ async function iniciar() {
   const hero = montarHero({ reduzido })
   montarLata({ rotulos, reduzido, cena3d, historia: hero.historia, aoTrocar: (i) => hero.trocarSabor(i, SABORES[i].nome) })
   montarMapa(rotulos)
+  montarVitrine({ cena3d, reduzido })
   montarOnde()
   if (!pronto && !reduzido) hero.esconder()
 
