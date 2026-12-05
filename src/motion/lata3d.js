@@ -207,7 +207,8 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
 
   let W = 1, H = 1
   function redimensionar() {
-    W = innerWidth; H = innerHeight
+    // tamanho real do canvas na tela (100lvh no celular: não muda quando a barra do navegador some)
+    W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight
     renderer.setSize(W, H, false)
     camera.aspect = W / H
     camera.updateProjectionMatrix()
@@ -257,9 +258,11 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
     for (const p of poses) {
       definir({ x: largura / 2, y: altura / 2, alt: altura * 0.86, ...p })
       renderer.render(cena, camera)
+      // o buffer tem largura × pixelRatio: copia ele inteiro (antes saía só o canto, ampliado, em telas 2×)
+      const fonte = renderer.domElement
       const c = document.createElement('canvas')
-      c.width = largura; c.height = altura
-      c.getContext('2d').drawImage(renderer.domElement, 0, 0)
+      c.width = fonte.width; c.height = fonte.height
+      c.getContext('2d').drawImage(fonte, 0, 0)
       fotos.push(await new Promise((ok) => c.toBlob((b) => ok(URL.createObjectURL(b)), 'image/png')))
     }
     W = salvar.W; H = salvar.H
