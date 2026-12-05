@@ -1,0 +1,7 @@
+.rodape { background: var(--creme); padding: clamp(2.5rem, 6vw, 4rem) var(--margem) 2rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; border-top: var(--borda); }
+.rodape__marca { color: var(--tinta); }
+.rodape__marca span { display: block; white-space: nowrap; }
+.rodape__linha { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; }
+.rodape__links { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; }
+.rodape__links a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 650; text-underline-offset: .25em; }
+.rodape__nota { font-size: .95rem; max-width: 52ch; }

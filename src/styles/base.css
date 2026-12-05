@@ -1,0 +1,74 @@
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: clamp(1rem, .96rem + .2vw, 1.125rem);
+  line-height: 1.55;
+  color: var(--tinta);
+  background: var(--chao);
+  transition: background-color var(--dur-3) var(--ease-in-out);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+body.travado { overflow: hidden; }
+main { overflow-x: clip; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button, input { font: inherit; color: inherit; }
+
+[data-fit] { display: block; width: max-content; white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.miolo { width: min(100% - 2 * var(--margem), var(--largura)); margin-inline: auto; }
+
+.gigante {
+  font-family: var(--fonte-titulo);
+  font-weight: 900;
+  line-height: .86;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+}
+.titulo {
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem);
+  line-height: 1.02;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.lead { font-size: clamp(1.1rem, 1rem + .5vw, 1.35rem); line-height: 1.45; max-width: 34ch; }
+
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; border-radius: 6px; }
+
+/* Botão em pílula com sombra dura (afunda no clique) */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 48px; padding: .8em 1.5em;
+  border: var(--borda); border-radius: 999px;
+  background: var(--creme); color: var(--tinta);
+  font: 650 1rem/1 var(--fonte-texto);
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  box-shadow: var(--sombra-dura);
+  transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out);
+}
+.botao--escuro { background: var(--tinta); color: var(--creme); box-shadow: 5px 5px 0 var(--sabor-tinta); }
+.botao:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 var(--tinta); }
+@media (hover: hover) {
+  .botao:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--tinta); }
+  .botao--escuro:hover { box-shadow: 7px 7px 0 var(--sabor-tinta); }
+  .botao:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 var(--tinta); }
+}
+.link { font-weight: 650; text-underline-offset: .25em; text-decoration-thickness: 2px; }
+
+/* Medidor em bolhas (gás, doçura) */
+.medidor { display: flex; gap: 6px; }
+.medidor i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; }
+.medidor i.cheia { background: currentColor; }
+
+.reduzido *, .reduzido *::before, .reduzido *::after { transition-duration: 1ms !important; animation: none !important; }

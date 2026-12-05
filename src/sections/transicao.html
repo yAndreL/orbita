@@ -1,0 +1,33 @@
+<!-- Desenhos reutilizados (foguete, estrela, bolha) + a camada da transição entre telas -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="foguete" viewBox="0 0 120 230">
+      <path d="M40 150 C38 190 52 214 60 228 C68 214 82 190 80 150 Z" fill="var(--rastro)" class="foguete__fogo"/>
+      <path d="M48 150 C47 176 55 192 60 202 C65 192 73 176 72 150 Z" fill="var(--estrela)" class="foguete__fogo"/>
+      <path d="M30 104 C10 116 6 140 8 160 L34 146 Z" fill="var(--estrela)"/>
+      <path d="M90 104 C110 116 114 140 112 160 L86 146 Z" fill="var(--estrela)"/>
+      <path d="M60 6 C92 34 98 86 92 152 L28 152 C22 86 28 34 60 6 Z" fill="var(--tinta)"/>
+      <path d="M60 6 C76 20 85 36 89 54 L31 54 C35 36 44 20 60 6 Z" fill="var(--rastro)"/>
+      <path d="M86 70 C89 96 89 124 86 150 L80 150 C83 124 83 96 80 70 Z" fill="#3A4290"/>
+      <circle cx="60" cy="92" r="19" fill="var(--creme)"/>
+      <circle cx="60" cy="92" r="12" fill="var(--sabor-claro, #E4F5B5)"/>
+      <path d="M53 87 a9 9 0 0 1 9 -6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="54" y="152" width="12" height="7" rx="2" fill="#3A4290"/>
+    </symbol>
+    <symbol id="estrela" viewBox="0 0 40 40">
+      <path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0 Z"/>
+    </symbol>
+    <symbol id="estouro" viewBox="0 0 200 200">
+      <path d="M100 0 L118 62 L172 26 L142 84 L200 100 L142 116 L172 174 L118 138 L100 200 L82 138 L28 174 L58 116 L0 100 L58 84 L28 26 L82 62 Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="transicao" id="transicao" aria-hidden="true">
+  <svg class="transicao__svg" preserveAspectRatio="none">
+    <path class="transicao__faixa" data-faixa="0" stroke="var(--rastro)"/>
+    <path class="transicao__faixa" data-faixa="1" stroke="var(--estrela)"/>
+    <path class="transicao__faixa" data-faixa="2" stroke="var(--tinta)"/>
+  </svg>
+  <svg class="transicao__foguete" viewBox="0 0 120 230"><use href="#foguete"/></svg>
+</div>

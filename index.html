@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Órbita · refrigerante espacial</title>
+    <meta name="description" content="Órbita, refrigerante de fruta com gás. Quatro sabores, quatro planetas. Marca fictícia, estudo de interface." />
+    <meta name="theme-color" content="#1E2459" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <!-- ?pronto pula a abertura; movimento reduzido decidido antes de qualquer arquivo -->
+    <script>
+      (function () {
+        var q = new URLSearchParams(location.search)
+        var d = document.documentElement
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+        if (q.has('pronto')) d.classList.add('pronto')
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido')
+      })()
+    </script>
+
+    <!-- Estilo crítico: a abertura já nasce cobrindo a tela -->
+    <style>
+      html { background: #1E2459; }
+      body { margin: 0; }
+      .abertura { position: fixed; inset: 0; z-index: 200; background: #1E2459; color: #FFF4DE; }
+      .pronto .abertura { display: none; }
+      .tela[hidden] { display: none !important; }
+    </style>
+
+    <link rel="stylesheet" href="./src/styles/site.css" />
+  </head>
+  <body>
+    <!-- @secao abertura -->
+    <!-- @secao transicao -->
+    <!-- @secao nav -->
+    <main id="conteudo">
+      <div class="tela" data-tela="inicio" data-titulo="Órbita · refrigerante espacial">
+        <!-- @secao hero -->
+        <!-- @secao lata -->
+        <!-- @secao diario -->
+        <!-- @secao lancamento -->
+      </div>
+      <!-- @secao sabores -->
+      <!-- @secao missao -->
+      <!-- @secao onde -->
+    </main>
+    <!-- @secao rodape -->
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+/* Uma folha só, carregada por <link> no index.html. Nunca importe CSS pelo JS. */
+@import './fonts.css';
+@import './tokens.css';
+@import './base.css';
+@import '../sections/abertura.css';
+@import '../sections/transicao.css';
+@import '../sections/nav.css';
+@import '../sections/hero.css';
+@import '../sections/lata.css';
+@import '../sections/diario.css';
+@import '../sections/lancamento.css';
+@import '../sections/sabores.css';
+@import '../sections/missao.css';
+@import '../sections/onde.css';
+@import '../sections/rodape.css';
