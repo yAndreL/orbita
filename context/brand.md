@@ -24,8 +24,9 @@ Cores fixas: tinta espacial #1E2459 (texto e formas escuras), creme lunar #FFF4D
 - Referência principal enviada pelo André: site da MANA yerba mate (ilustração vetorial chapada, cada sabor com seu mundo de cor, foguete com rastro rosa e amarelo, botões em pílula, humor).
 - Direção escolhida: "B — Órbita, refri espacial". Mistura: foguete e humor da MANA, mascote desenhado (PostHog), títulos gigantes em caixa alta (Nike, trocando a fonte proprietária pela Unbounded).
 - Decisão ousada: o chão da página é a cor do sabor atual, e muda inteiro.
-- Efeitos pedidos: loading em contagem regressiva 3·2·1 com decolagem; transição entre telas em que o foguete atravessa a tela e o rastro cobre tudo.
-- Efeitos do catálogo escolhidos: 3D product flip (a rolagem gira a lata e troca o sabor; ref. MAWA) e Genie scroll (cards do "Diário de bordo" se espremem com a velocidade da rolagem).
+- Efeitos pedidos: abertura em que o foguete sobe conforme a página carrega (a contagem 3·2·1 foi reprovada); transição entre telas em que o foguete atravessa a tela e o rastro cobre tudo (aprovada: "ficou muito boa").
+- Efeitos do catálogo: 3D product flip (ref. MAWA) com uma lata 3D de verdade que passeia pela página, e Clip-path reveal (a janela da lata abre a partir de uma linha no início). O Genie scroll foi testado e reprovado; saiu.
+- Rodada 2 de ajustes pedida pelo André: o Tito e o anel do planeta ficaram esquisitos (redesenhados: contorno em tudo, anel com a metade da frente recortada); a tampa e o fundo da lata precisavam girar junto (virou modelo 3D); nenhuma tela pode mostrar a próxima seção sem rolar.
 - Evitar: gradiente roxo-azul de "IA", cards com emoji, hero centralizado com dois botões e mockup, sombra suave em tudo.
 
 ## Em aberto

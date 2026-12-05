@@ -1,7 +1,7 @@
 /**
- * main.js — a abertura começa na hora e segura no "1" até as fontes e os rótulos da lata ficarem
- * prontos. Enquanto isso, monta tudo com a rolagem parada: títulos medidos, lata, genie, telas.
- * ?pronto abre sem abertura.
+ * main.js — a abertura começa na hora e o foguete sobe conforme três tarefas terminam: fontes,
+ * rótulos da lata e cena 3D. Enquanto isso, monta tudo com a rolagem parada. ?pronto abre sem
+ * abertura.
  */
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -13,7 +13,6 @@ import { gerarRotulos } from './motion/rotulos.js'
 import { aplicarSabor } from './motion/sabor.js'
 import { montarHero, esconderHero, entradaHero } from './motion/hero.js'
 import { montarLata } from './motion/lata.js'
-import { montarGenie } from './motion/genie.js'
 import { montarMapa } from './motion/mapa.js'
 import { montarOnde } from './motion/onde.js'
 import { criarTransicao } from './motion/transicao.js'
@@ -25,25 +24,28 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
 const raiz = document.documentElement
 const pronto = raiz.classList.contains('pronto')
 const reduzido = raiz.classList.contains('reduzido')
+const proximoQuadro = () => new Promise((r) => requestAnimationFrame(() => r()))
 
-async function preparar() {
-  await Promise.race([
+async function iniciar() {
+  window.scrollTo(0, 0)
+  aplicarSabor(0)
+
+  const fontes = Promise.race([
     Promise.all([
       document.fonts.load('900 100px "Unbounded Variable"', 'ÓRBITA SOBE A BOLHA'),
       document.fonts.load('600 16px "Instrument Sans Variable"'),
     ]),
     new Promise((r) => setTimeout(r, 3000)),
   ]).catch(() => {})
-  return gerarRotulos(SABORES)
-}
+  const rotulosP = fontes.then(() => gerarRotulos(SABORES))
+  const cenaP = rotulosP.then(async (rotulos) => {
+    await proximoQuadro()
+    const { criarLata3D } = await import('./motion/lata3d.js')
+    return criarLata3D({ canvas: document.querySelector('.lata3d'), rotulos, total: SABORES.length })
+  }).catch(() => null)
+  const fimAbertura = abertura({ reduzido, tarefas: { fontes, rotulos: rotulosP, cena: cenaP } })
 
-async function iniciar() {
-  window.scrollTo(0, 0)
-  aplicarSabor(0)
-  const preparo = preparar()
-  const fimAbertura = abertura({ reduzido, esperar: [preparo] })
-
-  const rotulos = await preparo
+  const [rotulos, cena3d] = await Promise.all([rotulosP, cenaP])
   ajustarTudo()
   const lenis = criarSmooth()
   lenis.stop()
@@ -54,17 +56,14 @@ async function iniciar() {
   copia.setAttribute('aria-label', 'Tito, o astronauta da Órbita, acenando')
   document.querySelector('.missao__tito').appendChild(copia)
 
-  const antes = new Set(ScrollTrigger.getAll())
   montarHero({ reduzido })
   if (!pronto && !reduzido) esconderHero()
-  montarLata({ lenis, rotulos, reduzido })
-  const gatilhos = ScrollTrigger.getAll().filter((g) => !antes.has(g))
-  montarGenie({ lenis, reduzido })
+  const lata = montarLata({ lenis, rotulos, reduzido, revelado: pronto, cena3d })
   montarMapa(rotulos)
   montarOnde()
 
   const transicao = criarTransicao({ reduzido })
-  const rotas = criarRotas({ lenis, transicao, gatilhosInicio: () => gatilhos })
+  const rotas = criarRotas({ lenis, transicao, gatilhosInicio: () => lata.gatilhos })
 
   document.addEventListener('click', (e) => {
     const alvo = e.target.closest('[data-rolar]')
@@ -77,8 +76,8 @@ async function iniciar() {
   document.body.classList.remove('travado')
   lenis.start()
   if (!pronto && !reduzido) {
-    if (rotas.atual() === 'inicio') entradaHero()
-    else gsap.set(['.hero__linha', '.hero__tito', '.hero__texto > *'], { clearProps: 'all' })
+    if (rotas.atual() === 'inicio') entradaHero(lata.revelar)
+    else { gsap.set(['.hero__linha', '.hero__tito', '.hero__texto > *'], { clearProps: 'all' }); lata.revelar().progress(1) }
   }
 }
 

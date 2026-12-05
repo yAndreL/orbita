@@ -1,25 +1,41 @@
 .hero {
-  position: relative; isolation: isolate; overflow: hidden;
-  min-height: max(100svh, 640px);
+  position: relative; isolation: isolate;
+  min-height: max(100svh, 660px);
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: 1fr auto auto;
-  padding: clamp(6rem, 14vh, 9rem) var(--margem) clamp(1rem, 3vh, 2rem);
+  grid-template-rows: 1fr auto;
+  column-gap: 2rem;
+  padding: clamp(6rem, 13vh, 8.5rem) var(--margem) clamp(.8rem, 2.4vh, 1.6rem);
 }
 .hero__cena { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .hero__texto { grid-column: 1; grid-row: 1; align-self: start; display: grid; gap: 1.4rem; max-width: 30rem; }
 .hero__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
 .hero__girar { background: none; border: 0; padding: .6em 0; min-height: 44px; cursor: pointer; text-decoration: underline; }
-.hero__tito { grid-column: 2; grid-row: 1 / 3; justify-self: center; align-self: center; width: clamp(220px, 27vw, 400px); z-index: 2; margin-bottom: -12%; }
+
+/* A janela: o planeta do sabor numa cápsula escura; a lata 3D é desenhada por cima, no centro */
+.hero__janela {
+  grid-column: 2; grid-row: 1; justify-self: center; align-self: stretch;
+  position: relative; width: min(100%, 470px); min-height: 380px; margin-bottom: 1.2rem;
+  border-radius: 999px; overflow: hidden; background: var(--sabor-tinta);
+  border: var(--borda); box-shadow: 8px 8px 0 var(--tinta);
+}
+.hero__planeta { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__tito { grid-column: 2; grid-row: 1; justify-self: start; align-self: end; width: clamp(130px, 12vw, 190px); margin: 0 0 -1.5rem -3.5rem; z-index: 6; position: relative; }
 .tito { width: 100%; height: auto; overflow: visible; }
-.tito__braco { transform-origin: 128px 214px; transform-box: view-box; }
-.hero__titulo { grid-column: 1 / -1; grid-row: 3; position: relative; z-index: 1; display: grid; color: var(--tinta); }
+.tito__braco { transform-origin: 104px 176px; transform-box: view-box; }
+.hero__titulo { grid-column: 1 / -1; grid-row: 2; position: relative; z-index: 1; display: grid; color: var(--tinta); }
 .hero__linha--duas { display: none !important; }
 .hero__linha + .hero__linha { margin-top: -.02em; }
+
+.lata3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 5; pointer-events: none; }
+.lata__plana { display: none; position: absolute; left: 50%; top: 50%; width: 42%; aspect-ratio: 74 / 140; translate: -50% -50%; border: var(--borda); border-radius: 18px; background-size: auto 100%; background-position: 50% 0; box-shadow: 4px 4px 0 var(--tinta); }
+.sem-webgl .lata__plana { display: block; }
+.sem-webgl .lata3d { display: none; }
 
 @media (max-width: 760px) {
   .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; min-height: 0; gap: 1rem; }
   .hero__texto { grid-column: 1; }
-  .hero__tito { grid-column: 1; grid-row: 2; width: min(62vw, 300px); margin: 0 0 -18%; }
+  .hero__janela { grid-column: 1; grid-row: 2; width: min(78vw, 330px); min-height: 0; height: min(64vh, 440px); margin: 0; }
+  .hero__tito { grid-column: 1; grid-row: 2; justify-self: start; width: 120px; margin: 0 0 -1rem 0; }
   .hero__titulo { grid-row: 3; }
   .hero__linha--uma { display: none !important; }
   .hero__linha--duas { display: block !important; }
