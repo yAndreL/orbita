@@ -1,0 +1,33 @@
+<section class="tela tela-onde" data-tela="onde" data-titulo="Onde achar · Órbita" data-chao="#FFA43A" hidden>
+  <div class="miolo onde">
+    <div class="tela__topo onde__topo">
+      <h1 class="titulo" tabindex="-1">Onde achar Órbita</h1>
+      <p class="lead">Os pontos onde o foguete já pousou. Não achou o seu? Peça ao lado.</p>
+    </div>
+    <div class="onde__lista">
+      <ul class="pontos">
+        <li><b>Mercadinho Lua Cheia</b><span>Recife, PE</span><em>Geladeira da entrada</em></li>
+        <li><b>Empório Cratera</b><span>Olinda, PE</span><em>Todos os sabores</em></li>
+        <li><b>Padaria Via Láctea</b><span>João Pessoa, PB</span><em>Só limão e guaraná</em></li>
+        <li><b>Bar do Cometa</b><span>Natal, RN</span><em>Gelada a 4 °C</em></li>
+        <li><b>Quitanda Saturno</b><span>Maceió, AL</span><em>Caixas com 6</em></li>
+      </ul>
+      <p class="onde__nota">Pontos de exemplo.</p>
+    </div>
+    <form class="pedido" novalidate>
+      <h2 class="pedido__titulo">Quero Órbita na minha cidade</h2>
+      <div class="campo">
+        <label for="pedido-cidade">Cidade</label>
+        <input id="pedido-cidade" name="cidade" autocomplete="address-level2" placeholder="Ex.: Caruaru, PE">
+        <p class="campo__erro" id="erro-cidade" aria-live="polite"></p>
+      </div>
+      <div class="campo">
+        <label for="pedido-email">E-mail para avisar quando pousar</label>
+        <input id="pedido-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="ana@exemplo.com">
+        <p class="campo__erro" id="erro-email" aria-live="polite"></p>
+      </div>
+      <button class="botao botao--escuro" type="submit">Pedir Órbita aqui</button>
+      <p class="pedido__ok" role="status" hidden></p>
+    </form>
+  </div>
+</section>

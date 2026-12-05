@@ -1,0 +1,14 @@
+.abertura { display: grid; grid-template-rows: 1fr auto; place-items: center; will-change: transform; }
+.abertura__ceu { position: absolute; inset: 0; overflow: hidden; }
+.abertura__ceu svg { position: absolute; fill: var(--estrela); }
+.abertura__centro { position: relative; display: grid; justify-items: center; gap: clamp(.6rem, 2vh, 1.4rem); align-self: end; }
+.abertura__legenda { font: 600 clamp(1rem, .9rem + .5vw, 1.3rem)/1.2 var(--fonte-texto); min-height: 1.3em; text-align: center; }
+.abertura__legenda span { display: none; }
+.abertura__legenda span:first-child { display: inline; }
+.abertura__numeros { display: grid; font-size: clamp(9rem, 30vw, 22rem); line-height: .8; color: var(--estrela); }
+.abertura__numeros span { grid-area: 1 / 1; text-align: center; opacity: 0; }
+.abertura__numeros span:first-child { opacity: 1; }
+.abertura__base { position: relative; align-self: end; padding-bottom: 4vh; }
+.abertura__foguete { width: clamp(64px, 8vw, 100px); height: auto; overflow: visible; }
+.abertura__foguete .foguete__fogo { transform-origin: 50% 0; transform-box: fill-box; }
+.abertura__fumaca { position: absolute; left: 0; top: 100%; width: 100%; height: clamp(60px, 10vw, 140px); margin-top: -1px; }

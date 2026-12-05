@@ -1,0 +1,32 @@
+# Marca — Órbita
+
+> **Read only when needed:** antes de qualquer UI ou peça visual. Fora dessas situações, não leia.
+
+- Marca fictícia de refrigerante, inventada para este estudo (o André pediu "uma marca de refrigerantes aleatória").
+- Nome: Órbita. Mascote: Tito, um astronauta que segura a lata.
+- Cada sabor é um planeta e tem o próprio "chão" de cor; a página inteira muda de cor junto com o sabor.
+
+## Sabores e cores
+| Sabor | Planeta | Chão | Tinta do sabor | Claro |
+|---|---|---|---|---|
+| Limão | Limercúrio | #B5DC5A | #2E5E1E | #E4F5B5 |
+| Laranja | Laranjúpiter | #FFA43A | #8A3A0C | #FFE0B0 |
+| Uva | Uvano | #A98BF0 | #3E2385 | #E3D8FF |
+| Guaraná | Guaranarte | #FF6B57 | #7A1712 | #FFD3C9 |
+
+Cores fixas: tinta espacial #1E2459 (texto e formas escuras), creme lunar #FFF4DE (painéis), estrela #FFD447, rastro rosa #FF5FA2.
+
+## Tipografia
+- Unbounded (variável, 800–900) só nos títulos gigantes e na marca, em caixa alta.
+- Instrument Sans (variável) no texto e nos botões, em caixa normal.
+
+## Referências visuais
+- Referência principal enviada pelo André: site da MANA yerba mate (ilustração vetorial chapada, cada sabor com seu mundo de cor, foguete com rastro rosa e amarelo, botões em pílula, humor).
+- Direção escolhida: "B — Órbita, refri espacial". Mistura: foguete e humor da MANA, mascote desenhado (PostHog), títulos gigantes em caixa alta (Nike, trocando a fonte proprietária pela Unbounded).
+- Decisão ousada: o chão da página é a cor do sabor atual, e muda inteiro.
+- Efeitos pedidos: loading em contagem regressiva 3·2·1 com decolagem; transição entre telas em que o foguete atravessa a tela e o rastro cobre tudo.
+- Efeitos do catálogo escolhidos: 3D product flip (a rolagem gira a lata e troca o sabor; ref. MAWA) e Genie scroll (cards do "Diário de bordo" se espremem com a velocidade da rolagem).
+- Evitar: gradiente roxo-azul de "IA", cards com emoji, hero centralizado com dois botões e mockup, sombra suave em tudo.
+
+## Em aberto
+- Logo definitivo (hoje é só o nome em Unbounded com o "O" em anel).

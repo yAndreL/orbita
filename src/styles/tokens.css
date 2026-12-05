@@ -1,0 +1,28 @@
+/* Papéis de cor. O "chão" muda com o sabor (o JS troca --chao, --sabor-tinta e --sabor-claro). */
+:root {
+  --chao: #B5DC5A;          /* cor do sabor atual: fundo da página */
+  --sabor-tinta: #2E5E1E;   /* tom escuro do sabor: planeta, detalhes */
+  --sabor-claro: #E4F5B5;   /* tom claro do sabor: brilho, selos */
+
+  --tinta: #1E2459;         /* tinta espacial: texto, formas escuras, sombra dura */
+  --creme: #FFF4DE;         /* creme lunar: painéis e texto sobre a tinta */
+  --estrela: #FFD447;       /* amarelo das estrelas e do rastro */
+  --rastro: #FF5FA2;        /* rosa do rastro do foguete */
+
+  --fonte-titulo: 'Unbounded Variable', 'Arial Black', system-ui, sans-serif;
+  --fonte-texto: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --sombra-dura: 5px 5px 0 var(--tinta);
+  --borda: 2.5px solid var(--tinta);
+  --margem: clamp(1rem, 4vw, 3.5rem);
+  --largura: 1240px;
+
+  /* Movimento (skill motion-ui) */
+  --dur-1: 120ms;   /* hover, press */
+  --dur-2: 220ms;   /* componentes */
+  --dur-3: 380ms;   /* troca de cor do chão */
+  --dur-4: 520ms;   /* cobrir/descobrir na transição */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
