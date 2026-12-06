@@ -5,7 +5,7 @@
  * Devolve objetos com play() e pause(), como os outros laços do hero.
  */
 import gsap from 'gsap'
-import { membro, linha, haste, mola, pontaDe, medir } from './bichos-math.js'
+import { membro, linha, haste, mola, pontaDe, medir, naOrbita } from './bichos-math.js'
 
 const GRAU = 180 / Math.PI
 const $ = (s, r = document) => r.querySelector(s)
@@ -46,7 +46,7 @@ function montarZuzu(olhar) {
     .to(p, { aceno: 0, duration: 0.6, ease: 'power2.inOut' }, '+=1.6')
 
   function quadro(t, dt) {
-    const w = (2 * Math.PI) / 2.6, u = Math.sin(w * t)
+    const w = (2 * Math.PI) / 4.2, u = Math.sin(w * t) // volta de 4,2 s (Lottie da MANA: 4 a 6,3 s)
     // corpo: sobe e desce; embaixo amassa, em cima estica; inclina como gelatina (mais ao acenar)
     const y = -7 * u, vy = -7 * w * Math.cos(w * t)
     const sy = 1 + 0.028 * u, sx = 1 - 0.6 * (sy - 1)
@@ -68,7 +68,7 @@ function montarZuzu(olhar) {
     })
 
     // braço e mão: o braço sobe e oscila, a mão acompanha atrasada, o antebraço curva
-    const w2 = 2 * Math.PI * 1.9, ac = p.aceno
+    const w2 = 2 * Math.PI * 1.2, ac = p.aceno
     const ang = ang0 - ac * 0.25 + ac * 0.3 * Math.sin(w2 * t) + 0.04 * Math.sin(t * 1.3)
     const curva = 0.02 + ac * 0.12 * Math.sin(w2 * t - 0.5)
     const comp = len * (1 + 0.04 * ac)
@@ -87,7 +87,7 @@ function montarZuzu(olhar) {
       o.pupila.setAttribute('transform', `translate(${arred(pupila.x.x)} ${arred(pupila.y.x)})`)
     })
   }
-  return { quadro, extras: [aceno] }
+  return { quadro, extras: [aceno], raiz: svg }
 }
 
 function montarTito() {
@@ -109,14 +109,14 @@ function montarTito() {
 
   function quadro(t, dt) {
     // flutua: sobe e desce e gira de leve em volta do corpo
-    const w = (2 * Math.PI) / 2.8
+    const w = (2 * Math.PI) / 4.6
     const y = -12 * Math.sin(w * t), vy = -12 * w * Math.cos(w * t)
     const gira = 4 * Math.sin(w * 0.8 * t + 1)
     const vGira = (gira - girAntes) / Math.max(dt, 1e-3); girAntes = gira
     todo.setAttribute('transform', `translate(0 ${arred(y)}) rotate(${arred(gira)} 150 190)`)
 
     // braço: sobe e balança, o cotovelo dobra atrasado; a luva vai na ponta
-    const w2 = 2 * Math.PI * 1.8, ac = p.aceno
+    const w2 = 2 * Math.PI * 1.15, ac = p.aceno
     const ang = ang0 + ac * 0.2 + ac * 0.3 * Math.sin(w2 * t) + 0.05 * Math.sin(t * 1.4)
     const curva = -0.06 - ac * 0.16 * Math.sin(w2 * t - 0.8)
     linhaBraco.setAttribute('d', linha(ombro, ang, len, curva))
@@ -144,10 +144,101 @@ function montarTito() {
     brilho.setAttribute('transform', `translate(${arred(passa > 0 && passa < 1 ? passa * 34 : 0)} ${arred(passa > 0 && passa < 1 ? passa * 10 : 0)})`)
     brilho.setAttribute('opacity', passa > 0 && passa < 1 ? arred(0.8 * Math.sin(Math.PI * passa) + 0.2) : 0.8)
   }
-  return { quadro, extras: [aceno] }
+  return { quadro, extras: [aceno], raiz: svg }
 }
 
-/** Liga os dois bichos. Com o mouse, as pupilas do Zuzu seguem o ponteiro; no toque, olham em volta. */
+
+const num = (el, nome) => (el.dataset[nome] || '').split(' ').map(Number)
+
+/**
+ * Personagem genérico: lê as marcas do SVG (data-* e classes b-*) e anima com o ritmo da MANA.
+ * b-todo corpo · b-braco + b-mao aceno · b-olho/b-pupila · b-boca · b-mola-g mola · b-gira giro
+ * contínuo · b-balanca balanço com atraso (data-fase) · b-brilho estrela · b-orbita satélites.
+ */
+function montarGenerico(svg, olhar) {
+  const volta = +svg.dataset.volta || 4.6, flutua = svg.dataset.flutua === '1'
+  const [px, py] = num(svg, 'pes')
+  const todo = svg.querySelector('.b-todo'), sombra = svg.querySelector('.b-sombra')
+  const bracos = [...svg.querySelectorAll('.b-braco')].map((el) => {
+    const ombro = num(el, 'ombro'), ponta = num(el, 'ponta'), [w0, w1] = num(el, 'larg')
+    return { el, mao: el.nextElementSibling, ombro, ponta, w0, w1, giro: ((+el.dataset.giro || 10) * Math.PI) / 180, ...medir(ombro, ponta) }
+  })
+  const olhos = [...svg.querySelectorAll('.b-olho')].map((g) => ({ g, c: num(g, 'centro'), pupila: g.querySelector('.b-pupila') }))
+  const bocas = [...svg.querySelectorAll('.b-boca')].map((g) => ({ g, c: num(g, 'centro') }))
+  const molas = [...svg.querySelectorAll('.b-mola-g')].map((g, i) => {
+    const el = g.querySelector('.b-mola')
+    return { el, ponta: g.querySelector('.b-mola-ponta'), base: num(el, 'base'), c1: num(el, 'c1'), c2: num(el, 'c2'), p: num(el, 'ponta'), i, x: { x: 0, v: 0 }, y: { x: 0, v: 0 } }
+  })
+  const giros = [...svg.querySelectorAll('.b-gira')].map((g) => ({ g, c: num(g, 'centro'), vel: +g.dataset.vel || 6 }))
+  const balancos = [...svg.querySelectorAll('.b-balanca')].map((g) => ({ g, c: num(g, 'centro'), giro: +g.dataset.giro || 6, volta: +g.dataset.volta || volta, fase: +g.dataset.fase || 0 }))
+  const brilhos = [...svg.querySelectorAll('.b-brilho')].map((g) => ({ g, c: num(g, 'centro'), fase: +g.dataset.fase || 0 }))
+  const orbitas = [...svg.querySelectorAll('.b-orbita')].map((g) => ({ g, tras: svg.querySelector('.b-orbita-tras'), c: num(g, 'centro'), rx: +g.dataset.rx, ry: +g.dataset.ry, incl: +g.dataset.incl || 0, volta: +g.dataset.volta || 6, sats: [...g.querySelectorAll('.b-satelite')] }))
+  const pisca = piscador(olhos.map((_, i) => i * 0.035))
+  const pupila = { x: { x: 0, v: 0 }, y: { x: 0, v: 0 } }
+  const p = { aceno: 0 }
+  let inclinaAntes = 0
+  const aceno = gsap.timeline({ repeat: -1, repeatDelay: 2.6 + Math.random() * 1.6, paused: true, delay: 0.6 + Math.random() * 1.5 })
+    .to(p, { aceno: 1, duration: 0.5, ease: 'back.out(1.5)' })
+    .to(p, { aceno: 0, duration: 0.7, ease: 'power2.inOut' }, '+=1.8')
+
+  function quadro(t, dt) {
+    const w = (2 * Math.PI) / volta, u = Math.sin(w * t), ac = p.aceno
+    const y = (flutua ? -12 : -6) * u, vy = (flutua ? -12 : -6) * w * Math.cos(w * t)
+    const sy = flutua ? 1 : 1 + 0.022 * u, sx = flutua ? 1 : 1 - 0.6 * (sy - 1)
+    const inclina = (flutua ? 0 : 2 * Math.sin(w * 0.5 * t + 0.8)) - ac * 2
+    const gira = flutua ? 3.5 * Math.sin(w * 0.8 * t + 1) : 0
+    const vInclina = (inclina + gira - inclinaAntes) / Math.max(dt, 1e-3); inclinaAntes = inclina + gira
+    todo.setAttribute('transform', `translate(0 ${arred(y)}) rotate(${arred(gira)} ${px} ${py - 170}) translate(${px} ${py}) skewX(${arred(inclina)}) scale(${arred(sx)} ${arred(sy)}) translate(${-px} ${-py})`)
+    if (sombra) { sombra.setAttribute('rx', arred((+sombra.getAttribute('data-rx0') || (sombra.dataset.rx0 = sombra.getAttribute('rx'))) * (1 - 0.06 * u))) }
+
+    // braço que acena: sobe, oscila ~1 vez por segundo; a mão vem atrasada (sobreposição)
+    const wa = 2 * Math.PI * 1.1
+    bracos.forEach((b) => {
+      const lado = b.ponta[0] < b.ombro[0] ? -1 : 1
+      const ang = b.ang - lado * ac * 0.32 + ac * b.giro * 1.6 * Math.sin(wa * t) + 0.03 * Math.sin(w * t)
+      const curva = lado * (0.02 + ac * 0.1 * Math.sin(wa * t - 0.5))
+      b.el.setAttribute('d', membro(b.ombro, ang, b.len * (1 + 0.04 * ac), curva, b.w0, b.w1))
+      const pt = pontaDe(b.ombro, ang, b.len * (1 + 0.04 * ac))
+      const mao = ang - Math.atan(3 * curva) + ac * b.giro * 2.2 * Math.sin(wa * t - 1.1) + 0.05 * Math.sin(w * t - 0.8)
+      b.mao?.setAttribute('transform', `translate(${arred(pt[0])} ${arred(pt[1])}) rotate(${arred((mao - b.ang) * GRAU)}) translate(${-b.ponta[0]} ${-b.ponta[1]})`)
+    })
+    bocas.forEach((b) => b.g.setAttribute('transform', `translate(${b.c[0]} ${b.c[1]}) scale(1 ${arred(1 + 0.25 * ac)}) translate(${-b.c[0]} ${-b.c[1]})`))
+
+    // molas: ficam para trás do movimento do corpo e tremem um pouco no aceno
+    molas.forEach((m) => {
+      m.x = mola(m.x, vInclina * 1.1 + 3 * Math.sin(t * 1.7 + m.i * 1.9) + ac * 2.5 * Math.sin(t * 8 + m.i), dt, 60, 6)
+      m.y = mola(m.y, -vy * 0.12, dt, 60, 6)
+      const d = [m.x.x, m.y.x]
+      m.el.setAttribute('d', haste(m.base, m.c1, m.c2, m.p, d))
+      m.ponta?.setAttribute('transform', `translate(${arred(d[0] * 1.05)} ${arred(d[1] * 1.05)})`)
+    })
+    giros.forEach((g) => g.g.setAttribute('transform', `rotate(${arred((t * g.vel) % 360)} ${g.c[0]} ${g.c[1]})`))
+    // balanços com fase: cada parte atrasada em relação à anterior (giros de 5° a 12°, como a MANA)
+    balancos.forEach((b) => g2(b.g, `rotate(${arred(b.giro * Math.sin((2 * Math.PI * t) / b.volta - b.fase))} ${b.c[0]} ${b.c[1]})`))
+    brilhos.forEach((b) => {
+      const k = Math.pow(Math.max(0, Math.sin(t * 1.9 + b.fase)), 6)
+      g2(b.g, `translate(${b.c[0]} ${b.c[1]}) scale(${arred(0.8 + 0.4 * k)}) rotate(${arred(k * 20)}) translate(${-b.c[0]} ${-b.c[1]})`)
+    })
+    orbitas.forEach((o) => o.sats.forEach((s, i) => {
+      const q = naOrbita(o.c, o.rx, o.ry, o.incl, (2 * Math.PI * t) / o.volta + i * Math.PI * 0.9)
+      const alvo = q.frente >= 0 ? o.g : o.tras
+      if (alvo && s.parentNode !== alvo) alvo.appendChild(s)
+      s.setAttribute('transform', `translate(${arred(q.x)} ${arred(q.y)}) scale(${arred(0.85 + 0.15 * q.frente)})`)
+    }))
+
+    const abre = pisca(t)
+    const alvo = olhar(svg, t)
+    pupila.x = mola(pupila.x, alvo[0] * 4.5, dt, 60, 10); pupila.y = mola(pupila.y, alvo[1] * 4.5, dt, 60, 10)
+    olhos.forEach((o, i) => {
+      o.g.setAttribute('transform', `translate(${o.c[0]} ${o.c[1]}) scale(1 ${arred(abre[i])}) translate(${-o.c[0]} ${-o.c[1]})`)
+      o.pupila?.setAttribute('transform', `translate(${arred(pupila.x.x)} ${arred(pupila.y.x)})`)
+    })
+  }
+  return { quadro, extras: [aceno], svg }
+}
+const g2 = (el, tr) => el.setAttribute('transform', tr)
+
+/** Liga os bichos. Com o mouse, as pupilas do Zuzu seguem o ponteiro; no toque, olham em volta. */
 export function montarBichos() {
   const ponteiro = { x: null, y: null }
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -164,11 +255,14 @@ export function montarBichos() {
     if (t > troca) { troca = t + 1.2 + Math.random() * 2; vaguear = [Math.random() * 2 - 1, Math.random() * 1.4 - 0.7] }
     return vaguear
   }
-  const bichos = [montarZuzu(olhar), montarTito()].filter(Boolean)
+  const genericos = [...document.querySelectorAll('svg.bicho')].map((svg) => montarGenerico(svg, olhar))
+  const bichos = [montarZuzu(olhar), montarTito(), ...genericos].filter(Boolean)
+  // só anima quem está no painel visível (o do sabor atual e o que entra na troca)
+  const visivel = (b) => { const svg = b.svg || b.raiz; const pai = svg?.closest('.hero__painel'); return !pai || pai.classList.contains('visivel') }
   let ligado = false, antes = 0
   const passo = (t) => {
     const dt = Math.min(0.05, Math.max(0.001, t - antes)); antes = t
-    if (ligado) bichos.forEach((b) => b.quadro(t, dt))
+    if (ligado) bichos.forEach((b) => { if (visivel(b)) b.quadro(t, dt) })
   }
   gsap.ticker.add(passo)
   const extras = bichos.flatMap((b) => b.extras)

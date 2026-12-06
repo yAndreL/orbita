@@ -47,3 +47,15 @@ export function mola({ x, v }, alvo, dt, rigidez = 90, atrito = 9) {
 
 /** Ângulo (rad) e comprimento de um membro que vai de `ombro` até `ponta`. */
 export const medir = (ombro, ponta) => ({ ang: Math.atan2(ponta[1] - ombro[1], ponta[0] - ombro[0]), len: Math.hypot(ponta[0] - ombro[0], ponta[1] - ombro[1]) })
+
+/**
+ * Ponto numa órbita elíptica inclinada (centro c, raios rx/ry, inclinação em graus) no ângulo a (rad).
+ * Devolve também a "profundidade" (−1 atrás, +1 na frente) para escala e ordem.
+ */
+export function naOrbita(c, rx, ry, incl, a) {
+  const x = Math.cos(a) * rx, y = Math.sin(a) * ry, t = (incl * Math.PI) / 180
+  return { x: c[0] + x * Math.cos(t) - y * Math.sin(t), y: c[1] + x * Math.sin(t) + y * Math.cos(t), frente: Math.sin(a) }
+}
+
+/** Ritmo dos personagens (números dos Lottie da MANA): voltas de 4 a 6,3 s e giros de 5° a 12°. */
+export const RITMO = { voltaMin: 4, voltaMax: 6.3, giroMin: 5, giroMax: 12 }

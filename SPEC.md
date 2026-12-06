@@ -48,6 +48,12 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
 - Sem WebGL, aparece a lata em 2D (o rótulo do sabor atual).
 
 ## 5. Ilustrações do hero
+- **Cada sabor tem o próprio elenco** (um painel por sabor na roda do hero, como a MANA):
+  - Limão (Limercúrio): Zuzu e Tito.
+  - Laranja (Laranjúpiter): **Sol**, bolinha solar com raios que giram devagar e óculos escuros na testa; **Jupi**, Júpiter de faixas com a mancha vermelha de bochecha e duas luas em órbita (passam por trás e pela frente).
+  - Uva (Uvano): **Cacho**, cacho de uvas alienígena (cada bago balança atrasado, gavinha em mola); **Lua**, lua sonolenta de touca com pompom em mola, segurando uma estrelinha.
+  - Guaraná (Guaranarte): **Rover**, robô de Marte (rodas giram, câmera olha em volta, antena em mola, garra que acena); **Olhudo**, o guaraná aberto que parece um olho (a casca vermelha é a pálpebra).
+- Ritmo de todos (números dos Lottie da MANA): voltas de 4 a 6,3 s, giros de 5° a 12°, partes presas umas às outras e cada parte atrasada em relação à que a carrega (sobreposição). Só o painel visível anima.
 - Desenhos próprios, chapados, com degradê nas flores, animados em laço suave enquanto o hero está na tela:
   - **Zuzu, o alienígena** (borda esquerda), animado como em programa de animação (o desenho deforma, não só gira):
     - o corpo sobe e desce amassando embaixo e esticando em cima, e inclina como gelatina;
