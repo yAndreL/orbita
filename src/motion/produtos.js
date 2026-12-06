@@ -48,7 +48,7 @@ export function montarProdutos({ fotos }) {
   }))
 
   const tito = document.querySelector('.arte--tito .tito')
-  document.querySelectorAll('[data-copia-tito], .missao__tito').forEach((lugar) => {
+  document.querySelectorAll('[data-copia-tito]').forEach((lugar) => {
     const copia = tito.cloneNode(true)
     copia.setAttribute('aria-hidden', 'true')
     copia.removeAttribute('role')
