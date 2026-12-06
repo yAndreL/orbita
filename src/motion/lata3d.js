@@ -233,11 +233,11 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total, tampa
    * inclinações em graus, tampa 0–1 (aba levantando), fixo = passo do sabor que cobre o rótulo
    * inteiro (ou null: troca de sabor, rótulo e faixa do ombro compostos faixa por faixa).
    */
-  function definir({ x, y, alt, angulo, inclinaZ = 0, inclinaX = 0, tampa = 0, fixo = null, troca = null, faixa = 0 }) {
+  function definir({ x, y, alt, angulo, inclinaZ = 0, inclinaX = 0, giroY = 0, tampa = 0, fixo = null, troca = null, faixa = 0 }) {
     const hv = alturaVisivel(), wv = hv * camera.aspect
     pivo.position.set((x / W - 0.5) * wv, (0.5 - y / H) * hv, 0)
     pivo.scale.setScalar(Math.max(0.0001, ((alt / H) * hv) / ALTURA_TOTAL))
-    pivo.rotation.set(MathUtils.degToRad(inclinaX), 0, MathUtils.degToRad(inclinaZ))
+    pivo.rotation.set(MathUtils.degToRad(inclinaX), MathUtils.degToRad(giroY), MathUtils.degToRad(inclinaZ)) // ordem XYZ, como o grupo da MANA
     lata.rotation.y = -MathUtils.degToRad(angulo)
     abrir(tampa)
     comporRotulo(angulo, fixo, troca)

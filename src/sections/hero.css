@@ -1,5 +1,5 @@
 /* Hero longo: o palco fica preso (sticky) enquanto a rolagem conta a história (hero.js). */
-.hero { position: relative; height: 620vh; background: var(--creme); }
+.hero { position: relative; height: 1160vh; background: var(--creme); } /* 10,6 telas de rolagem: 1 unidade da timeline = 1 tela */
 .hero__palco { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; }
 
 /* Fundo da cor do sabor, com a borda de baixo curva; sobe ao rolar */
@@ -10,17 +10,25 @@
 }
 
 /* Ilustrações nas bordas */
-.hero__arte { position: absolute; inset: 0; pointer-events: none; }
+.hero__arte { position: absolute; inset: 0; pointer-events: none; transform-origin: 50% 300%; } /* roda: centro 3 telas abaixo (MANA) */
+.hero__painel { position: absolute; inset: 0; transform-origin: 50% 300%; }
 .arte { position: absolute; will-change: transform; }
 .arte svg { width: 100%; height: auto; overflow: visible; display: block; }
-.arte--zuzu { left: -2.5%; top: 16%; width: clamp(170px, 24vw, 360px); }
-.arte--planeta { left: 17%; top: 4%; width: clamp(110px, 13vw, 200px); }
-.arte--flor1 { left: 2%; bottom: -6%; width: clamp(70px, 8vw, 120px); }
-.arte--flor2 { left: 11%; bottom: -12%; width: clamp(56px, 6.4vw, 96px); }
-.arte--tito { right: 15%; top: 9%; width: clamp(90px, 9vw, 140px); }
-.arte--escotilha { right: 3%; top: 10%; width: clamp(70px, 8vw, 120px); }
-.arte--flor3 { right: -1%; top: 44%; width: clamp(60px, 6.5vw, 100px); }
-.arte--fruta { right: 5%; bottom: 7%; width: clamp(130px, 15vw, 230px); }
+.hero__metade { position: absolute; top: 0; width: 50%; height: 100%; will-change: transform; }
+.hero__metade--esq { left: 0; transform-origin: 0 100%; }
+.hero__metade--dir { right: 0; transform-origin: 100% 100%; }
+.hero__entra { position: absolute; inset: 0; }
+.hero__metade--esq .hero__entra { transform-origin: 0 100%; }
+.hero__metade--dir .hero__entra { transform-origin: 100% 100%; }
+/* posições em % da metade; os personagens são grandes e cortados pela borda, como na MANA */
+.arte--zuzu { left: -14%; top: 13%; width: clamp(240px, 40vw, 720px); }
+.arte--planeta { left: 60%; top: 3%; width: clamp(110px, 13vw, 220px); }
+.arte--flor1 { left: 4%; bottom: -7%; width: clamp(80px, 9vw, 150px); }
+.arte--flor2 { left: 24%; bottom: -13%; width: clamp(60px, 7vw, 120px); }
+.arte--tito { right: 14%; top: 2%; width: clamp(150px, 27vw, 480px); }
+.arte--escotilha { right: 3%; top: 9%; width: clamp(70px, 8vw, 130px); }
+.arte--flor3 { right: -3%; top: 52%; width: clamp(60px, 7vw, 120px); }
+.arte--fruta { right: 10%; bottom: 3%; width: clamp(130px, 17vw, 280px); }
 
 .zuzu__olhos { transform-box: fill-box; transform-origin: 50% 55%; }
 .zuzu__antena { transform-box: view-box; transform-origin: 172px 40px; }
@@ -76,15 +84,14 @@
 .sem-webgl .lata3d { display: none; }
 
 @media (max-width: 760px) {
-  .hero { height: 560vh; }
-  .arte--zuzu { left: -14%; top: 22%; width: 46vw; }
-  .arte--planeta { left: 2%; top: 15%; width: 24vw; }
-  .arte--flor1 { left: 4%; bottom: 4%; width: 16vw; }
+  .arte--zuzu { left: -30%; top: 22%; width: 48vw; }
+  .arte--planeta { left: 6%; top: 15%; width: 24vw; }
+  .arte--flor1 { left: 8%; bottom: 4%; width: 16vw; }
   .arte--flor2 { display: none; }
-  .arte--tito { right: 3%; top: 15%; width: 21vw; }
+  .arte--tito { right: 6%; top: 15%; width: 24vw; }
   .arte--escotilha { display: none; }
-  .arte--flor3 { right: -4%; top: 52%; width: 15vw; }
-  .arte--fruta { right: -4%; bottom: 13%; width: 32vw; }
+  .arte--flor3 { right: -8%; top: 52%; width: 15vw; }
+  .arte--fruta { right: -8%; bottom: 13%; width: 32vw; }
   .hero__pilula { min-width: 8.5em; font-size: 1rem; }
   .cartao { width: 74vw; left: 13vw; min-height: 300px; top: 12%; }
   .hero__arco { width: 300%; max-width: none; top: 12%; }

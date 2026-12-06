@@ -53,43 +53,45 @@ export function montarHero({ reduzido }) {
   posicionarCartoes()
   const pergunta = $('.hero__pergunta h2')
   const arco = $('.hero__arco')
+  // 1 unidade = 1 tela de rolagem. As 3 primeiras telas seguem a abertura da MANA (números do código deles).
   const tl = gsap.timeline({ defaults: { ease: 'none' } })
-  $$('.arte').forEach((el) => {
-    const [dx, dy, rot] = el.dataset.sai.split(',').map(Number)
-    tl.to(el, { x: () => dx * innerWidth * 0.55, y: () => dy * innerHeight * 0.6, rotation: rot, ease: 'power2.in', duration: 1.2 }, 0)
-  })
-  tl.to('.hero__controles', { opacity: 0, y: 40, duration: 0.5 }, 0.05)
-    .to('.hero__fundo', { yPercent: -118, duration: 1.5, ease: 'power2.inOut' }, 0.6)
-    .to(historia, { desce: 1, duration: 1.6 }, 0.6)
-    .fromTo('.hero__pergunta', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 1.8)
-    .call(() => digitar(pergunta), null, 1.85)
-    .to(historia, { tampa: 1, duration: 0.6, ease: 'power2.out' }, 2.4)
-    .to('.hero__pergunta', { rotation: -9, xPercent: -70, opacity: 0, duration: 1.1, ease: 'power2.in' }, 3.4)
-    .to(historia, { cartoes: 1, duration: 4.6, onUpdate: posicionarCartoes }, 3.4)
-    .fromTo(arco, { x: () => innerWidth * 1.05 }, { x: () => -arco.getBoundingClientRect().width * 0.95, duration: 2.8 }, 7.0)
-    .to(historia, { afunda: 1, duration: 1.4, ease: 'power1.in' }, 8.6)
-    .to({}, { duration: 0.2 }, 9.8)
+  tl.to('.hero__metade--esq', { xPercent: -50, yPercent: -80, rotation: -20, duration: 3 }, 0)
+    .to('.hero__metade--dir', { xPercent: 50, yPercent: -80, rotation: 20, duration: 3 }, 0)
+    .to(historia, { desce: 1, duration: 3 }, 0) // o easing (power1.inOut) é aplicado em lata.js
+    .to('.hero__controles', { opacity: 0, y: 60, duration: 0.25, ease: 'power4.in' }, 0.9)
+    .to('.hero__fundo', { yPercent: -118, duration: 0.8 }, 2.2)
+    .fromTo('.hero__pergunta', { opacity: 0, y: () => innerHeight * 0.55 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 2.4)
+    .call(() => digitar(pergunta), null, 2.5)
+    .to(historia, { tampa: 1, duration: 0.45, ease: 'elastic.out(1, 0.75)' }, 3.3)
+    .to('.hero__pergunta', { rotation: -9, xPercent: -70, opacity: 0, duration: 1.1, ease: 'power2.in' }, 4.0)
+    .to(historia, { cartoes: 1, duration: 4.4, onUpdate: posicionarCartoes }, 4.0)
+    .fromTo(arco, { x: () => innerWidth * 1.05 }, { x: () => -arco.getBoundingClientRect().width * 0.95, duration: 2.4 }, 7.6)
+    .to(historia, { afunda: 1, duration: 1.2, ease: 'power1.in' }, 9.2)
+    .to({}, { duration: 0.2 }, 10.4)
 
   gatilhos.push(ScrollTrigger.create({
     trigger: hero, start: 'top top', end: 'bottom bottom',
     animation: tl, scrub: reduzido ? true : 0.6, invalidateOnRefresh: true,
-    onUpdate: (st) => { historia.progresso = st.progress; tocar(st.progress < 0.22) },
+    onUpdate: (st) => { historia.progresso = st.progress; tocar(st.progress < 0.28) },
     onToggle: (st) => { historia.ativo = st.isActive || st.progress < 1 },
   }))
   tocar(true)
 
-  const alvosEntrada = ['.hero__fundo', '.arte', '.hero__controles']
+  // entrada depois do carregamento, como a MANA: as metades chegam de fora girando e caem no lugar com mola
+  const alvosEntrada = ['.hero__fundo', '.hero__entra', '.hero__controles']
   function esconder() {
     gsap.set('.hero__fundo', { yPercent: -100 })
-    gsap.set('.arte', { opacity: 0, scale: 0.6 })
+    gsap.set('.hero__metade--esq .hero__entra', { xPercent: -100, rotation: -40 })
+    gsap.set('.hero__metade--dir .hero__entra', { xPercent: 100, rotation: 40 })
     gsap.set('.hero__controles', { opacity: 0, y: 30 })
   }
   function entrada() {
     return gsap.timeline()
       .to('.hero__fundo', { yPercent: 0, duration: 0.9, ease: 'power3.out' })
-      .to('.arte', { opacity: 1, scale: 1, duration: 0.7, ease: 'back.out(1.6)', stagger: { each: 0.06, from: 'random' } }, 0.35)
-      .to('.hero__controles', { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 0.7)
-      .add(() => gsap.set(alvosEntrada, { clearProps: 'opacity,scale' }))
+      .to('.hero__metade--esq .hero__entra', { xPercent: 0, rotation: 0, duration: 1.2, ease: 'elastic.out(0.8, 0.75)' }, 0.8)
+      .to('.hero__metade--dir .hero__entra', { xPercent: 0, rotation: 0, duration: 1.2, ease: 'elastic.out(0.8, 0.75)' }, 0.9)
+      .to('.hero__controles', { opacity: 1, y: 0, duration: 0.6, ease: 'elastic.out(1.1, 0.75)' }, 1.1)
+      .add(() => gsap.set(alvosEntrada, { clearProps: 'opacity,transform' }))
   }
 
   /** Troca a fruta e o texto da pílula quando o sabor muda. */
@@ -97,14 +99,38 @@ export function montarHero({ reduzido }) {
   const pilula = $('.hero__pilula span')
   let frutaAtual = 0
   frutas[0].classList.add('ativa')
-  function trocarSabor(i, nome) {
+  // roda de painéis (MANA): o painel atual sai girando em volta de um centro 3 telas abaixo e uma
+  // cópia com a fruta nova entra a 45° pelo outro lado; antecipa 15° (power2.in 0,4 s) e completa
+  // com mola (elastic.out(0.34, 0.26) 1,2 s). No fim a cópia some e o painel original volta ao lugar.
+  const roda = $('.hero__arte'), painel = $('.hero__painel')
+  let giro = null
+  if (location.search.includes('depurar')) Object.defineProperty(window, '__giro', { get: () => giro, configurable: true }) // só para inspecionar
+  function girarRoda(i, dir) {
+    giro?.progress(1)
+    const copia = painel.cloneNode(true)
+    copia.classList.add('hero__painel--copia')
+    copia.querySelectorAll('.fruta__item').forEach((f, k) => { f.classList.toggle('ativa', k === i); f.removeAttribute('style') })
+    gsap.set(copia, { rotation: 45 * dir })
+    roda.appendChild(copia)
+    giro = gsap.timeline({ onComplete: () => { gsap.set(roda, { rotation: 0 }); copia.remove(); trocarFruta(i, true); giro = null } })
+      .to(roda, { rotation: -15 * dir, duration: 0.4, ease: 'power2.in' })
+      .to(roda, { rotation: -45 * dir, duration: 1.2, ease: 'elastic.out(0.34, 0.26)' })
+  }
+  function trocarFruta(i, seco) {
     if (i === frutaAtual) return
     const sai = frutas[frutaAtual], entra = frutas[i]
     frutaAtual = i
-    if (reduzido) { sai.classList.remove('ativa'); entra.classList.add('ativa'); pilula.textContent = nome; return }
+    if (seco || reduzido) { sai.classList.remove('ativa'); entra.classList.add('ativa'); gsap.set([sai, entra], { clearProps: 'scale' }); return }
     gsap.to(sai, { scale: 0, duration: 0.22, ease: 'power2.in', onComplete: () => { sai.classList.remove('ativa'); gsap.set(sai, { scale: 1 }) } })
     entra.classList.add('ativa')
     gsap.fromTo(entra, { scale: 0 }, { scale: 1, duration: 0.5, delay: 0.15, ease: 'back.out(2.2)' })
+  }
+  function trocarSabor(i, nome, dir = 1) {
+    if (i === frutaAtual) return
+    // no topo do hero, a roda gira; mais abaixo (painel já saindo) só a fruta troca
+    if (!reduzido && historia.progresso < 0.12) girarRoda(i, dir)
+    else trocarFruta(i)
+    if (reduzido) { pilula.textContent = nome; return }
     gsap.timeline()
       .to(pilula, { yPercent: -120, opacity: 0, duration: 0.16, ease: 'power2.in' })
       .add(() => { pilula.textContent = nome })
