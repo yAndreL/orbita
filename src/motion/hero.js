@@ -39,7 +39,7 @@ function lacos() {
   return t
 }
 
-export function montarHero({ reduzido, varrer = () => {} }) {
+export function montarHero({ reduzido }) {
   const hero = $('.hero')
   const historia = { progresso: 0, desce: 0, tampa: 0, cartoes: 0, afunda: 0, ativo: true }
   const gatilhos = []
@@ -54,7 +54,6 @@ export function montarHero({ reduzido, varrer = () => {} }) {
   const pergunta = $('.hero__pergunta h2')
   const arco = $('.hero__arco')
   // 1 unidade = 1 tela de rolagem. As 3 primeiras telas seguem a abertura da MANA (números do código deles).
-  const limpeza = { cobre: 0, descobre: 0 }
   const tl = gsap.timeline({ defaults: { ease: 'none' } })
   tl.to('.hero__metade--esq', { xPercent: -50, yPercent: -80, rotation: -20, duration: 3 }, 0)
     .to('.hero__metade--dir', { xPercent: 50, yPercent: -80, rotation: 20, duration: 3 }, 0)
@@ -68,9 +67,7 @@ export function montarHero({ reduzido, varrer = () => {} }) {
     .to(historia, { cartoes: 1, duration: 4.4, onUpdate: posicionarCartoes }, 4.0)
     .fromTo(arco, { x: () => innerWidth * 1.05 }, { x: () => -arco.getBoundingClientRect().width * 0.95, duration: 2.4 }, 7.6)
     .to(historia, { afunda: 1, duration: 1.2, ease: 'power1.in' }, 9.2)
-    // depois da frase em arco, o foguete cruza e o rastro cobre a tela (como as bolhas da MANA);
-    // ele se desfaz quando a seção seguinte entra (gatilho abaixo)
-    .to(limpeza, { cobre: 1, duration: 1.0, onUpdate: () => varrer(limpeza.cobre + limpeza.descobre) }, 9.6)
+    .to({}, { duration: 0.2 }, 10.4)
 
   gatilhos.push(ScrollTrigger.create({
     trigger: hero, start: 'top top', end: 'bottom bottom',
@@ -79,25 +76,19 @@ export function montarHero({ reduzido, varrer = () => {} }) {
     onToggle: (st) => { historia.ativo = st.isActive || st.progress < 1 },
   }))
   tocar(true)
-  gatilhos.push(ScrollTrigger.create({
-    trigger: '.janelas', start: 'top bottom', end: 'top 25%', scrub: true,
-    onUpdate: (st) => { limpeza.descobre = st.progress; varrer(limpeza.cobre + limpeza.descobre) },
-  }))
 
   // entrada depois do carregamento, como a MANA: as metades chegam de fora girando e caem no lugar com mola
-  const alvosEntrada = ['.hero__fundo', '.hero__entra', '.hero__controles']
+  const alvosEntrada = ['.hero__entra', '.hero__controles']
   function esconder() {
-    gsap.set('.hero__fundo', { yPercent: -100 })
     gsap.set('.hero__metade--esq .hero__entra', { xPercent: -100, rotation: -40 })
     gsap.set('.hero__metade--dir .hero__entra', { xPercent: 100, rotation: 40 })
     gsap.set('.hero__controles', { opacity: 0, y: 30 })
   }
   function entrada() {
     return gsap.timeline()
-      .to('.hero__fundo', { yPercent: 0, duration: 0.9, ease: 'power3.out' })
-      .to('.hero__metade--esq .hero__entra', { xPercent: 0, rotation: 0, duration: 1.2, ease: 'elastic.out(0.8, 0.75)' }, 0.8)
-      .to('.hero__metade--dir .hero__entra', { xPercent: 0, rotation: 0, duration: 1.2, ease: 'elastic.out(0.8, 0.75)' }, 0.9)
-      .to('.hero__controles', { opacity: 1, y: 0, duration: 0.6, ease: 'elastic.out(1.1, 0.75)' }, 1.1)
+      .to('.hero__metade--esq .hero__entra', { xPercent: 0, rotation: 0, duration: 1.2, ease: 'elastic.out(0.8, 0.75)' }, 0.25)
+      .to('.hero__metade--dir .hero__entra', { xPercent: 0, rotation: 0, duration: 1.2, ease: 'elastic.out(0.8, 0.75)' }, 0.35)
+      .to('.hero__controles', { opacity: 1, y: 0, duration: 0.6, ease: 'elastic.out(1.1, 0.75)' }, 0.55)
       .add(() => gsap.set(alvosEntrada, { clearProps: 'opacity,transform' }))
   }
 

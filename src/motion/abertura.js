@@ -10,7 +10,7 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms))
 const MINIMO = 1600
 const CORES = ['#FF5FA2', '#FFA43A', '#7B5BE0', '#3FC1C9', '#F0553F', '#5FA23A']
 
-export async function abertura({ reduzido = false, tarefas = {} } = {}) {
+export async function abertura({ reduzido = false, tarefas = {}, sair = null } = {}) {
   const el = document.getElementById('abertura')
   const todas = Promise.all(Object.values(tarefas))
   if (!el || document.documentElement.classList.contains('pronto')) { await todas; el?.remove(); return }
@@ -51,6 +51,9 @@ export async function abertura({ reduzido = false, tarefas = {} } = {}) {
   const falta = MINIMO - (performance.now() - inicio)
   await espera(Math.max(450, falta))
 
+  // como a MANA: depois das palavras, a transição cobre a tela; com ela coberta a abertura sai e,
+  // quando as faixas se desfazem, o início já está na cor do sabor
+  if (sair) { await sair(() => el.remove()); return }
   const curva = el.querySelector('.abertura__curva').getBoundingClientRect().height
   await gsap.to(el, { y: -(innerHeight + curva + 8), duration: 0.95, ease: 'power3.inOut' })
   el.remove()
