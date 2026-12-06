@@ -46,8 +46,12 @@ async function iniciar() {
   const rotulosP = fontes.then(() => gerarRotulos(SABORES))
   const cenaP = rotulosP.then(async (rotulos) => {
     await proximoQuadro()
-    const { criarLata3D } = await import('./motion/lata3d.js')
-    const cena3d = criarLata3D({ canvas: document.querySelector('.lata3d'), rotulos, faixas: SABORES.map(desenharFaixa), total: TOTAL_CARROSSEL })
+    const [{ criarLata3D }, tampa] = await Promise.all([
+      import('./motion/lata3d.js'),
+      // tampa e aba (geometria adaptada de um modelo CC BY-NC; ver README)
+      Promise.all([fetch('./modelos/tampa.json').then((r) => r.json()), fetch('./modelos/tampa.bin').then((r) => r.arrayBuffer())]).then(([man, buf]) => ({ man, buf })),
+    ])
+    const cena3d = criarLata3D({ canvas: document.querySelector('.lata3d'), rotulos, faixas: SABORES.map(desenharFaixa), total: TOTAL_CARROSSEL, tampa })
     if (!cena3d) return { cena3d: null, fotos: rotulos.map((r) => r.url), deitadas: rotulos.map((r) => r.url) }
     // fotos do produto, renderizadas do próprio modelo enquanto a abertura cobre a tela
     const fotos = await cena3d.fotografar(SABORES.map((_, i) => ({ angulo: i * 180 + 14, inclinaZ: -5, inclinaX: 5, fixo: i, faixa: i })))
