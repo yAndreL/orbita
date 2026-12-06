@@ -45,13 +45,17 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
 
 ## 5. Ilustrações do hero
 - Desenhos próprios, chapados, com degradê nas flores, animados em laço suave enquanto o hero está na tela:
-  - **Zuzu, o alienígena** (borda esquerda): pisca a cada poucos segundos, acena com a mão e a antena balança.
+  - **Zuzu, o alienígena** (borda esquerda), animado como em programa de animação (o desenho deforma, não só gira):
+    - o corpo sobe e desce amassando embaixo e esticando em cima, e inclina como gelatina;
+    - acena de tempos em tempos: o braço curva, a mão balança com atraso em relação ao braço e a boca abre;
+    - as antenas são molas: atrasam e balançam quando o corpo se mexe;
+    - os três olhos piscam um pouco fora de sincronia e as pupilas seguem o mouse (no toque, olham em volta sozinhas).
   - **Flores-estrela** (duas ou três): balançam no caule.
   - **Fruta do sabor** sobre uma estrela que explode: limão, laranja, uva ou guaraná; balança e troca junto com o sabor.
   - **Planeta com anel** na frente de um sol: boia.
   - **Escotilha** oval com o espaço e estrelas passando.
-  - **Tito**, o astronauta: flutua e acena.
-- Cada movimento usa só transform e opacity e para quando o hero sai da tela.
+  - **Tito**, o astronauta: flutua girando de leve; acena com o braço dobrando no cotovelo; as pernas e as botas balançam atrasadas em relação ao corpo; pisca; a estrela da antena cintila e um brilho passa no visor.
+- Cada movimento para quando o hero sai da tela. O Zuzu e o Tito deformam o desenho (atributos do SVG, calculados a cada quadro); o resto usa só transform e opacity.
 
 ## 6. Início — depois do hero
 - **Duas janelas:** duas fotos lado a lado (a lata no dia a dia). Enquanto as fotos não estão em `public/img/fotos/` (e listadas em `fotos.json`), aparece a lata 3D renderizada sobre a cor do sabor.

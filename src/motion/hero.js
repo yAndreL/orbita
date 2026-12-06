@@ -10,6 +10,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { posicaoCartao } from './cartoes-math.js'
 import { espacoCartoes } from './lata-math.js'
 import { digitar } from './digitar.js'
+import { montarBichos } from './bichos.js'
 
 const $ = (s, r = document) => r.querySelector(s)
 const $$ = (s, r = document) => [...r.querySelectorAll(s)]
@@ -18,16 +19,8 @@ function lacos() {
   const t = []
   const laco = (alvo, vars) => { const tw = gsap.to(alvo, { repeat: -1, yoyo: true, ease: 'sine.inOut', paused: true, ...vars }); t.push(tw); return tw }
 
-  // Zuzu: pisca, mexe a antena e acena de tempos em tempos
-  t.push(gsap.timeline({ repeat: -1, repeatDelay: 2.4, paused: true })
-    .to('.zuzu__olhos', { scaleY: 0.08, duration: 0.07, ease: 'power1.in' })
-    .to('.zuzu__olhos', { scaleY: 1, duration: 0.1, ease: 'power1.out' })
-    .to('.zuzu__olhos', { scaleY: 0.08, duration: 0.07, ease: 'power1.in' }, '+=0.15')
-    .to('.zuzu__olhos', { scaleY: 1, duration: 0.1, ease: 'power1.out' }))
-  laco('.zuzu__antena', { rotation: 14, duration: 0.9, startAt: { rotation: -10 } })
-  t.push(gsap.timeline({ repeat: -1, repeatDelay: 1.2, paused: true })
-    .to('.zuzu__mao', { rotation: -22, duration: 0.22, ease: 'sine.inOut', yoyo: true, repeat: 5 }))
-  laco('.arte--zuzu .zuzu', { y: -10, duration: 2.6 })
+  // Zuzu e Tito: esqueletos que deformam o desenho a cada quadro (bichos.js)
+  t.push(...montarBichos())
 
   // flores balançam no caule (cada uma no seu tempo) e a cabeça balança um pouco mais
   $$('.arte--flor').forEach((f, i) => {
@@ -39,13 +32,10 @@ function lacos() {
   laco('.fruta__item', { rotation: 9, duration: 1.3, startAt: { rotation: -7 } })
   t.push(gsap.to('.fruta__estouro', { rotation: 360, duration: 24, ease: 'none', repeat: -1, paused: true }))
 
-  // planeta boia na frente do sol; escotilha com estrelas passando; Tito flutua e acena
+  // planeta boia na frente do sol; escotilha com estrelas passando
   laco('.planetinha__corpo', { y: -12, duration: 2.8 })
   t.push(gsap.to('.planetinha__sol', { rotation: -360, duration: 30, ease: 'none', repeat: -1, paused: true }))
   t.push(gsap.fromTo('.escotilha__ceu', { y: 0 }, { y: -300, duration: 14, ease: 'none', repeat: -1, paused: true }))
-  laco('.arte--tito .tito', { y: -14, rotation: 4, duration: 2.3, transformOrigin: '50% 50%' })
-  t.push(gsap.timeline({ repeat: -1, repeatDelay: 2.2, paused: true })
-    .to('.arte--tito .tito__braco', { rotation: -18, duration: 0.2, ease: 'sine.inOut', yoyo: true, repeat: 5 }))
   return t
 }
 
