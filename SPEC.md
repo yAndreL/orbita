@@ -25,7 +25,7 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
 - Cobrir e descobrir levam ~0,5 s cada. Com `prefers-reduced-motion`, vira um fade de 0,2 s.
 
 ## 4. Início — hero (preso, longo)
-- Saída da abertura (como a MANA): depois das palavras, a transição do foguete cobre a tela; com ela coberta a abertura sai e os personagens começam a entrar; quando as faixas se desfazem, o início já está na cor do sabor (nada de tela creme seguida do fundo colorido descendo).
+- Saída da abertura (como a MANA): depois das palavras, a mesma transição da troca de página (o foguete atravessa por cima das palavras e o rastro cobre a tela); com ela coberta a abertura sai e os personagens começam a entrar; quando as faixas se desfazem, o início já está na cor do sabor (nada de tela creme seguida do fundo colorido descendo).
 - Entrada depois do carregamento (como a MANA): a lata gira até a pose partindo de (x .3 volta, y 1 volta, z .2 volta) em 1,1 s (power2.out, +0,3 s) e sobe de baixo com mola; as metades chegam de fora da tela (−100% / +100%, giradas ∓40°, presas nos cantos de baixo) até o lugar, com mola (elastic.out(.8, .75), 1,2 s, +0,8 s e +0,9 s); os botões entram em seguida.
 - O hero fica preso enquanto a rolagem conta uma pequena história (cerca de 5 telas de rolagem):
   1. **Parado (como a MANA):** fundo da cor do sabor, lata 3D grande, em pé e reta no centro (~75% da altura), e as ilustrações em duas metades da tela: à esquerda o Zuzu (~40% da largura da tela, cortado pela borda), o planeta e as flores; à direita o Tito, a escotilha, a flor e a fruta. Embaixo, os botões ← → com a pílula do nome do sabor.
@@ -53,6 +53,7 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
   - Laranja (Laranjúpiter): **Sol**, bolinha solar com raios que giram devagar e óculos escuros na testa; **Jupi**, Júpiter de faixas com a mancha vermelha de bochecha e duas luas em órbita (passam por trás e pela frente).
   - Uva (Uvano): **Cacho**, um corpo só com silhueta de cacho (borda em arcos de bagos), olhos grandes, folha de chapéu e gavinha em mola; **Lua**, lua sonolenta de touca com pompom em mola, segurando uma estrelinha, com pernas e pantufas escuras bem visíveis.
   - Guaraná (Guaranarte): **Rover**, robô de Marte (rodas giram, câmera olha em volta, antena em mola, garra que acena); **Olhudo**, o guaraná aberto que parece um olho (a casca vermelha é a pálpebra).
+- As mãos de todos os personagens são redondinhas, sem dedos (a garra do Rover é a exceção).
 - Ritmo de todos (números dos Lottie da MANA): voltas de 4 a 6,3 s, giros de 5° a 12°, partes presas umas às outras e cada parte atrasada em relação à que a carrega (sobreposição). Só o painel visível anima.
 - Desenhos próprios, chapados, com degradê nas flores, animados em laço suave enquanto o hero está na tela:
   - **Zuzu, o alienígena** (borda esquerda), animado como em programa de animação (o desenho deforma, não só gira):
