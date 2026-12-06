@@ -13,7 +13,7 @@ import {
   Vector2, Vector3, PMREMGenerator, DirectionalLight, HemisphereLight, MathUtils, DoubleSide, RepeatWrapping,
 } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import { faixasDoRotulo, deslocamentoTextura } from './lata-math.js'
+import { faixasDoRotulo, deslocamentoTextura, saborNaTroca } from './lata-math.js'
 import { ROTULO } from './rotulos.js'
 
 const R = 0.5
@@ -69,7 +69,7 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
   })
   let chave = ''
   /** Escolhe o rótulo: com `fixo`, a textura do sabor; sem ele, o rótulo composto em faixas (troca de sabor). */
-  function comporRotulo(angulo, fixo) {
+  function comporRotulo(angulo, fixo, troca) {
     if (fixo != null) {
       const s = ((fixo % N) + N) % N
       const t = texSabores[s]
@@ -80,7 +80,8 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
     }
     if (rotuloMat.map !== textura) { rotuloMat.map = textura; rotuloMat.needsUpdate = true; chave = '' }
     if (faixaMat.map !== texFaixaComposta) { faixaMat.map = texFaixaComposta; faixaMat.needsUpdate = true }
-    const faixas = faixasDoRotulo(angulo, FAIXAS, total)
+    const t = troca ?? { de: 0, para: 0 }
+    const faixas = faixasDoRotulo(angulo, FAIXAS, total, (k) => saborNaTroca(k, t.de, t.para))
     const nova = faixas.map((f) => f.sabor).join(',')
     if (nova === chave) return
     chave = nova
@@ -222,7 +223,7 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
    * inclinações em graus, tampa 0–1 (aba levantando), fixo = passo do sabor que cobre o rótulo
    * inteiro (ou null: troca de sabor, rótulo e faixa do ombro compostos faixa por faixa).
    */
-  function definir({ x, y, alt, angulo, inclinaZ = 0, inclinaX = 0, tampa = 0, fixo = null, faixa = 0 }) {
+  function definir({ x, y, alt, angulo, inclinaZ = 0, inclinaX = 0, tampa = 0, fixo = null, troca = null, faixa = 0 }) {
     const hv = alturaVisivel(), wv = hv * camera.aspect
     pivo.position.set((x / W - 0.5) * wv, (0.5 - y / H) * hv, 0)
     pivo.scale.setScalar(Math.max(0.0001, ((alt / H) * hv) / ALTURA_TOTAL))
@@ -231,7 +232,7 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
     // abrir: a ponta do dedo sobe e o nariz empurra a abertura para dentro
     dobradica.rotation.x = -tampa * 0.75
     buraco.visible = tampa >= 0.45
-    comporRotulo(angulo, fixo)
+    comporRotulo(angulo, fixo, troca)
   }
 
   const pontoTopo = new Vector3()
@@ -289,7 +290,7 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
     lata.rotation.y = -MathUtils.degToRad(pose.angulo)
     dobradica.rotation.x = 0
     buraco.visible = false
-    comporRotulo(pose.angulo, pose.fixo)
+    comporRotulo(pose.angulo, pose.fixo, pose.troca)
     renderer.setScissorTest(true)
     renderer.setViewport(0, 0, w, h2)
     renderer.setScissor(0, 0, w, h2)
