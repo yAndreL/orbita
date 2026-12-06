@@ -1,5 +1,6 @@
 /* Papéis de cor. O "chão" muda com o sabor (o JS troca --chao, --sabor-tinta e --sabor-claro). */
 :root {
+  --dobra-h: clamp(40px, 7vw, 110px); /* altura das curvas entre seções */
   --chao: #B5DC5A;          /* cor do sabor atual: fundo da página */
   --sabor-tinta: #2E5E1E;   /* tom escuro do sabor: planeta, detalhes */
   --sabor-claro: #E4F5B5;   /* tom claro do sabor: brilho, selos */

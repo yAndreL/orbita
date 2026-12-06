@@ -1,4 +1,4 @@
-.faixa { position: relative; background: #FFD372; min-height: 110svh; display: grid; place-items: center; padding: 18vh var(--margem) 22vh; isolation: isolate; }
+.faixa { position: relative; z-index: 2; background: linear-gradient(transparent 0 calc(var(--dobra-h) - 1px), #FFD372 calc(var(--dobra-h) - 1px)); min-height: 110svh; display: grid; place-items: center; padding: 18vh var(--margem) 22vh; isolation: isolate; }
 .faixa__texto { position: relative; z-index: 1; text-align: center; display: grid; gap: 1rem; justify-items: center; max-width: min(88vw, 860px); }
 .faixa__arroba { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .02em; }
 .faixa__titulo { font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.8rem); text-wrap: balance; }
@@ -14,5 +14,10 @@
 .dobra svg { display: block; width: 100%; height: 100%; }
 .dobra path { fill: var(--creme); }
 .dobra--amarela { top: calc(100% - 2px); }
+/* Recorte: no topo da faixa o amarelo é desenhado só abaixo da curva e o resto fica transparente,
+   mostrando a seção de cima (que se estende por baixo). Assim o rastro do foguete passa sobre o
+   creme e some debaixo do amarelo. A curva cresce mudando o caminho (dobras.js), não com scaleY. */
+.dobra--recorte { top: 0; height: var(--dobra-h); transform: none; }
+.dobra--recorte path { fill: #FFD372; }
 .dobra--amarela path { fill: #FFD372; }
 @media (max-width: 760px) { .polaroide--1 { top: 66%; left: 2%; } .polaroide--2 { top: 6%; right: 2%; } .polaroide--3 { display: none; } }
