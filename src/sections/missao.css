@@ -1,5 +1,7 @@
 .missao { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-.missao__tito svg { width: 100%; max-width: 420px; height: auto; overflow: visible; margin-inline: auto; }
+.missao__tito img { display: block; width: 100%; max-width: 380px; height: auto; margin-inline: auto; animation: tito-flutua 3.2s ease-in-out infinite; }
+@keyframes tito-flutua { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-14px) rotate(1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .missao__tito img { animation: none; } }
 .missao__texto { display: grid; gap: 1.1rem; max-width: 40rem; }
 .missao__texto .titulo { font-size: clamp(2.2rem, 1.4rem + 3vw, 4rem); outline: none; }
 .missao__texto p { max-width: 60ch; }
@@ -7,4 +9,4 @@
 .missao__regras { display: grid; gap: .7rem; }
 .missao__regras li { padding: 1rem 1.2rem; background: var(--creme); border: var(--borda); border-radius: 20px; box-shadow: 4px 4px 0 var(--tinta); }
 .missao__nota { font-size: .95rem; }
-@media (max-width: 760px) { .missao { grid-template-columns: minmax(0, 1fr); } .missao__tito svg { max-width: 260px; } }
+@media (max-width: 760px) { .missao { grid-template-columns: minmax(0, 1fr); } .missao__tito img { max-width: 240px; } }
