@@ -52,3 +52,8 @@ Cores fixas: tinta espacial #1E2459 (texto e formas escuras), creme lunar #FFF4D
 
 ## Em aberto
 - Logo definitivo (hoje é só o nome em Unbounded com o "O" em anel).
+
+## Rodada 10: elenco por sabor (pedido do André: "na MANA, a cada sabor mudam os personagens")
+- Referências: ilustrações da MANA (Camille Charbonneau: formas chapadas, cores vivas, aventura otimista); Lottie da MANA (24 fps, voltas de 4 a 6,3 s, giros de 5° a 12°, partes presas umas às outras); princípios de sobreposição e ação secundária.
+- Limão: Zuzu e Tito. Laranja (Laranjúpiter): Sol (raios girando, óculos na testa) e Jupi (Júpiter de faixas, mancha vermelha, duas luas em órbita). Uva (Uvano): Cacho (bagos com balanço atrasado, gavinha em mola) e Lua (touca com pompom, estrelinha na mão). Guaraná (Guaranarte): Rover (rodas, câmera, antena, garra) e Olhudo (o guaraná aberto parece um olho; a casca é a pálpebra).
+- Gerador: `tools/elenco.py` fora do repositório; os desenhos ficam em `src/sections/hero.html` com marcas b-* que o motor de `bichos.js` anima.

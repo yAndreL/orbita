@@ -101,45 +101,32 @@ export function montarHero({ reduzido, varrer = () => {} }) {
       .add(() => gsap.set(alvosEntrada, { clearProps: 'opacity,transform' }))
   }
 
-  /** Troca a fruta e o texto da pílula quando o sabor muda. */
-  const frutas = $$('.fruta__item')
+  /**
+   * Um painel por sabor (personagens próprios, como a MANA), presos numa roda com centro 3 telas abaixo.
+   * Na troca, o painel do novo sabor entra a 45° pelo outro lado e a roda gira: antecipa 15°
+   * (power2.in 0,4 s) e completa com mola (elastic.out(0.34, 0.26) 1,2 s). Sem cópias: nada pisca.
+   */
+  const roda = $('.hero__arte')
+  const paineis = $$('.hero__painel')
   const pilula = $('.hero__pilula span')
-  let frutaAtual = 0
-  frutas[0].classList.add('ativa')
-  // roda de painéis (MANA): o painel atual sai girando em volta de um centro 3 telas abaixo e uma
-  // cópia com a fruta nova entra a 45° pelo outro lado; antecipa 15° (power2.in 0,4 s) e completa
-  // com mola (elastic.out(0.34, 0.26) 1,2 s). No fim a cópia some e o painel original volta ao lugar.
-  const roda = $('.hero__arte'), painel = $('.hero__painel')
-  let giro = null
+  let atual = 0, giro = null
   if (location.search.includes('depurar')) Object.defineProperty(window, '__giro', { get: () => giro, configurable: true }) // só para inspecionar
+  const mostrar = (i) => paineis.forEach((p, k) => p.classList.toggle('visivel', k === i))
   function girarRoda(i, dir) {
     giro?.progress(1)
-    // a cópia é uma foto do painel no instante do clique: ela é quem sai girando. O painel de verdade
-    // (com os personagens animados) já ganha a fruta nova e entra pelo outro lado; no fim não há troca,
-    // então nada pisca.
-    const saindo = painel.cloneNode(true)
-    saindo.classList.add('hero__painel--copia')
-    roda.insertBefore(saindo, painel)
-    trocarFruta(i, true)
-    gsap.set(painel, { rotation: 45 * dir })
-    giro = gsap.timeline({ onComplete: () => { gsap.set([roda, painel], { rotation: 0 }); saindo.remove(); giro = null } })
+    const sai = paineis[atual], entra = paineis[i]
+    gsap.set(entra, { rotation: 45 * dir })
+    entra.classList.add('visivel')
+    giro = gsap.timeline({ onComplete: () => { gsap.set([roda, entra], { rotation: 0 }); sai.classList.remove('visivel'); giro = null } })
       .to(roda, { rotation: -15 * dir, duration: 0.4, ease: 'power2.in' })
       .to(roda, { rotation: -45 * dir, duration: 1.2, ease: 'elastic.out(0.34, 0.26)' })
   }
-  function trocarFruta(i, seco) {
-    if (i === frutaAtual) return
-    const sai = frutas[frutaAtual], entra = frutas[i]
-    frutaAtual = i
-    if (seco || reduzido) { sai.classList.remove('ativa'); entra.classList.add('ativa'); gsap.set([sai, entra], { clearProps: 'scale' }); return }
-    gsap.to(sai, { scale: 0, duration: 0.22, ease: 'power2.in', onComplete: () => { sai.classList.remove('ativa'); gsap.set(sai, { scale: 1 }) } })
-    entra.classList.add('ativa')
-    gsap.fromTo(entra, { scale: 0 }, { scale: 1, duration: 0.5, delay: 0.15, ease: 'back.out(2.2)' })
-  }
   function trocarSabor(i, nome, dir = 1) {
-    if (i === frutaAtual) return
-    // no topo do hero, a roda gira; mais abaixo (painel já saindo) só a fruta troca
+    if (i === atual) return
+    // no topo do hero, a roda gira; mais abaixo (painéis já saindo) troca direto
     if (!reduzido && historia.progresso < 0.12) girarRoda(i, dir)
-    else trocarFruta(i)
+    else { giro?.progress(1); mostrar(i) }
+    atual = i
     if (reduzido) { pilula.textContent = nome; return }
     gsap.timeline()
       .to(pilula, { yPercent: -120, opacity: 0, duration: 0.16, ease: 'power2.in' })
