@@ -166,7 +166,7 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
     for (let r = 4; r < 256; r += 2.2) { g.strokeStyle = `rgba(${r % 3 ? 255 : 120},${r % 3 ? 255 : 128},${r % 3 ? 255 : 140},.07)`; g.beginPath(); g.arc(256, 256, r, 0, Math.PI * 2); g.stroke() }
     const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; return t
   })()
-  // a tampa inteira (painel, friso, abertura, aba) num grupo virado 180°: a abertura fica na frente
+  // a tampa inteira (painel, friso, abertura, aba): a argola fica na frente e a abertura atrás dela
   const tampaGrupo = new Group()
   lata.add(tampaGrupo)
   const RP = R - 0.132
@@ -252,11 +252,10 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
   rebite.position.set(0, Y + 0.024, 0)
   tampaGrupo.add(rebite) // o rebite fica no painel; a aba gira em volta dele
   tampaGrupo.add(dobradica)
-  tampaGrupo.rotation.y = Math.PI
 
   /** Abre a lata (0–1): a aba levanta em volta do rebite e, passada a metade, o nariz rompe o corte e a plaqueta afunda. */
   function abrir(t) {
-    dobradica.rotation.x = -t * 1.48 // ~85°: quase em pé
+    dobradica.rotation.x = -t * 1.54 // ~88°: em pé, argola para o leitor
     const rompe = MathUtils.clamp((t - 0.35) / 0.45, 0, 1)
     const aberto = rompe > 0
     painelAberto.visible = bocal.visible = aberto
