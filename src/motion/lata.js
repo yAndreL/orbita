@@ -24,7 +24,7 @@ export function montarLata({ rotulos, reduzido, cena3d, historia, aoTrocar }) {
   const bolhas = document.querySelector('.hero__bolhas')
   const estado = { passo: 0, angulo: BASE, fixo: 0, troca: { de: P0, para: P0 }, dx: 0, travado: false }
   const mouse = { x: 0, y: 0, ax: 0, ay: 0 }
-  if (location.search.includes('depurar')) Object.assign(window, { __lata: estado, __gsap: gsap }) // só para inspecionar
+  if (location.search.includes('depurar')) Object.assign(window, { __lata: estado, __gsap: gsap, __historia: historia }) // só para inspecionar
 
   function irPara(passo) {
     if (estado.travado) return
@@ -65,12 +65,13 @@ export function montarLata({ rotulos, reduzido, cena3d, historia, aoTrocar }) {
   }
 
   let ultimaBolha = 0
+  const jorro = { feito: false, ate: 0 }
   function soltarBolha(x, y) {
     const b = document.createElement('i')
     const t = 6 + Math.random() * 16
     b.style.width = b.style.height = `${t}px`
     bolhas.appendChild(b)
-    gsap.fromTo(b, { x: x - t / 2 + (Math.random() - 0.5) * 40, y, opacity: 1, scale: 0.4 }, {
+    gsap.fromTo(b, { x: x - t / 2 + (Math.random() - 0.5) * 16, y, opacity: 1, scale: 0.3 }, {
       x: `+=${(Math.random() - 0.5) * 80}`, y: y - 160 - Math.random() * 260, scale: 1, opacity: 0,
       duration: 1.6 + Math.random(), ease: 'sine.out', onComplete: () => b.remove(),
     })
@@ -90,23 +91,27 @@ export function montarLata({ rotulos, reduzido, cena3d, historia, aoTrocar }) {
     const c = historia.cartoes, baixa = suave(Math.min(1, c * 5))
     const parado = 1 - d // peso do balanço e do mouse no hero parado
     const balanco = reduzido ? 0 : 1
-    // ao descer, a lata tomba de lado (até ~40° no meio) e endireita na base
-    const tombo = Math.sin(Math.PI * d) * -26
+    // ao descer, a lata dá uma cambalhota para a frente (em direção à tela), girando também no
+    // próprio eixo, e assenta na base inclinada para o leitor, mostrando a tampa de cima
+    const tombo = Math.sin(Math.PI * d) * -14
     cena3d.definir({
       x: W / 2 + mouse.ax * W * 0.025 * parado + estado.dx * W * parado,
       y: mix(e.heroY, e.desceY, d) + baixa * e.cartoesDy + fundo * H * 0.8 + Math.sin(t * 1.2) * 8 * parado * balanco,
       alt: mix(e.heroAlt, e.desceAlt, d) * mix(1, e.cartoesEscala, baixa),
       // nos cartões: uma volta inteira, devagar, ao longo de todos eles; o mouse não mexe no giro
-      angulo: estado.angulo + d * 40 + c * 360 + mouse.ax * 22 * parado + Math.sin(t * 0.7) * 6 * parado * balanco,
+      angulo: estado.angulo + d * 360 + c * 360 + mouse.ax * 22 * parado + Math.sin(t * 0.7) * 6 * parado * balanco,
       inclinaZ: mix(-18, 0, d) + tombo + mouse.ax * (parado * 6 + baixa * 4),
-      inclinaX: mix(6, 24, d) - mix(0, 6, baixa) - mouse.ay * (parado * 12 + baixa * 6),
+      inclinaX: mix(6, 34, d) + 360 * d - mix(0, 6, baixa) - mouse.ay * (parado * 12 + baixa * 6),
       tampa: historia.tampa,
       fixo: estado.fixo,
       troca: estado.troca,
       faixa: saborDoCarrossel(estado.passo, N),
     })
     cena3d.renderizar()
-    if (!reduzido && historia.tampa > 0.85 && historia.afunda < 0.5 && t - ultimaBolha > 0.12) {
+    // bolhas: um punhado só na hora de abrir, saindo do bocal
+    if (historia.tampa < 0.3) jorro.feito = false
+    if (!jorro.feito && historia.tampa > 0.85) { jorro.feito = true; jorro.ate = t + 1.5 }
+    if (!reduzido && t < jorro.ate && t - ultimaBolha > 0.07) {
       ultimaBolha = t
       const p = cena3d.topoNaTela()
       soltarBolha(p.x, p.y)
