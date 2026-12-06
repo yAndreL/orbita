@@ -1,7 +1,9 @@
 /**
  * lata-math.js — contas puras da lata 3D (testadas em tests/lata.test.js).
- * O sabor i fica de frente quando o ângulo da lata é i × 180°.
+ * Momento k = a lata em k × 180° (alguma face de frente). No carrossel, cada passo anda
+ * POR_PASSO momentos (uma volta e meia), e o sabor de um momento é round(k / POR_PASSO).
  */
+export const POR_PASSO = 3
 const limitar = (v, min, max) => Math.min(max, Math.max(min, v))
 
 /** Sabor que está de frente (ou mais perto disso) para um ângulo da lata. */
@@ -28,15 +30,25 @@ export function deslocamentoRotulo(fatia, sabor) {
  * Divide a volta do rótulo em `faixas` faixas verticais. Para cada uma, diz qual sabor ela
  * mostra no ângulo atual e de onde (0–1, a borda esquerda) copiar no rótulo daquele sabor.
  */
-export function faixasDoRotulo(angulo, faixas, total) {
+export function faixasDoRotulo(angulo, faixas, total, saborDe = (k) => k) {
   const passo = 360 / faixas
   return Array.from({ length: faixas }, (_, i) => {
     const centro = passo * (i + 0.5)
-    const sabor = saborDaFatia(angulo, centro, total)
-    let origem = deslocamentoRotulo(centro, sabor) - passo / 720
+    const momento = saborDaFatia(angulo, centro, total)
+    let origem = deslocamentoRotulo(centro, momento) - passo / 720
     if (origem < 0) origem += 1
-    return { sabor, origem }
+    return { sabor: saborDe(momento), momento, origem }
   })
+}
+
+/**
+ * Sabor de um momento k durante a troca do passo `de` para o passo `para` (vizinhos): os momentos
+ * que já passaram da primeira metade de giro mostram o novo. Vale mesmo com a mola passando do ponto.
+ */
+export function saborNaTroca(k, de, para) {
+  const dir = Math.sign(para - de) || 1
+  const limiar = POR_PASSO * de + 1.5 * dir
+  return (k - limiar) * dir >= 0 ? para : de
 }
 
 /** Sabor (0 a total-1) do passo n do carrossel, que dá a volta nos dois sentidos. */

@@ -33,7 +33,8 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
   - Cada card tem um ícone de verdade (pictograma cheio, de uma cor, da biblioteca Phosphor, licença MIT): faísca (gás), fatia de laranja (fruta), reciclagem (lata), floco de neve (gelada), gota cortada (sem corante), selo de aprovado (Tito).
   6. **A frase em arco:** "GÁS QUE SOBE ATÉ A LUA" passa em curva enquanto a lata afunda e sai pela base.
 - **Carrossel de sabores:** ← e → trocam o sabor em laço (depois do guaraná vem o limão). A lata gira meia volta até o próximo sabor (o rótulo troca de costas), o chão muda de cor e a fruta da ilustração troca. Setas do teclado ← → fazem o mesmo quando o hero está na tela.
-- O sabor `n` do carrossel é `n mod 4` (limão, laranja, uva, guaraná), e a lata fica de frente para ele no ângulo `n × 180°`.
+- O sabor `n` do carrossel é `n mod 4` (limão, laranja, uva, guaraná), e a lata fica de frente para ele no ângulo `n × 540°` (uma volta e meia por passo).
+- Troca de sabor (como a MANA): antecipação de 0,3 s (30% do giro, acelerando), depois o resto do giro com mola (`elastic.out(0.34, 0.26)`, 1,3 s), que passa do ponto e balança algumas vezes até parar. Ao mesmo tempo a lata escorrega ~3% da tela para o lado do giro e volta (0,5 s ida, 0,5 s volta). Mesmo com a mola passando do ponto, cada faixa do rótulo só troca de sabor de costas.
 - Fora da troca de sabor, o rótulo inteiro (frente e verso) é do sabor atual, então a lata pode girar à vontade sem mostrar outro sabor. Só durante a troca as faixas de costas já mostram o próximo.
 - A faixa do ombro troca de sabor do mesmo jeito que o corpo: faixa por faixa, só de costas, junto com o rótulo (nunca no instante do clique).
 - O verso do rótulo (planeta, texto e código de barras) é um painel só, centralizado nas costas da lata, e todo o texto cabe dentro dele.

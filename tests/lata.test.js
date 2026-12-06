@@ -142,3 +142,55 @@ describe('cards no celular', () => {
     }
   })
 })
+
+import { faixasDoRotulo, POR_PASSO, saborNaTroca } from '../src/motion/lata-math.js'
+
+describe('troca de sabor com volta e meia e mola', () => {
+  const T = 1e9, PASSO = 180 * POR_PASSO
+  it('parado num passo, o rótulo inteiro é do sabor daquele passo', () => {
+    for (const n of [0, 1, 2, 7]) {
+      for (const f of faixasDoRotulo(n * PASSO, 36, T, (k) => saborNaTroca(k, n - 1, n))) expect(f.sabor).toBe(n)
+      for (const f of faixasDoRotulo(n * PASSO, 36, T, (k) => saborNaTroca(k, n + 1, n))) expect(f.sabor).toBe(n)
+    }
+  })
+  it('cada faixa só troca de sabor de costas, mesmo passando do ponto e voltando', () => {
+    // vai do passo 0 ao 1 passando 45% do ponto (como a mola), volta até 15% antes e assenta
+    const caminho = []
+    for (let a = 0; a <= PASSO * 1.45; a += 1) caminho.push(a)
+    for (let a = PASSO * 1.45; a >= PASSO * 0.85; a -= 1) caminho.push(a)
+    for (let a = PASSO * 0.85; a <= PASSO; a += 1) caminho.push(a)
+    const saborDe = (k) => saborNaTroca(k, 0, 1)
+    for (let i = 0; i < 36; i++) {
+      const fatia = (360 / 36) * (i + 0.5)
+      let antes = faixasDoRotulo(caminho[0], 36, T, saborDe)[i].sabor
+      for (const a of caminho) {
+        const agora = faixasDoRotulo(a, 36, T, saborDe)[i].sabor
+        if (agora !== antes) {
+          const rel = (((a - fatia) % 360) + 360) % 360 // 0 = de frente, 180 = de costas
+          expect(Math.abs(rel - 180)).toBeLessThan(2)
+          antes = agora
+        }
+        expect([0, 1]).toContain(agora)
+      }
+      expect(antes).toBe(1)
+    }
+  })
+})
+
+describe('troca para trás', () => {
+  it('também só troca de costas', () => {
+    const PASSO = 180 * POR_PASSO, saborDe = (k) => saborNaTroca(k, 5, 4)
+    const caminho = []
+    for (let a = 5 * PASSO; a >= 4 * PASSO - PASSO * 0.45; a -= 1) caminho.push(a)
+    for (let i = 0; i < 36; i++) {
+      const fatia = 10 * (i + 0.5)
+      let antes = faixasDoRotulo(caminho[0], 36, 1e9, saborDe)[i].sabor
+      expect(antes).toBe(5)
+      for (const a of caminho) {
+        const agora = faixasDoRotulo(a, 36, 1e9, saborDe)[i].sabor
+        if (agora !== antes) { expect(Math.abs((((a - fatia) % 360) + 360) % 360 - 180)).toBeLessThan(2); antes = agora }
+      }
+      expect(antes).toBe(4)
+    }
+  })
+})

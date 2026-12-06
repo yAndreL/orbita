@@ -2,15 +2,17 @@
  * lata.js — a lata 3D do hero: carrossel de sabores (← →, em laço), lata que segue o mouse,
  * e a posição ao longo da história contada pela rolagem (o objeto `historia`, de hero.js):
  * desce até a base, abre o lacre, solta bolhas e afunda no fim.
- * O passo n do carrossel é o sabor n mod 4, de frente no ângulo BASE + n × 180°.
+ * O passo n do carrossel é o sabor n mod 4, de frente no ângulo BASE + n × 540° (volta e meia por passo).
  */
 import gsap from 'gsap'
 import { SABORES } from '../dados/sabores.js'
-import { saborDoCarrossel, enquadramento } from './lata-math.js'
+import { saborDoCarrossel, enquadramento, POR_PASSO } from './lata-math.js'
 import { aplicarSabor } from './sabor.js'
 
 const N = SABORES.length
-const BASE = 180 * N * 50 // múltiplo de 720: o passo 0 mostra o limão
+const GIRO = 180 * POR_PASSO // graus por passo
+const P0 = 20 * N // passo "absoluto" do início: múltiplo de N, então mostra o limão
+const BASE = GIRO * P0 // e é múltiplo de 360
 export const TOTAL_CARROSSEL = 1e9 // sem fim; o sabor de cada faixa é tirado com mod
 
 const suave = (t) => t * t * (3 - 2 * t)
@@ -20,19 +22,32 @@ export function montarLata({ rotulos, reduzido, cena3d, historia, aoTrocar }) {
   const tela = document.querySelector('.tela[data-tela="inicio"]')
   const plana = document.querySelector('.lata__plana')
   const bolhas = document.querySelector('.hero__bolhas')
-  const estado = { passo: 0, angulo: BASE, fixo: 0 }
+  const estado = { passo: 0, angulo: BASE, fixo: 0, troca: { de: P0, para: P0 }, dx: 0, travado: false }
   const mouse = { x: 0, y: 0, ax: 0, ay: 0 }
+  if (location.search.includes('depurar')) Object.assign(window, { __lata: estado, __gsap: gsap }) // só para inspecionar
 
   function irPara(passo) {
+    if (estado.travado) return
+    const anterior = estado.passo
     estado.passo = passo
     const s = saborDoCarrossel(passo, N)
     aplicarSabor(s)
     aoTrocar?.(s)
     plana.style.backgroundImage = `url(${rotulos[s].url})`
-    if (reduzido) { estado.angulo = BASE + passo * 180; estado.fixo = passo; return }
-    // durante a troca, cada faixa mostra o sabor do seu próximo momento de frente; depois, o rótulo todo é do novo sabor
+    if (reduzido) { estado.angulo = BASE + passo * GIRO; estado.fixo = passo; return }
+    // como a MANA: antecipa 30% do giro acelerando e completa com uma mola que passa do ponto e
+    // balança; a lata escorrega para o lado e volta. Cada faixa do rótulo só troca de costas.
+    const dir = Math.sign(passo - anterior) || 1
+    estado.troca = { de: P0 + anterior, para: P0 + passo }
     estado.fixo = null
-    gsap.to(estado, { angulo: BASE + passo * 180, duration: 0.9, ease: 'power3.inOut', overwrite: true, onComplete: () => { if (estado.passo === passo) estado.fixo = passo } })
+    estado.travado = true
+    gsap.killTweensOf(estado)
+    const alvo = BASE + passo * GIRO
+    gsap.timeline({ onComplete: () => { if (estado.passo === passo) estado.fixo = passo } })
+      .to(estado, { angulo: BASE + anterior * GIRO + 0.3 * GIRO * dir, duration: 0.3, ease: 'power2.in' })
+      .to(estado, { angulo: alvo, duration: 1.3, ease: 'elastic.out(0.34, 0.26)' })
+    gsap.fromTo(estado, { dx: 0 }, { dx: -0.03 * dir, duration: 0.5, yoyo: true, repeat: 1, ease: 'power1.inOut' })
+    gsap.delayedCall(1, () => { estado.travado = false })
   }
   plana.style.backgroundImage = `url(${rotulos[0].url})`
 
@@ -78,7 +93,7 @@ export function montarLata({ rotulos, reduzido, cena3d, historia, aoTrocar }) {
     // ao descer, a lata tomba de lado (até ~40° no meio) e endireita na base
     const tombo = Math.sin(Math.PI * d) * -26
     cena3d.definir({
-      x: W / 2 + mouse.ax * W * 0.025 * parado,
+      x: W / 2 + mouse.ax * W * 0.025 * parado + estado.dx * W * parado,
       y: mix(e.heroY, e.desceY, d) + baixa * e.cartoesDy + fundo * H * 0.8 + Math.sin(t * 1.2) * 8 * parado * balanco,
       alt: mix(e.heroAlt, e.desceAlt, d) * mix(1, e.cartoesEscala, baixa),
       // nos cartões: uma volta inteira, devagar, ao longo de todos eles; o mouse não mexe no giro
@@ -87,6 +102,7 @@ export function montarLata({ rotulos, reduzido, cena3d, historia, aoTrocar }) {
       inclinaX: mix(6, 24, d) - mix(0, 6, baixa) - mouse.ay * (parado * 12 + baixa * 6),
       tampa: historia.tampa,
       fixo: estado.fixo,
+      troca: estado.troca,
       faixa: saborDoCarrossel(estado.passo, N),
     })
     cena3d.renderizar()
