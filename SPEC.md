@@ -63,7 +63,7 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
 - **SABORES:** a palavra gigante com as letras nas cores dos sabores e um parágrafo curto.
 - **Carrossel de produtos:** "Sabores da casa", setas ← → e o botão "Ver todos os sabores" (vai para `#/sabores`). Cada painel mostra só o nome e a foto da lata (renderizada a partir do modelo 3D) na cor do sabor. Ao passar o mouse (ou focar), uma segunda imagem de fundo, chapada e ilustrada, aparece por três círculos que crescem; a lata continua no centro e surgem os botões "Conhecer o sabor" e "Onde achar".
 - **Faixa amarela "Na sua órbita":** fotos inclinadas, como polaroides, que se mexem um pouco com a rolagem; fotos em `public/img/fotos/`, com a lata renderizada no lugar enquanto não existem.
-- **Chamada:** "VOCÊ BEBERIA TODO DIA?" em arco, inteira na tela (nenhuma letra cortada nem coberta), o foguete com rastro abaixo dela e o botão "Pedir Órbita na minha cidade" (vai para `#/onde`).
+- **Chamada:** "VOCÊ BEBERIA TODO DIA?" em arco, inteira na tela (nenhuma letra cortada nem coberta), o foguete com rastro abaixo dela (o motor do foguete fica na ponta do rastro, apontado na mesma direção dele) e o botão "Pedir Órbita na minha cidade" (vai para `#/onde`).
 - **Rodapé:** a marca grande, os links das telas, o contato de exemplo e a nota de marca fictícia (sem joguinho).
 - As frases em arco (a do hero e a da chamada) aparecem inteiras: o caminho é mais longo que o texto.
 
