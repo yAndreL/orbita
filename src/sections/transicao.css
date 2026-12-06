@@ -1,4 +1,4 @@
-.transicao { position: fixed; inset: 0; z-index: 150; pointer-events: none; visibility: hidden; }
+.transicao { position: fixed; inset: 0; z-index: 250; /* acima da abertura (200): o foguete aparece cruzando por cima das palavras */ pointer-events: none; visibility: hidden; }
 .transicao.ativa { visibility: visible; pointer-events: auto; }
 .transicao__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .transicao__faixa { fill: none; stroke-linecap: butt; }
