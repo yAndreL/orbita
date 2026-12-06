@@ -127,10 +127,9 @@ describe('enquadramento no celular', () => {
       expect(topo).toBeLessThan(H)
     }
   })
-  it('no computador continua como antes', () => {
+  it('no computador, parada, a lata ocupa ~3/4 da altura', () => {
     const e = enquadramento(1440, 900)
     expect(e.heroAlt).toBeCloseTo(900 * 0.74)
-    expect(e.desceY).toBeCloseTo(900 * 0.99)
   })
 })
 
@@ -192,5 +191,27 @@ describe('troca para trás', () => {
       }
       expect(antes).toBe(4)
     }
+  })
+})
+
+import { poseDescida } from '../src/motion/lata-math.js'
+import { Euler, Quaternion, Vector3 } from 'three'
+
+describe('descida da lata como a MANA', () => {
+  it('parada, a lata fica em pé e reta', () => {
+    expect(poseDescida(0)).toEqual({ inclinaX: 0, giroY: 0, inclinaZ: 0 })
+  })
+  it('no fim, a pose equivale a 21,6° para a frente com o rótulo de frente', () => {
+    const p = poseDescida(1), g = Math.PI / 180
+    const q = new Quaternion().setFromEuler(new Euler(p.inclinaX * g, p.giroY * g, p.inclinaZ * g, 'XYZ'))
+    const alvo = new Quaternion().setFromEuler(new Euler(21.6 * g, 0, 0, 'XYZ'))
+    expect(Math.abs(q.dot(alvo))).toBeCloseTo(1, 4)
+    const frente = new Vector3(0, 0, 1).applyQuaternion(q)
+    expect(frente.z).toBeGreaterThan(0.9) // o rótulo continua virado para o leitor
+  })
+  it('no computador a lata termina ~1,3× maior e mais baixa', () => {
+    const e = enquadramento(1440, 900)
+    expect(e.desceAlt / e.heroAlt).toBeCloseTo(1.3, 1)
+    expect(e.desceY).toBeGreaterThan(900)
   })
 })

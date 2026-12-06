@@ -71,7 +71,7 @@ async function iniciar() {
   montarDobras({ reduzido })
   montarDigitar()
   const hero = montarHero({ reduzido })
-  montarLata({ rotulos, reduzido, cena3d, historia: hero.historia, aoTrocar: (i) => hero.trocarSabor(i, SABORES[i].nome) })
+  const lata = montarLata({ rotulos, reduzido, cena3d, historia: hero.historia, aoTrocar: (i, dir) => hero.trocarSabor(i, SABORES[i].nome, dir) })
   montarMapa(rotulos)
   montarVitrine({ cena3d, reduzido })
   montarOnde()
@@ -91,8 +91,8 @@ async function iniciar() {
   document.body.classList.remove('travado')
   lenis.start()
   if (!pronto && !reduzido) {
-    if (rotas.atual() === 'inicio') hero.entrada()
-    else gsap.set(['.hero__fundo', '.arte', '.hero__controles'], { clearProps: 'all' })
+    if (rotas.atual() === 'inicio') { hero.entrada(); lata.entrada() }
+    else gsap.set(['.hero__fundo', '.hero__entra', '.hero__controles'], { clearProps: 'all' })
   }
 }
 
