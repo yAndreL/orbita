@@ -25,7 +25,7 @@
 .arte--planeta { left: 60%; top: 3%; width: clamp(110px, 13vw, 220px); }
 .arte--flor1 { left: 4%; bottom: -7%; width: clamp(80px, 9vw, 150px); }
 .arte--flor2 { left: 24%; bottom: -13%; width: clamp(60px, 7vw, 120px); }
-.arte--tito { right: 14%; top: 2%; width: clamp(150px, 27vw, 480px); }
+.arte--tito { right: 14%; top: 11%; width: clamp(150px, 25vw, 440px); }
 .arte--escotilha { right: 3%; top: 9%; width: clamp(70px, 8vw, 130px); }
 .arte--flor3 { right: -3%; top: 52%; width: clamp(60px, 7vw, 120px); }
 .arte--fruta { right: 10%; bottom: 3%; width: clamp(130px, 17vw, 280px); }

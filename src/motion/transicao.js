@@ -56,5 +56,32 @@ export function criarTransicao({ reduzido }) {
     camada.classList.remove('ativa')
   }
 
-  return { rodar }
+  /**
+   * Versão guiada pela rolagem: devolve uma função que recebe p de 0 a 2. De 0 a 1 o foguete cruza
+   * e as faixas cobrem a tela; de 1 a 2 elas saem pelo outro lado, a de tinta primeiro. Não bloqueia
+   * cliques nem a rolagem.
+   */
+  function porRolagem() {
+    let L = 0, fw = 0
+    const medir = () => { L = desenhar(); fw = foguete.getBoundingClientRect().width || 120 }
+    window.addEventListener('resize', () => { L = 0 })
+    const ease = gsap.parseEase('power2.inOut'), lim = (v) => Math.min(1, Math.max(0, v))
+    return (p) => {
+      if (reduzido || p <= 0 || p >= 2) { camada.classList.remove('ativa', 'rolagem'); return }
+      if (!L) medir()
+      camada.classList.add('ativa', 'rolagem')
+      const c = lim(p), u = lim(p - 1)
+      faixas.forEach((f, i) => {
+        const cobre = ease(lim((c - i * 0.08) / 0.84))
+        const sai = ease(lim((u - (2 - i) * 0.09) / 0.82))
+        f.style.strokeDashoffset = u > 0 ? -L * sai : L * (1 - cobre)
+      })
+      const v = Math.min(1, c * 1.08)
+      const a = faixas[0].getPointAtLength(v * L), b = faixas[0].getPointAtLength(Math.min(L, v * L + 2))
+      const ang = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI + 90
+      gsap.set(foguete, { x: a.x - fw / 2, y: a.y - fw, rotation: ang, transformOrigin: '50% 50%', autoAlpha: c < 1 ? 1 : 0 })
+    }
+  }
+
+  return { rodar, porRolagem }
 }

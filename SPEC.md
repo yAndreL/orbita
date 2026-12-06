@@ -34,7 +34,9 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
   5. **Os cards:** a pergunta sai inclinando e os cards inclinados (os itens do Diário de bordo, cada um com pílula de título, texto e ícone) atravessam a tela da direita para a esquerda **um de cada vez** (o espaço entre eles é de uma tela). A lata fica menor e mais baixa (só a parte de cima aparece), quase em pé, e gira devagar no próprio eixo: uma volta inteira ao longo de todos os cards, então só a faixa do ombro e o rótulo correm de lado. O mouse só inclina a lata um pouco (não muda o giro).
   - Cada card tem um ícone de verdade (pictograma cheio, de uma cor, da biblioteca Phosphor, licença MIT): faísca (gás), fatia de laranja (fruta), reciclagem (lata), floco de neve (gelada), gota cortada (sem corante), selo de aprovado (Tito).
   6. **A frase em arco:** "GÁS QUE SOBE ATÉ A LUA" passa em curva enquanto a lata afunda e sai pela base.
+  7. **Rastro cobrindo a tela (no lugar das bolhas da MANA):** logo depois da frase em arco, o foguete cruza a tela e as três faixas a cobrem, guiadas pela rolagem; quando a seção seguinte entra, as faixas saem pelo outro lado (a de tinta primeiro) e revelam as fotos. Não bloqueia cliques nem a rolagem.
 - **Carrossel de sabores:** ← e → trocam o sabor em laço (depois do guaraná vem o limão). A lata gira meia volta até o próximo sabor (o rótulo troca de costas), o chão muda de cor e a fruta da ilustração troca. Setas do teclado ← → fazem o mesmo quando o hero está na tela.
+- Na troca de sabor (no topo do hero), o painel de personagens gira numa roda com centro 3 telas abaixo: o painel atual sai para um lado e o do novo sabor entra pelo outro (antecipa 15° em 0,4 s com power2.in e completa os 45° com elastic.out(0.34, 0.26) em 1,2 s). Os personagens não piscam nem pulam de pose no fim do giro.
 - O sabor `n` do carrossel é `n mod 4` (limão, laranja, uva, guaraná), e a lata fica de frente para ele no ângulo `n × 540°` (uma volta e meia por passo).
 - Troca de sabor (como a MANA): antecipação de 0,3 s (30% do giro, acelerando), depois o resto do giro com mola (`elastic.out(0.34, 0.26)`, 1,3 s), que passa do ponto e balança algumas vezes até parar. Ao mesmo tempo a lata escorrega ~3% da tela para o lado do giro e volta (0,5 s ida, 0,5 s volta). Mesmo com a mola passando do ponto, cada faixa do rótulo só troca de sabor de costas.
 - Fora da troca de sabor, o rótulo inteiro (frente e verso) é do sabor atual, então a lata pode girar à vontade sem mostrar outro sabor. Só durante a troca as faixas de costas já mostram o próximo.
@@ -56,7 +58,7 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
   - **Fruta do sabor** sobre uma estrela que explode: limão, laranja, uva ou guaraná; balança e troca junto com o sabor.
   - **Planeta com anel** na frente de um sol: boia.
   - **Escotilha** oval com o espaço e estrelas passando.
-  - **Tito**, o astronauta: flutua girando de leve; acena com o braço dobrando no cotovelo; as pernas e as botas balançam atrasadas em relação ao corpo; pisca; a estrela da antena cintila e um brilho passa no visor.
+  - **Tito**, o astronauta: flutua girando de leve; acena com o braço dobrando no cotovelo; as pernas pendem para baixo, com o joelho levemente dobrado, e as botas viradas para baixo; elas balançam pouco, atrasadas em relação ao corpo; pisca; a estrela da antena cintila e um brilho passa no visor.
 - Cada movimento para quando o hero sai da tela. O Zuzu e o Tito deformam o desenho (atributos do SVG, calculados a cada quadro); o resto usa só transform e opacity.
 
 ## 6. Início — depois do hero
