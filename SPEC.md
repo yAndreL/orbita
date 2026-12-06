@@ -12,7 +12,7 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
 
 ## 2. Telas e rotas
 - As telas são: `inicio`, `sabores`, `missao`, `onde`.
-- Na tela `missao`, o Tito aparece como ilustração em imagem (public/img/tito.webp, fundo transparente, com contorno), flutuando devagar; sem animação com movimento reduzido.
+- Na tela `missao`, o Tito aparece como ilustração em imagem parada (public/img/tito.webp, fundo transparente, com contorno).
 - A rota vem do hash: `""`, `"#"`, `"#/"` → `inicio`; `"#/sabores"` → `sabores`; barras extras e maiúsculas são aceitas (`"#/Sabores/"` → `sabores`). Hash desconhecido → `inicio`.
 - Trocar de tela passa pela transição do foguete (seção 3). Pedir a tela atual não faz nada.
 - Ao trocar, a nova tela abre no topo, o título da aba muda e o foco vai para o título da tela (acessibilidade).
