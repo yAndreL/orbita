@@ -39,7 +39,7 @@ function lacos() {
   return t
 }
 
-export function montarHero({ reduzido }) {
+export function montarHero({ reduzido, varrer = () => {} }) {
   const hero = $('.hero')
   const historia = { progresso: 0, desce: 0, tampa: 0, cartoes: 0, afunda: 0, ativo: true }
   const gatilhos = []
@@ -54,6 +54,7 @@ export function montarHero({ reduzido }) {
   const pergunta = $('.hero__pergunta h2')
   const arco = $('.hero__arco')
   // 1 unidade = 1 tela de rolagem. As 3 primeiras telas seguem a abertura da MANA (números do código deles).
+  const limpeza = { cobre: 0, descobre: 0 }
   const tl = gsap.timeline({ defaults: { ease: 'none' } })
   tl.to('.hero__metade--esq', { xPercent: -50, yPercent: -80, rotation: -20, duration: 3 }, 0)
     .to('.hero__metade--dir', { xPercent: 50, yPercent: -80, rotation: 20, duration: 3 }, 0)
@@ -67,7 +68,9 @@ export function montarHero({ reduzido }) {
     .to(historia, { cartoes: 1, duration: 4.4, onUpdate: posicionarCartoes }, 4.0)
     .fromTo(arco, { x: () => innerWidth * 1.05 }, { x: () => -arco.getBoundingClientRect().width * 0.95, duration: 2.4 }, 7.6)
     .to(historia, { afunda: 1, duration: 1.2, ease: 'power1.in' }, 9.2)
-    .to({}, { duration: 0.2 }, 10.4)
+    // depois da frase em arco, o foguete cruza e o rastro cobre a tela (como as bolhas da MANA);
+    // ele se desfaz quando a seção seguinte entra (gatilho abaixo)
+    .to(limpeza, { cobre: 1, duration: 1.0, onUpdate: () => varrer(limpeza.cobre + limpeza.descobre) }, 9.6)
 
   gatilhos.push(ScrollTrigger.create({
     trigger: hero, start: 'top top', end: 'bottom bottom',
@@ -76,6 +79,10 @@ export function montarHero({ reduzido }) {
     onToggle: (st) => { historia.ativo = st.isActive || st.progress < 1 },
   }))
   tocar(true)
+  gatilhos.push(ScrollTrigger.create({
+    trigger: '.janelas', start: 'top bottom', end: 'top 25%', scrub: true,
+    onUpdate: (st) => { limpeza.descobre = st.progress; varrer(limpeza.cobre + limpeza.descobre) },
+  }))
 
   // entrada depois do carregamento, como a MANA: as metades chegam de fora girando e caem no lugar com mola
   const alvosEntrada = ['.hero__fundo', '.hero__entra', '.hero__controles']
@@ -107,12 +114,15 @@ export function montarHero({ reduzido }) {
   if (location.search.includes('depurar')) Object.defineProperty(window, '__giro', { get: () => giro, configurable: true }) // só para inspecionar
   function girarRoda(i, dir) {
     giro?.progress(1)
-    const copia = painel.cloneNode(true)
-    copia.classList.add('hero__painel--copia')
-    copia.querySelectorAll('.fruta__item').forEach((f, k) => { f.classList.toggle('ativa', k === i); f.removeAttribute('style') })
-    gsap.set(copia, { rotation: 45 * dir })
-    roda.appendChild(copia)
-    giro = gsap.timeline({ onComplete: () => { gsap.set(roda, { rotation: 0 }); copia.remove(); trocarFruta(i, true); giro = null } })
+    // a cópia é uma foto do painel no instante do clique: ela é quem sai girando. O painel de verdade
+    // (com os personagens animados) já ganha a fruta nova e entra pelo outro lado; no fim não há troca,
+    // então nada pisca.
+    const saindo = painel.cloneNode(true)
+    saindo.classList.add('hero__painel--copia')
+    roda.insertBefore(saindo, painel)
+    trocarFruta(i, true)
+    gsap.set(painel, { rotation: 45 * dir })
+    giro = gsap.timeline({ onComplete: () => { gsap.set([roda, painel], { rotation: 0 }); saindo.remove(); giro = null } })
       .to(roda, { rotation: -15 * dir, duration: 0.4, ease: 'power2.in' })
       .to(roda, { rotation: -45 * dir, duration: 1.2, ease: 'elastic.out(0.34, 0.26)' })
   }

@@ -70,14 +70,14 @@ async function iniciar() {
   montarFotos({ fotosDeitadas: deitadas.length ? deitadas : rotulos.map((r) => r.url), reduzido })
   montarDobras({ reduzido })
   montarDigitar()
-  const hero = montarHero({ reduzido })
+  const transicao = criarTransicao({ reduzido })
+  const hero = montarHero({ reduzido, varrer: transicao.porRolagem() })
   const lata = montarLata({ rotulos, reduzido, cena3d, historia: hero.historia, aoTrocar: (i, dir) => hero.trocarSabor(i, SABORES[i].nome, dir) })
   montarMapa(rotulos)
   montarVitrine({ cena3d, reduzido })
   montarOnde()
   if (!pronto && !reduzido) hero.esconder()
 
-  const transicao = criarTransicao({ reduzido })
   const rotas = criarRotas({ lenis, transicao, gatilhosInicio: () => hero.gatilhos })
 
   document.addEventListener('click', (e) => {

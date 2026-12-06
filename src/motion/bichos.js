@@ -98,7 +98,7 @@ function montarTito() {
   const pernas = $$('.tito__perna', svg), botas = $$('.tito__bota', svg)
   const olhos = $$('.tito__olho', svg), estrela = $('.tito__estrela', svg), brilho = $('.tito__brilho', svg)
   const ombro = [104, 176], { ang: ang0, len } = medir(ombro, [64, 112])
-  const membros = [[[126, 250], [100, 302]], [[176, 250], [218, 286]]].map(([o, pt]) => ({ o, pt, ...medir(o, pt), s: { x: 0, v: 0 } }))
+  const membros = [[[128, 250], [108, 304]], [[172, 250], [192, 304]]].map(([o, pt]) => ({ o, pt, ...medir(o, pt), s: { x: 0, v: 0 } }))
   const p = { aceno: 0 }
   const pisca = piscador([0, 0.02])
   let girAntes = 0
@@ -127,12 +127,13 @@ function montarTito() {
 
     // pernas: molas que ficam para trás da subida e do giro; as botas acompanham a ponta
     membros.forEach((m, i) => {
-      const alvo = vGira * 0.012 + vy * 0.0035 + 0.07 * Math.sin(t * 1.6 + i * 1.3)
+      // balanço pequeno: as pernas pendem e só acompanham o corpo com um leve atraso
+      const alvo = vGira * 0.005 + vy * 0.0012 + 0.035 * Math.sin(t * 1.6 + i * 1.3)
       m.s = mola(m.s, alvo, dt, 50, 5)
       const a = m.ang + m.s.x
-      pernas[i].setAttribute('d', linha(m.o, a, m.len, m.s.x * 0.8))
+      pernas[i].setAttribute('d', linha(m.o, a, m.len, (i ? -0.06 : 0.06) + m.s.x * 0.5)) // joelho levemente dobrado para fora
       const pt = pontaDe(m.o, a, m.len)
-      botas[i].setAttribute('transform', `translate(${arred(pt[0])} ${arred(pt[1])}) rotate(${arred(m.s.x * GRAU * 1.3)}) translate(${-m.pt[0]} ${-m.pt[1]})`)
+      botas[i].setAttribute('transform', `translate(${arred(pt[0])} ${arred(pt[1])}) rotate(${arred(m.s.x * GRAU)}) translate(${-m.pt[0]} ${-m.pt[1]})`)
     })
 
     const abre = pisca(t)
