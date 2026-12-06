@@ -1,6 +1,6 @@
 /* Hero longo: o palco fica preso (sticky) enquanto a rolagem conta a história (hero.js). */
 .hero { position: relative; height: 1160vh; background: var(--creme); } /* 10,6 telas de rolagem: 1 unidade da timeline = 1 tela */
-.hero__palco { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; }
+.hero__palco { position: sticky; top: 0; height: 100vh; height: 100lvh; /* altura com a barra do navegador recolhida: não sobra faixa creme embaixo ao rolar no celular */ overflow: hidden; isolation: isolate; }
 
 /* Fundo da cor do sabor, com a borda de baixo curva; sobe ao rolar */
 .hero__fundo {
@@ -47,7 +47,7 @@
 .escotilha__ceu { will-change: transform; }
 
 /* Carrossel de sabores */
-.hero__controles { position: absolute; left: 50%; bottom: clamp(1.2rem, 4vh, 2.6rem); translate: -50% 0; display: flex; align-items: center; gap: clamp(.8rem, 3vw, 2.4rem); z-index: 6; }
+.hero__controles { position: absolute; left: 50%; bottom: clamp(1.2rem, 4vh, 2.6rem); bottom: calc(100lvh - 100svh + clamp(1.2rem, 4svh, 2.6rem)); /* fica acima da barra do navegador quando ela aparece */ translate: -50% 0; display: flex; align-items: center; gap: clamp(.8rem, 3vw, 2.4rem); z-index: 6; }
 .redondo { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--creme); color: var(--tinta); cursor: pointer; transition: transform var(--dur-1) var(--ease-out); }
 .redondo svg { width: 22px; height: 22px; }
 .redondo:active { transform: scale(.94); }

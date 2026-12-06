@@ -103,3 +103,7 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
 - As fotos de lata renderizadas (Sabores da casa, janelas) mostram a lata inteira em qualquer densidade de tela.
 
 - As seções com dobra curva emendam sem fresta: nenhuma linha fina de outra cor aparece na emenda (nem em cima nem embaixo da faixa amarela).
+
+## Altura da tela no celular
+- O palco do hero e o canvas da lata usam a altura da tela com a barra do navegador recolhida (100lvh). Ao rolar, a barra some e volta sem abrir faixa creme embaixo e sem mudar o enquadramento da lata, que fica cortada embaixo nos cards como no desktop.
+- Os controles do sabor ficam acima da barra quando ela está aberta.

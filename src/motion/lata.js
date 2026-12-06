@@ -82,7 +82,11 @@ export function montarLata({ rotulos, reduzido, cena3d, historia, aoTrocar }) {
 
   // altura de referência: só muda quando a largura muda (girar o celular), não quando a barra do
   // navegador aparece ou some ao rolar; assim a lata não dá um pulo de tamanho
-  const tela0 = { W: innerWidth, H: innerHeight }
+  // usa a altura do canvas (100lvh, a da barra recolhida), a mesma do palco do hero: o corte da lata
+  // embaixo fica igual ao do desktop. innerHeight no celular é a tela com a barra aberta (ou ainda menor
+  // dentro de navegadores de apps), e aí a lata inteira aparecia acima de uma faixa vazia
+  const alturaTela = () => document.querySelector('.lata3d')?.clientHeight || innerHeight
+  const tela0 = { W: innerWidth, H: alturaTela() }
 
   function quadro(t) {
     if (tela.hidden || !cena3d) return
@@ -124,7 +128,7 @@ export function montarLata({ rotulos, reduzido, cena3d, historia, aoTrocar }) {
   }
 
   if (cena3d) {
-    window.addEventListener('resize', () => { if (innerWidth !== tela0.W) { tela0.W = innerWidth; tela0.H = innerHeight } })
+    window.addEventListener('resize', () => { if (innerWidth !== tela0.W) { tela0.W = innerWidth; tela0.H = alturaTela() } })
     gsap.ticker.add((t) => quadro(t))
     window.addEventListener('resize', () => cena3d.redimensionar())
   } else {
