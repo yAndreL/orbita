@@ -49,3 +49,4 @@ Vite 8 sem framework (HTML, CSS e JS puros), GSAP 3.15 com ScrollTrigger, Lenis 
 
 - Ícones dos cartões: [Phosphor Icons](https://phosphoricons.com), licença MIT.
 - Fotos de exemplo geradas com IA para o estudo.
+- Tampa e aba da lata 3D: geometria adaptada (só a forma, sem texturas nem marcas) de ["Soda Cans - Classic 355ml"](https://sketchfab.com/3d-models/soda-cans-classic-355ml-free-download-3d2567b6ac384ebaa2223847c21563b1), de [Mark Peters](https://sketchfab.com/mark-peters), licença [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Uso não comercial; recortada, reescalada e com furo, plaqueta e animação de abertura próprios.
