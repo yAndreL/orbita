@@ -58,7 +58,14 @@ async function iniciar() {
     const deitadas = await cena3d.fotografar(SABORES.map((_, i) => ({ angulo: i * 180 - 10, inclinaZ: 0, inclinaX: 10, fixo: i, faixa: i })))
     return { cena3d, fotos, deitadas }
   }).catch(() => ({ cena3d: null, fotos: [], deitadas: [] }))
-  const fimAbertura = abertura({ reduzido, tarefas: { fontes, rotulos: rotulosP, cena: cenaP } })
+  // a saída da abertura usa a transição do foguete, que só existe depois de montar a página
+  let liberar
+  const montado = new Promise((r) => { liberar = r })
+  const sair = async (remover) => {
+    const { transicao, entrar } = await montado
+    await transicao.rodar(async () => { remover(); entrar() })
+  }
+  const fimAbertura = abertura({ reduzido, tarefas: { fontes, rotulos: rotulosP, cena: cenaP }, sair })
 
   const [rotulos, { cena3d, fotos, deitadas }] = await Promise.all([rotulosP, cenaP])
   ajustarTudo()
@@ -71,7 +78,7 @@ async function iniciar() {
   montarDobras({ reduzido })
   montarDigitar()
   const transicao = criarTransicao({ reduzido })
-  const hero = montarHero({ reduzido, varrer: transicao.porRolagem() })
+  const hero = montarHero({ reduzido })
   const lata = montarLata({ rotulos, reduzido, cena3d, historia: hero.historia, aoTrocar: (i, dir) => hero.trocarSabor(i, SABORES[i].nome, dir) })
   montarMapa(rotulos)
   montarVitrine({ cena3d, reduzido })
@@ -87,13 +94,18 @@ async function iniciar() {
   ScrollTrigger.addEventListener('refreshInit', () => ajustarTudo())
   ScrollTrigger.refresh()
 
+  liberar({
+    transicao,
+    // chamado com a tela coberta pelo rastro: os personagens entram enquanto as faixas saem
+    entrar: () => {
+      if (pronto || reduzido) return
+      if (rotas.atual() === 'inicio') { hero.entrada(); lata.entrada() }
+      else gsap.set(['.hero__entra', '.hero__controles'], { clearProps: 'all' })
+    },
+  })
   await fimAbertura
   document.body.classList.remove('travado')
   lenis.start()
-  if (!pronto && !reduzido) {
-    if (rotas.atual() === 'inicio') { hero.entrada(); lata.entrada() }
-    else gsap.set(['.hero__fundo', '.hero__entra', '.hero__controles'], { clearProps: 'all' })
-  }
 }
 
 iniciar()

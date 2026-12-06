@@ -25,6 +25,7 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
 - Cobrir e descobrir levam ~0,5 s cada. Com `prefers-reduced-motion`, vira um fade de 0,2 s.
 
 ## 4. Início — hero (preso, longo)
+- Saída da abertura (como a MANA): depois das palavras, a transição do foguete cobre a tela; com ela coberta a abertura sai e os personagens começam a entrar; quando as faixas se desfazem, o início já está na cor do sabor (nada de tela creme seguida do fundo colorido descendo).
 - Entrada depois do carregamento (como a MANA): a lata gira até a pose partindo de (x .3 volta, y 1 volta, z .2 volta) em 1,1 s (power2.out, +0,3 s) e sobe de baixo com mola; as metades chegam de fora da tela (−100% / +100%, giradas ∓40°, presas nos cantos de baixo) até o lugar, com mola (elastic.out(.8, .75), 1,2 s, +0,8 s e +0,9 s); os botões entram em seguida.
 - O hero fica preso enquanto a rolagem conta uma pequena história (cerca de 5 telas de rolagem):
   1. **Parado (como a MANA):** fundo da cor do sabor, lata 3D grande, em pé e reta no centro (~75% da altura), e as ilustrações em duas metades da tela: à esquerda o Zuzu (~40% da largura da tela, cortado pela borda), o planeta e as flores; à direita o Tito, a escotilha, a flor e a fruta. Embaixo, os botões ← → com a pílula do nome do sabor.
@@ -34,7 +35,6 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
   5. **Os cards:** a pergunta sai inclinando e os cards inclinados (os itens do Diário de bordo, cada um com pílula de título, texto e ícone) atravessam a tela da direita para a esquerda **um de cada vez** (o espaço entre eles é de uma tela). A lata fica menor e mais baixa (só a parte de cima aparece), quase em pé, e gira devagar no próprio eixo: uma volta inteira ao longo de todos os cards, então só a faixa do ombro e o rótulo correm de lado. O mouse só inclina a lata um pouco (não muda o giro).
   - Cada card tem um ícone de verdade (pictograma cheio, de uma cor, da biblioteca Phosphor, licença MIT): faísca (gás), fatia de laranja (fruta), reciclagem (lata), floco de neve (gelada), gota cortada (sem corante), selo de aprovado (Tito).
   6. **A frase em arco:** "GÁS QUE SOBE ATÉ A LUA" passa em curva enquanto a lata afunda e sai pela base.
-  7. **Rastro cobrindo a tela (no lugar das bolhas da MANA):** logo depois da frase em arco, o foguete cruza a tela e as três faixas a cobrem, guiadas pela rolagem; quando a seção seguinte entra, as faixas saem pelo outro lado (a de tinta primeiro) e revelam as fotos. Não bloqueia cliques nem a rolagem.
 - **Carrossel de sabores:** ← e → trocam o sabor em laço (depois do guaraná vem o limão). A lata gira meia volta até o próximo sabor (o rótulo troca de costas), o chão muda de cor e a fruta da ilustração troca. Setas do teclado ← → fazem o mesmo quando o hero está na tela.
 - Na troca de sabor (no topo do hero), o painel de personagens gira numa roda com centro 3 telas abaixo: o painel atual sai para um lado e o do novo sabor entra pelo outro (antecipa 15° em 0,4 s com power2.in e completa os 45° com elastic.out(0.34, 0.26) em 1,2 s). Os personagens não piscam nem pulam de pose no fim do giro.
 - O sabor `n` do carrossel é `n mod 4` (limão, laranja, uva, guaraná), e a lata fica de frente para ele no ângulo `n × 540°` (uma volta e meia por passo).
@@ -51,7 +51,7 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
 - **Cada sabor tem o próprio elenco** (um painel por sabor na roda do hero, como a MANA):
   - Limão (Limercúrio): Zuzu e Tito.
   - Laranja (Laranjúpiter): **Sol**, bolinha solar com raios que giram devagar e óculos escuros na testa; **Jupi**, Júpiter de faixas com a mancha vermelha de bochecha e duas luas em órbita (passam por trás e pela frente).
-  - Uva (Uvano): **Cacho**, cacho de uvas alienígena (cada bago balança atrasado, gavinha em mola); **Lua**, lua sonolenta de touca com pompom em mola, segurando uma estrelinha.
+  - Uva (Uvano): **Cacho**, um corpo só com silhueta de cacho (borda em arcos de bagos), olhos grandes, folha de chapéu e gavinha em mola; **Lua**, lua sonolenta de touca com pompom em mola, segurando uma estrelinha, com pernas e pantufas escuras bem visíveis.
   - Guaraná (Guaranarte): **Rover**, robô de Marte (rodas giram, câmera olha em volta, antena em mola, garra que acena); **Olhudo**, o guaraná aberto que parece um olho (a casca vermelha é a pálpebra).
 - Ritmo de todos (números dos Lottie da MANA): voltas de 4 a 6,3 s, giros de 5° a 12°, partes presas umas às outras e cada parte atrasada em relação à que a carrega (sobreposição). Só o painel visível anima.
 - Desenhos próprios, chapados, com degradê nas flores, animados em laço suave enquanto o hero está na tela:
@@ -64,7 +64,7 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
   - **Fruta do sabor** sobre uma estrela que explode: limão, laranja, uva ou guaraná; balança e troca junto com o sabor.
   - **Planeta com anel** na frente de um sol: boia.
   - **Escotilha** oval com o espaço e estrelas passando.
-  - **Tito**, o astronauta: flutua girando de leve; acena com o braço dobrando no cotovelo; as pernas pendem para baixo, com o joelho levemente dobrado, e as botas viradas para baixo; elas balançam pouco, atrasadas em relação ao corpo; pisca; a estrela da antena cintila e um brilho passa no visor.
+  - **Tito**, o astronauta: flutua girando de leve; acena com o braço dobrando no cotovelo; as pernas pendem para baixo, com o joelho levemente dobrado, e as botas apontam para fora; elas balançam pouco, atrasadas em relação ao corpo; pisca; a estrela da antena cintila e um brilho passa no visor.
 - Cada movimento para quando o hero sai da tela. O Zuzu e o Tito deformam o desenho (atributos do SVG, calculados a cada quadro); o resto usa só transform e opacity.
 
 ## 6. Início — depois do hero

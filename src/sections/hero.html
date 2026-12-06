@@ -109,10 +109,10 @@
     <path class="tito__perna" d="M172 250 C178 272 186 288 192 304" stroke="#F3E8D2" stroke-width="32"/>
   </g>
   <g class="tito__bota">
-  <path d="M90 298 C92 318 118 326 130 314 C136 304 124 294 112 292 Z" fill="#FF5FA2"/>
-  <path d="M92 308 C100 320 120 322 128 314" fill="none" stroke="#D93E84" stroke-width="5" stroke-linecap="round"/>
+  <path d="M126 298 C124 318 98 326 86 314 C80 304 92 294 104 292 Z" fill="#FF5FA2"/>
+  <path d="M124 308 C116 320 96 322 88 314" fill="none" stroke="#D93E84" stroke-width="5" stroke-linecap="round"/>
   </g>
-  <g class="tito__bota"><path d="M210 298 C208 318 182 326 170 314 C164 304 176 294 188 292 Z" fill="#FF5FA2"/><path d="M208 308 C200 320 180 322 172 314" fill="none" stroke="#D93E84" stroke-width="5" stroke-linecap="round"/></g>
+  <g class="tito__bota"><path d="M174 298 C176 318 202 326 214 314 C220 304 208 294 196 292 Z" fill="#FF5FA2"/><path d="M176 308 C184 320 204 322 212 314" fill="none" stroke="#D93E84" stroke-width="5" stroke-linecap="round"/></g>
   <path d="M198 178 C214 188 226 200 232 214" fill="none" stroke="#F3E8D2" stroke-width="28" stroke-linecap="round"/>
   <g class="tito__lata">
     <rect x="222" y="150" width="32" height="62" rx="8" fill="var(--chao)"/>
@@ -330,29 +330,34 @@
     <div class="hero__painel" data-painel="uva">
       <div class="hero__metade hero__metade--esq"><div class="hero__entra">
       <div class="arte arte--bicho-esq"><svg class="bicho" data-bicho="cacho" data-volta="4.6" data-pes="160 392" viewBox="-30 -20 380 430" aria-hidden="true">
-  <defs><radialGradient id="uva-bago" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#C7A6FF"/><stop offset="1" stop-color="#5E31B8"/></radialGradient></defs>
-  <ellipse class="b-sombra" cx="160" cy="398" rx="80" ry="8" fill="#1E2459" opacity=".12"/>
+  <defs>
+    <radialGradient id="uva-corpo" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#B68CFF"/><stop offset=".65" stop-color="#7B4BD6"/><stop offset="1" stop-color="#4E2A9E"/></radialGradient>
+    <clipPath id="uva-recorte"><path d="M65.3 128.1 A40 40 0 0 1 125.3 84.1 A40 40 0 0 1 194.7 84.1 A40 40 0 0 1 254.7 128.1 A40 40 0 0 1 268.8 204.3 A40 40 0 0 1 236.1 263.9 A40 40 0 0 1 199.9 316.0 A40 40 0 1 1 120.1 316.0 A40 40 0 0 1 83.9 263.9 A40 40 0 0 1 51.2 204.3 A40 40 0 0 1 65.3 128.1 Z"/></clipPath>
+  </defs>
+  <ellipse class="b-sombra" cx="160" cy="398" rx="78" ry="8" fill="#1E2459" opacity=".12"/>
   <g class="b-todo">
-    <path d="M148 350 C145 366 142 378 139 388" stroke="#4B2A99" stroke-width="16" stroke-linecap="round" fill="none"/>
-    <path d="M172 350 C176 366 180 378 184 388" stroke="#4B2A99" stroke-width="16" stroke-linecap="round" fill="none"/>
-    <ellipse cx="134" cy="394" rx="21" ry="9" fill="#1E2459"/><ellipse cx="190" cy="394" rx="21" ry="9" fill="#1E2459"/>
-    <path d="M160 80 C162 62 164 46 168 30" stroke="#6B3F1D" stroke-width="9" stroke-linecap="round" fill="none"/>
-    <g class="b-mola-g"><path class="b-mola" data-base="166 40" data-c1="196 34" data-c2="214 8" data-ponta="204 -10" d="" fill="none" stroke="#6FAE4C" stroke-width="5" stroke-linecap="round"/>
-      <g class="b-mola-ponta"><circle cx="204" cy="-10" r="6" fill="none" stroke="#6FAE4C" stroke-width="4"/></g></g>
-    <g class="b-balanca" data-centro="168 36" data-giro="9" data-volta="4.8" data-fase="0.6">
-      <path d="M168 36 C186 10 222 6 238 20 C226 44 194 52 168 36 Z" fill="#4E9A3A"/><path d="M172 34 C190 26 210 22 230 22" stroke="#9CD17A" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M146 350 C143 366 140 378 137 388" stroke="#3E2385" stroke-width="16" stroke-linecap="round" fill="none"/>
+    <path d="M174 350 C178 366 182 378 186 388" stroke="#3E2385" stroke-width="16" stroke-linecap="round" fill="none"/>
+    <path d="M144 386 C142 402 118 406 106 398 C100 388 112 380 128 380 Z" fill="#1E2459"/><path d="M178 386 C180 402 204 406 216 398 C222 388 210 380 194 380 Z" fill="#1E2459"/>
+    <path d="M160 72 C161 56 163 42 167 28" stroke="#6B3F1D" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <g class="b-mola-g"><path class="b-mola" data-base="165 40" data-c1="194 34" data-c2="212 8" data-ponta="202 -10" d="" fill="none" stroke="#6FAE4C" stroke-width="5" stroke-linecap="round"/>
+      <g class="b-mola-ponta"><circle cx="202" cy="-10" r="6" fill="none" stroke="#6FAE4C" stroke-width="4"/></g></g>
+    <path d="M58 182 C42 200 32 216 24 234" stroke="#6A43C4" stroke-width="16" stroke-linecap="round" fill="none"/>
+    <circle cx="22" cy="240" r="13" fill="#E3D8FF"/>
+    <path class="b-braco" data-ombro="262 170" data-ponta="314 104" data-larg="16 13" data-volta="5" data-giro="11" fill="#6A43C4" d=""/>
+    <g class="b-mao" data-ancora="314 104"><path d="M302 112 C294 92 306 78 318 82 C318 70 332 68 334 82 C344 84 346 100 338 112 C332 126 310 126 302 112 Z" fill="#E3D8FF"/></g>
+    <path d="M65.3 128.1 A40 40 0 0 1 125.3 84.1 A40 40 0 0 1 194.7 84.1 A40 40 0 0 1 254.7 128.1 A40 40 0 0 1 268.8 204.3 A40 40 0 0 1 236.1 263.9 A40 40 0 0 1 199.9 316.0 A40 40 0 1 1 120.1 316.0 A40 40 0 0 1 83.9 263.9 A40 40 0 0 1 51.2 204.3 A40 40 0 0 1 65.3 128.1 Z" fill="url(#uva-corpo)"/>
+    <g clip-path="url(#uva-recorte)"><circle cx="132" cy="168" r="36" fill="#fff" opacity=".07"/><circle cx="188" cy="168" r="36" fill="#fff" opacity=".07"/><circle cx="160" cy="222" r="36" fill="#fff" opacity=".07"/><circle cx="124" cy="226" r="36" fill="#fff" opacity=".07"/><circle cx="196" cy="226" r="36" fill="#fff" opacity=".07"/></g>
+    <ellipse cx="91" cy="103" rx="10" ry="6" fill="#fff" opacity=".4" transform="rotate(-25 91 103)"/><ellipse cx="147" cy="89" rx="10" ry="6" fill="#fff" opacity=".4" transform="rotate(-25 147 89)"/><ellipse cx="203" cy="103" rx="10" ry="6" fill="#fff" opacity=".4" transform="rotate(-25 203 103)"/><ellipse cx="239" cy="153" rx="10" ry="6" fill="#fff" opacity=".4" transform="rotate(-25 239 153)"/><ellipse cx="55" cy="153" rx="10" ry="6" fill="#fff" opacity=".4" transform="rotate(-25 55 153)"/>
+    <g class="b-balanca" data-centro="166 36" data-giro="9" data-volta="4.8" data-fase="0.6">
+      <path d="M150 64 C130 44 136 18 160 14 C184 10 210 24 214 46 C198 60 172 66 150 64 Z" fill="#4E9A3A"/>
+      <path d="M156 58 C170 44 186 34 206 30" stroke="#9CD17A" stroke-width="3" fill="none" stroke-linecap="round"/>
     </g>
-    <path d="M54 176 C40 196 30 214 22 234" stroke="#6A43C4" stroke-width="16" stroke-linecap="round" fill="none"/>
-    <circle cx="20" cy="240" r="13" fill="#E3D8FF"/>
-    <path class="b-braco" data-ombro="266 166" data-ponta="318 100" data-larg="16 13" data-volta="5" data-giro="11" fill="#6A43C4" d=""/>
-    <g class="b-mao" data-ancora="318 100"><path d="M306 108 C298 88 310 74 322 78 C322 66 336 64 338 78 C348 80 350 96 342 108 C336 122 314 122 306 108 Z" fill="#E3D8FF"/></g>
-    <g class="b-balanca" data-centro="160 76" data-giro="5" data-volta="4.4" data-fase="0.00"><circle cx="100" cy="112" r="34" fill="url(#uva-bago)"/><ellipse cx="89" cy="99" rx="9" ry="6" fill="#fff" opacity=".45"/></g><g class="b-balanca" data-centro="160 76" data-giro="5" data-volta="4.4" data-fase="0.00"><circle cx="160" cy="106" r="34" fill="url(#uva-bago)"/><ellipse cx="149" cy="93" rx="9" ry="6" fill="#fff" opacity=".45"/></g><g class="b-balanca" data-centro="160 76" data-giro="5" data-volta="4.4" data-fase="0.00"><circle cx="220" cy="112" r="34" fill="url(#uva-bago)"/><ellipse cx="209" cy="99" rx="9" ry="6" fill="#fff" opacity=".45"/></g><g class="b-balanca" data-centro="160 76" data-giro="5" data-volta="4.4" data-fase="0.45"><circle cx="70" cy="166" r="34" fill="url(#uva-bago)"/><ellipse cx="59" cy="153" rx="9" ry="6" fill="#fff" opacity=".45"/></g><g class="b-balanca" data-centro="160 76" data-giro="5" data-volta="4.4" data-fase="0.45"><circle cx="130" cy="164" r="34" fill="url(#uva-bago)"/><ellipse cx="119" cy="151" rx="9" ry="6" fill="#fff" opacity=".45"/></g><g class="b-balanca" data-centro="160 76" data-giro="5" data-volta="4.4" data-fase="0.45"><circle cx="190" cy="164" r="34" fill="url(#uva-bago)"/><ellipse cx="179" cy="151" rx="9" ry="6" fill="#fff" opacity=".45"/></g><g class="b-balanca" data-centro="160 76" data-giro="5" data-volta="4.4" data-fase="0.45"><circle cx="250" cy="166" r="34" fill="url(#uva-bago)"/><ellipse cx="239" cy="153" rx="9" ry="6" fill="#fff" opacity=".45"/></g><g class="b-balanca" data-centro="160 76" data-giro="5" data-volta="4.4" data-fase="0.90"><circle cx="100" cy="220" r="34" fill="url(#uva-bago)"/><ellipse cx="89" cy="207" rx="9" ry="6" fill="#fff" opacity=".45"/></g><g class="b-balanca" data-centro="160 76" data-giro="5" data-volta="4.4" data-fase="0.90"><circle cx="160" cy="222" r="34" fill="url(#uva-bago)"/><ellipse cx="149" cy="209" rx="9" ry="6" fill="#fff" opacity=".45"/></g><g class="b-balanca" data-centro="160 76" data-giro="5" data-volta="4.4" data-fase="0.90"><circle cx="220" cy="220" r="34" fill="url(#uva-bago)"/><ellipse cx="209" cy="207" rx="9" ry="6" fill="#fff" opacity=".45"/></g><g class="b-balanca" data-centro="160 76" data-giro="5" data-volta="4.4" data-fase="1.35"><circle cx="130" cy="274" r="34" fill="url(#uva-bago)"/><ellipse cx="119" cy="261" rx="9" ry="6" fill="#fff" opacity=".45"/></g><g class="b-balanca" data-centro="160 76" data-giro="5" data-volta="4.4" data-fase="1.35"><circle cx="190" cy="274" r="34" fill="url(#uva-bago)"/><ellipse cx="179" cy="261" rx="9" ry="6" fill="#fff" opacity=".45"/></g><g class="b-balanca" data-centro="160 76" data-giro="5" data-volta="4.4" data-fase="1.80"><circle cx="160" cy="320" r="34" fill="url(#uva-bago)"/><ellipse cx="149" cy="307" rx="9" ry="6" fill="#fff" opacity=".45"/></g>
-    <g class="b-balanca" data-centro="160 76" data-giro="5" data-volta="4.4" data-fase="0.45">
-      <g class="b-olho" data-centro="130 162"><ellipse cx="130" cy="162" rx="15" ry="18" fill="#fff"/><g class="b-pupila"><circle cx="133" cy="166" r="8" fill="#1E2459"/><circle cx="135.8" cy="162.8" r="2.6" fill="#fff"/></g></g><g class="b-olho" data-centro="190 162"><ellipse cx="190" cy="162" rx="15" ry="18" fill="#fff"/><g class="b-pupila"><circle cx="193" cy="166" r="8" fill="#1E2459"/><circle cx="195.8" cy="162.8" r="2.6" fill="#fff"/></g></g>
-    </g>
-    <g class="b-balanca" data-centro="160 76" data-giro="5" data-volta="4.4" data-fase="0.9">
-      <ellipse cx="112" cy="206" rx="11" ry="7" fill="#FF5FA2" opacity=".6"/><ellipse cx="208" cy="206" rx="11" ry="7" fill="#FF5FA2" opacity=".6"/>
-      <g class="b-boca" data-centro="160 222"><path d="M142 216 C150 232 170 232 178 216 C168 220 152 220 142 216 Z" fill="#1E2459"/></g>
+    <g class="b-olho" data-centro="130 174"><ellipse cx="130" cy="174" rx="18" ry="22" fill="#fff"/><g class="b-pupila"><circle cx="133" cy="178" r="9" fill="#1E2459"/><circle cx="136.2" cy="174.4" r="2.9" fill="#fff"/></g></g><g class="b-olho" data-centro="190 174"><ellipse cx="190" cy="174" rx="18" ry="22" fill="#fff"/><g class="b-pupila"><circle cx="193" cy="178" r="9" fill="#1E2459"/><circle cx="196.2" cy="174.4" r="2.9" fill="#fff"/></g></g>
+    <ellipse cx="108" cy="214" rx="13" ry="8" fill="#FF5FA2" opacity=".55"/><ellipse cx="212" cy="214" rx="13" ry="8" fill="#FF5FA2" opacity=".55"/>
+    <g class="b-boca" data-centro="160 222">
+      <path d="M140 214 C148 236 172 236 180 214 C168 220 152 220 140 214 Z" fill="#1E2459"/>
+      <path d="M150 226 C156 232 166 232 170 225 C162 222 156 222 150 226 Z" fill="#FF5FA2"/>
     </g>
   </g>
   <g class="b-brilho" data-centro="-6 70" data-fase="0.3"><use href="#estrela" x="-21.0" y="55.0" width="30" height="30" fill="#FFD447"/></g><g class="b-brilho" data-centro="300 300" data-fase="1.9"><use href="#estrela" x="288.0" y="288.0" width="24" height="24" fill="#FFD447"/></g><g class="b-brilho" data-centro="272 20" data-fase="3.1"><use href="#estrela" x="263.0" y="11.0" width="18" height="18" fill="#FFD447"/></g>
@@ -362,9 +367,9 @@
       <div class="arte arte--bicho-dir"><svg class="bicho" data-bicho="lua" data-volta="5.2" data-flutua="1" data-pes="160 330" viewBox="-40 -40 400 420" aria-hidden="true">
   <defs><radialGradient id="lua-corpo" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#FFF7DC"/><stop offset="1" stop-color="#E5C878"/></radialGradient></defs>
   <g class="b-todo">
-    <path d="M138 262 C134 286 128 304 122 320" stroke="#EADAA8" stroke-width="18" stroke-linecap="round" fill="none"/>
-    <path d="M182 262 C188 284 196 300 204 314" stroke="#EADAA8" stroke-width="18" stroke-linecap="round" fill="none"/>
-    <ellipse cx="117" cy="326" rx="20" ry="10" fill="#A98BF0"/><ellipse cx="209" cy="320" rx="20" ry="10" fill="#A98BF0" transform="rotate(-18 209 320)"/>
+    <path d="M138 262 C134 290 128 310 122 328" stroke="#EADAA8" stroke-width="18" stroke-linecap="round" fill="none"/>
+    <path d="M182 262 C188 288 194 308 200 326" stroke="#EADAA8" stroke-width="18" stroke-linecap="round" fill="none"/>
+    <path d="M134 326 C132 344 106 348 94 340 C88 330 100 320 116 320 Z" fill="#3E2385"/><circle cx="96" cy="336" r="6" fill="#FFF4DE"/><path d="M188 324 C190 342 216 346 228 338 C234 328 222 318 206 318 Z" fill="#3E2385"/><circle cx="226" cy="334" r="6" fill="#FFF4DE"/>
     <path d="M64 196 C50 180 40 164 32 148" stroke="#EADAA8" stroke-width="18" stroke-linecap="round" fill="none"/>
     <g class="b-balanca" data-centro="30 146" data-giro="8" data-volta="5" data-fase="0.7">
       <path d="M30 146 L22 70" stroke="#1E2459" stroke-width="4" stroke-linecap="round"/>
