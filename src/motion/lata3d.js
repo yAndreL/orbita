@@ -20,7 +20,7 @@ import { ROTULO } from './rotulos.js'
 const R = 0.5
 const ROT = (2 * Math.PI * R) / (ROTULO.largura / ROTULO.altura) // altura do rótulo
 const h = ROT / 2
-const TOPO = h + 0.3, FUNDO = -h - 0.2
+const TOPO = h + 0.25, FUNDO = -h - 0.2
 const ALTURA_TOTAL = TOPO - FUNDO
 const FAIXAS = 36
 const FOV = 26
@@ -134,28 +134,30 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
   lata.add(new Mesh(new CylinderGeometry(R, R, ROT, 160, 1, true), rotuloMat))
 
   // ombro com a faixa: da borda do rótulo até o pescoço
+  // proporções medidas no modelo da MANA: o ombro é reto quase todo e afina pouco (até 0,94 do raio)
   const ombro = []
-  for (let i = 0; i <= 12; i++) {
-    const t = i / 12
-    ombro.push([R - 0.07 * t * t - 0.005 * t, h + 0.2 * t])
+  for (let i = 0; i <= 14; i++) {
+    const t = i / 14, q = Math.max(0, (t - 0.65) / 0.35)
+    ombro.push([R - 0.03 * q * q, h + 0.2 * t])
   }
   const geoOmbro = torno(ombro)
   lata.add(new Mesh(geoOmbro, faixaMat))
 
   // pescoço, recravação (borda dupla) e tampa rebaixada
+  // recravação com bojo; o painel fica raso (0,036 abaixo da borda) depois de um sulco
   const tampaPerfil = [
-    [R - 0.075, h + 0.2], [R - 0.078, h + 0.235], [R - 0.07, h + 0.26], [R - 0.062, h + 0.29], [R - 0.07, h + 0.302],
-    [R - 0.085, h + 0.298], [R - 0.092, h + 0.27], [R - 0.098, h + 0.225], [R - 0.108, h + 0.218], [R - 0.13, h + 0.226], [0, h + 0.232],
+    [R - 0.03, h + 0.2], [R - 0.031, h + 0.215], [R - 0.0265, h + 0.233], [R - 0.032, h + 0.248], [R - 0.042, h + 0.25],
+    [R - 0.048, h + 0.238], [R - 0.051, h + 0.215], [R - 0.057, h + 0.197], [R - 0.07, h + 0.195], [R - 0.082, h + 0.202], [R - 0.09, h + 0.2135],
   ]
   lata.add(new Mesh(torno(tampaPerfil.slice(0, 8)), aluminio))
-  lata.add(new Mesh(torno(tampaPerfil.slice(7, 10)), aluminioFosco)) // só o anel: o miolo é o painel (que pode ter o furo)
+  lata.add(new Mesh(torno(tampaPerfil.slice(7)), aluminioFosco)) // só o anel e o sulco: o miolo é o painel (que pode ter o furo)
 
   // fundo: afunila, pé e domo
   const fundo = [[R, -h], [R - 0.01, -h - 0.05], [R - 0.05, -h - 0.13], [R - 0.11, -h - 0.19], [R - 0.15, -h - 0.2], [R - 0.19, -h - 0.17], [R - 0.27, -h - 0.11], [0, -h - 0.08]]
   lata.add(new Mesh(torno(fundo.slice().reverse()), aluminioEscuro))
 
   // ---------- tampa: painel escovado, friso em gota, linha de corte, aba e rebite ----------
-  const Y = h + 0.232 // altura do painel da tampa
+  const Y = h + 0.2135 // altura do painel da tampa
   const plano = (pts, y) => pts.map(([x, v]) => new Vector3(x, y, v)) // v: + para a frente da lata
   const escovado = (() => {
     const c = document.createElement('canvas'); c.width = c.height = 512
@@ -166,10 +168,10 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
     for (let r = 4; r < 256; r += 2.2) { g.strokeStyle = `rgba(${r % 3 ? 255 : 120},${r % 3 ? 255 : 128},${r % 3 ? 255 : 140},.07)`; g.beginPath(); g.arc(256, 256, r, 0, Math.PI * 2); g.stroke() }
     const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; return t
   })()
-  // a tampa inteira (painel, friso, abertura, aba): a argola fica na frente e a abertura atrás dela
+  // a tampa inteira (painel, friso, abertura, aba), virada 180°: a abertura fica do lado do leitor e a argola sobe atrás
   const tampaGrupo = new Group()
   lata.add(tampaGrupo)
-  const RP = R - 0.132
+  const RP = R - 0.09
   const matPainel = new MeshStandardMaterial({ map: escovado, metalness: 0.9, roughness: 0.3, side: DoubleSide })
   const painelFechado = new Mesh(new CircleGeometry(RP, 96), matPainel)
   painelFechado.rotation.x = -Math.PI / 2
@@ -177,11 +179,12 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
   tampaGrupo.add(painelFechado)
 
   // friso em relevo contornando a aba e a abertura (forma de gota arredondada)
-  const friso = [[0, 0.2], [0.075, 0.17], [0.1, 0.08], [0.13, -0.02], [0.165, -0.12], [0.15, -0.21], [0.08, -0.265], [0, -0.275], [-0.08, -0.265], [-0.15, -0.21], [-0.165, -0.12], [-0.13, -0.02], [-0.1, 0.08], [-0.075, 0.17]]
+  const friso = [[0, -0.138], [0.158, -0.154], [0.223, -0.24], [0.208, -0.345], [0.11, -0.393], [0, -0.4], [-0.11, -0.393], [-0.208, -0.345], [-0.223, -0.24], [-0.158, -0.154]]
   tampaGrupo.add(new Mesh(new TubeGeometry(new CatmullRomCurve3(plano(friso, Y + 0.004), true), 120, 0.0075, 8, true), aluminio))
 
   // abertura: linha de corte; aberta, o painel ganha um furo, o bocal afunda e a plaqueta dobra para dentro
-  const corte = [[0, -0.055], [0.085, -0.08], [0.12, -0.15], [0.09, -0.215], [0, -0.235], [-0.09, -0.215], [-0.12, -0.15], [-0.085, -0.08]]
+  // abertura grande perto da borda de trás (medida no modelo da MANA)
+  const corte = [[0, -0.163], [0.13, -0.178], [0.192, -0.245], [0.18, -0.33], [0.105, -0.376], [0, -0.386], [-0.105, -0.376], [-0.18, -0.33], [-0.192, -0.245], [-0.13, -0.178]]
   const linhaCorte = new Mesh(new TubeGeometry(new CatmullRomCurve3(plano(corte, Y + 0.002), true), 100, 0.0028, 6, true), aluminioEscuro)
   tampaGrupo.add(linhaCorte)
   const pontosFuro = new CatmullRomCurve3(plano(corte, 0), true).getPoints(64)
@@ -220,7 +223,7 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
   fundoFuro.position.y = Y - FUNDO_FURO
   fundoFuro.scale.set(0.92, 0.97, 1)
   // plaqueta: a parte do painel que o nariz empurra; dobra para dentro numa dobradiça perto do rebite
-  const DOBRA_Z = -0.06
+  const DOBRA_Z = -0.166
   const plaqueta = new Mesh(new ShapeGeometry(formaFuro()), new MeshStandardMaterial({ color: 0x2c2f36, metalness: 0, roughness: 0.9, envMapIntensity: 0.3, side: DoubleSide }))
   plaqueta.rotation.x = -Math.PI / 2
   plaqueta.position.z = -DOBRA_Z // a forma fica em coordenadas da tampa; o grupo leva a dobradiça para o lugar
@@ -233,29 +236,34 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total }) {
   tampaGrupo.add(bocal)
   // de onde saem as bolhas: o meio do bocal
   const saidaBolhas = new Object3D()
-  saidaBolhas.position.set(0, Y + 0.01, -0.15)
+  saidaBolhas.position.set(0, Y + 0.01, -0.28)
   tampaGrupo.add(saidaBolhas)
 
-  // aba alongada: nariz sobre a abertura, furo do dedo na outra ponta, fenda perto do rebite
-  const contornoAba = [[0, -0.095], [0.055, -0.085], [0.065, -0.02], [0.068, 0.1], [0.055, 0.155], [0, 0.17], [-0.055, 0.155], [-0.068, 0.1], [-0.065, -0.02], [-0.055, -0.085]]
-  const aba = new Shape(new CatmullRomCurve3(plano(contornoAba, 0), true).getPoints(80).map((p) => new Vector2(p.x, -p.z)))
-  const dedo = new Path(); dedo.absellipse(0, -0.105, 0.042, 0.034, 0, Math.PI * 2, true); aba.holes.push(dedo)
-  const fenda = new Path(); fenda.absarc(0, -0.01, 0.042, Math.PI * 0.15, Math.PI * 0.85, false); fenda.absarc(0, -0.01, 0.03, Math.PI * 0.85, Math.PI * 0.15, true); aba.holes.push(fenda)
-  const geoAba = new ExtrudeGeometry(aba, { depth: 0.008, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.005, bevelSegments: 3, curveSegments: 32 })
+  // aba (medida no modelo da MANA: 0,73 do diâmetro): nariz com janela sobre a abertura, rebite perto
+  // do centro com a fenda em U, e a argola larga com o furo do dedo na frente. Coordenadas a partir do rebite.
+  const RIVETE_Z = -0.13 // colado na borda da abertura: quase nada da aba afunda fora do bocal
+  const contornoAba = [[0, -0.2], [0.095, -0.192], [0.138, -0.15], [0.132, -0.075], [0.112, 0], [0.12, 0.09], [0.19, 0.15], [0.24, 0.215], [0.24, 0.305], [0.2, 0.39], [0.12, 0.432], [0, 0.442],
+    [-0.12, 0.432], [-0.2, 0.39], [-0.24, 0.305], [-0.24, 0.215], [-0.19, 0.15], [-0.12, 0.09], [-0.112, 0], [-0.132, -0.075], [-0.138, -0.15], [-0.095, -0.192]]
+  const aba = new Shape(new CatmullRomCurve3(plano(contornoAba, 0), true).getPoints(140).map((p) => new Vector2(p.x, -p.z)))
+  const dedo = new Path(); dedo.absellipse(0, -0.3, 0.14, 0.082, 0, Math.PI * 2, true); aba.holes.push(dedo)
+  const janela = new Path(); janela.absellipse(0, 0.13, 0.075, 0.038, 0, Math.PI * 2, true); aba.holes.push(janela)
+  const fenda = new Path(); fenda.absarc(0, 0, 0.068, Math.PI * 1.15, Math.PI * 1.85, false); fenda.absarc(0, 0, 0.05, Math.PI * 1.85, Math.PI * 1.15, true); aba.holes.push(fenda)
+  const geoAba = new ExtrudeGeometry(aba, { depth: 0.008, bevelEnabled: true, bevelThickness: 0.005, bevelSize: 0.007, bevelSegments: 4, curveSegments: 40 })
   const dobradica = new Group()
-  dobradica.position.set(0, Y + 0.012, 0)
+  dobradica.position.set(0, Y + 0.012, RIVETE_Z)
   const pecaAba = new Mesh(geoAba, aluminio)
   pecaAba.rotation.x = -Math.PI / 2
   dobradica.add(pecaAba)
-  const rebite = new Mesh(new SphereGeometry(0.022, 24, 12), aluminio)
+  const rebite = new Mesh(new SphereGeometry(0.03, 24, 12), aluminio)
   rebite.scale.set(1, 0.45, 1)
-  rebite.position.set(0, Y + 0.024, 0)
+  rebite.position.set(0, Y + 0.026, RIVETE_Z)
   tampaGrupo.add(rebite) // o rebite fica no painel; a aba gira em volta dele
   tampaGrupo.add(dobradica)
+  tampaGrupo.rotation.y = Math.PI
 
   /** Abre a lata (0–1): a aba levanta em volta do rebite e, passada a metade, o nariz rompe o corte e a plaqueta afunda. */
   function abrir(t) {
-    dobradica.rotation.x = -t * 1.54 // ~88°: em pé, argola para o leitor
+    dobradica.rotation.x = -t * 1.57 // 90°: em pé, argola virada para o leitor
     const rompe = MathUtils.clamp((t - 0.35) / 0.45, 0, 1)
     const aberto = rompe > 0
     painelAberto.visible = bocal.visible = aberto

@@ -106,6 +106,7 @@ export function montarLata({ rotulos, reduzido, cena3d, historia, aoTrocar }) {
       fixo: estado.fixo,
       troca: estado.troca,
       faixa: saborDoCarrossel(estado.passo, N),
+      ...(window.__pose || {}), // só com ?depurar alguém preenche isto
     })
     cena3d.renderizar()
     // bolhas: um punhado só na hora de abrir, saindo do bocal
