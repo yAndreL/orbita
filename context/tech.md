@@ -12,8 +12,10 @@
 
 ## Em aberto
 
-## Personagens animados (rodada 11)
-- `src/motion/bichos.js` é o motor (relógio, olhar, piscadas, gesto); os desenhos ficam em `src/motion/elenco/`, um arquivo por sabor, e `traco.js` tem as ferramentas (fita, cinemática inversa, mola, roupa, olho, luva, tênis). Cada personagem é uma função que desenha num SVG de 720 × 900 e devolve `quadro(t, dt, { olhar, ac, pisca })`. Menos de 1 ms por quadro cada um.
+## Personagens animados (rodada 12)
+- `src/motion/bichos.js` é o motor (relógio, olhar, piscadas, gesto); os desenhos ficam em `src/motion/elenco/`, um arquivo por sabor. Cada personagem é uma função que desenha num SVG de 720 × 900 e devolve `quadro(t, dt, { olhar, ac, pisca })`. Menos de 1 ms por quadro cada um.
+- `traco.js` tem as ferramentas: `membro` (dois ossos + junta em arco, sem nó na dobra), `peca` (tubo com contorno), `calca` (duas pernas numa forma só), `recorte` (listras e sombra dentro da roupa), `luva`, `punhoFechado`, `tenis`, `olho`, `Mola`. Em `arte()`, `§c` é o contorno cheio e `§l` a linha interna.
+- Regras: desenhe de trás para a frente; a ponta do membro termina na origem do tênis ou da luva, que vêm por cima; braço da mesma cor do tronco vai atrás do tronco. Antes de entregar, veja mãos, pés e contatos ampliados em vários instantes e com `ac` = 1.
 - Personagem novo: escreva a função, registre em `elenco/index.js` e ponha `<svg class="elenco" data-bicho="nome">` no painel do sabor em `hero.html`. `tests/elenco.test.js` roda 40 s de cada um procurando números inválidos.
 - `public/img/tito.webp` (tela Missão) é um print do Tito com fundo transparente; mudou o desenho, gere de novo.
 

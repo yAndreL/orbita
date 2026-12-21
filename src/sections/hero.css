@@ -71,11 +71,11 @@
   .elenco { width: 86vw; margin-block: 0; inset-block: auto; }
   .hero__metade--esq .elenco { left: var(--sai, -17vw); bottom: 9%; }
   .hero__metade--dir .elenco { right: var(--sai, -17vw); top: 13%; }
-  .elenco[data-bicho="zuzu"] { --sai: -23vw; }
-  .elenco[data-bicho="rover"] { --sai: -35vw; }
+  .elenco[data-bicho="zuzu"] { --sai: -21vw; }
+  .elenco[data-bicho="rover"] { --sai: -32vw; }
   .elenco[data-bicho="tito"] { --sai: -20vw; }
-  .elenco[data-bicho="lua"] { --sai: -26vw; }
-  .elenco[data-bicho="olhudo"] { --sai: -25vw; }
+  .elenco[data-bicho="lua"] { --sai: -21vw; }
+  .elenco[data-bicho="olhudo"] { --sai: -20vw; }
 }
 @media (max-width: 760px) {
   .hero__pilula { min-width: 8.5em; font-size: 1rem; }

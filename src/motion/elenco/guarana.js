@@ -1,83 +1,97 @@
-/** Guaraná: Rover, o cachorro-salsicha robô, corre pelo terreno e Olhudo dança break. Quadro: 720 × 900. */
-import { el, grupo, forma, traco, por, d, f, lerp, mix, rad, onda, Mola, doisOssos, espinha, trecho, anguloFim, aoLado, fita, manga, listras, liso, linhaLisa, brilho, estouro, luva, tenis, novoId, TINTA, CREME, ROSA, AMARELO } from './traco.js'
+/** Guaraná: Rover é um cachorro robô de seis rodas; Olhudo, o guaraná que parece um olho, dança break. */
+import { TINTA, f, lerp, mix, rad, onda, el, forma, traco, por, d, Mola, trecho, anguloFim, linhaLisa, brilho, novoId, olho, vol, arte, membro, peca, luva, tenis, CREME, ROSA, AMARELO } from './traco.js'
 
-const VINHO = '#7A1712', VERM = '#D8281E', TURQ = '#1FB5A3', TURQ2 = '#138678', AZUL = '#3E63E8', CREME2 = '#EBD9B4'
+const VERDE = '#1FB8A3', VERDE2 = '#128272', AZUL = '#3E63E8', CHAO = '#B8352A', CHAO2 = '#8E2318', VERM = '#E3281C', VERM2 = '#B3170F'
 
-export function rover(quadro) {
-  const svg = el('g', { transform: 'translate(-78 0)' }, quadro) // recua para o focinho não entrar atrás da lata
-  const chaoAlt = (x) => 792 + Math.sin(x * 0.011) * 17 + Math.sin(x * 0.027 + 1) * 8
-  const morros = forma(svg, '#F04F3C'), chao = forma(svg, '#B8352A'), pedras = [0, 1, 2, 3].map((i) => forma(svg, i % 2 ? '#8E2318' : VINHO)), poeira = Array.from({ length: 9 }, () => el('circle', { fill: '#FFB7A6' }, svg))
-  const sat = grupo(svg, `<path fill="${CREME}" d="M-24 -20L20 -26L26 18L-18 24Z"/><path fill="${AZUL}" d="M-104 -14L-34 -22L-28 18L-98 28ZM30 -28L100 -40L106 2L36 12Z"/><path d="M-80 -17L-74 25M-57 -20L-51 22M54 -32L60 8M77 -36L83 5M-101 7L-31 -2M33 -8L103 -19" stroke="${CREME}" stroke-width="4"/><path d="M0 -24L-6 -54" stroke="${TINTA}" stroke-width="6" stroke-linecap="round"/><circle cx="-7" cy="-58" r="9" fill="${AMARELO}"/>`)
-  const rabo = traco(svg, TINTA, 11), pisca = grupo(svg, `<circle r="20" fill="${AMARELO}"/><circle cx="-6" cy="-6" r="6" fill="#fff"/>`), aro = traco(svg, AMARELO, 5)
-  const eixoT = [0, 1, 2].map(() => traco(svg, '#4A5270', 18)), rodaT = [0, 1, 2].map(() => el('circle', { r: 44, fill: '#121634' }, svg))
-  const corpo = forma(svg, CREME), barriga = forma(svg, CREME2), aneis = forma(svg, TURQ), juntas = [0, 1].map(() => traco(svg, TINTA, 4)), parafusos = Array.from({ length: 6 }, () => el('circle', { r: 5, fill: TINTA }, svg))
-  const placaS = traco(svg, TINTA, 9), placa = grupo(svg, `<path fill="${TINTA}" d="M-112 -20Q0 -46 112 -20L126 30Q0 2 -126 30Z"/><path fill="${AZUL}" d="M-102 -14Q0 -38 102 -14L113 20Q0 -4 -113 20Z"/><path d="M-56 -25L-62 12M0 -31V3M56 -25L62 12M-108 4Q0 -20 108 4" stroke="${CREME}" stroke-width="4" fill="none"/>`)
-  const eixoF = [0, 1, 2].map(() => traco(svg, TINTA, 20)), rodas = [0, 1, 2].map(() => grupo(svg, `<circle r="54" fill="${TINTA}"/><g class="g"><g fill="${TINTA}">${Array.from({ length: 12 }, (_, i) => `<rect x="-9" y="-63" width="18" height="16" rx="4" transform="rotate(${i * 30})"/>`).join('')}</g><circle r="35" fill="${CREME}"/><g stroke="${TURQ}" stroke-width="9" stroke-linecap="round">${[0, 60, 120].map((a) => `<path d="M-24 0H24" transform="rotate(${a})"/>`).join('')}</g><circle r="11" fill="${ROSA}"/></g>`))
-  const pesc = forma(svg, TURQ), pescL = [0, 1, 2].map(() => traco(svg, TURQ2, 6)), cab = el('g', {}, svg)
-  const orT = forma(cab, TURQ2)
-  grupo(cab, `<path fill="${CREME}" d="M-92 -58C-88 -104 -36 -122 26 -114C66 -108 84 -84 88 -58C128 -54 168 -46 176 -16C182 14 160 34 120 36C70 40 20 58 -36 54C-86 48 -98 0 -92 -58Z"/><path fill="${CREME2}" d="M-92 -20C-94 12 -80 50 -36 54C20 58 70 40 120 36C140 35 157 30 167 21C120 22 70 22 20 32C-40 40 -78 20 -92 -20Z"/>`)
-  const lingua = forma(cab, ROSA), linL = traco(cab, '#D93B80', 5), queixo = forma(cab, CREME2), focinho = traco(cab, TINTA, 5)
-  grupo(cab, `<path fill="${TINTA}" d="M146 -56C172 -62 194 -46 192 -26C190 -8 162 -8 148 -20C138 -30 136 -52 146 -56Z"/><path d="M160 -46Q170 -48 178 -40" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="104" cy="4" r="4" fill="${TINTA}"/><circle cx="120" cy="8" r="4" fill="${TINTA}"/><circle cx="112" cy="18" r="4" fill="${TINTA}"/><path fill="${TINTA}" d="M-94 -76L92 -92L94 -70L-94 -52Z"/>`)
-  const lentes = [[14, -72, 40], [76, -74, 33]].map(([x, y, r]) => { const g = grupo(cab, `<circle r="${r}" fill="${TINTA}"/><circle r="${r - 8}" fill="${AMARELO}"/><g class="o"><circle r="${r * 0.42}" fill="${TINTA}"/><circle cx="${r * 0.12}" cy="${-r * 0.16}" r="${r * 0.14}" fill="#fff"/></g><path class="l" fill="${TURQ}"/><path d="M${-r * 0.55} ${-r * 0.3}Q${-r * 0.4} ${-r * 0.6} ${-r * 0.1} ${-r * 0.62}" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>`); por(g, x, y); return { o: g.querySelector('.o'), l: g.querySelector('.l'), r, x, y, g } })
-  const orF = forma(cab, TURQ), orL = traco(cab, TURQ2, 5), oe = new Mola(0, 38, 3.6), of = new Mola(0, 44, 4), rb = new Mola(0, 60, 3), alturas = [0, 1, 2].map(() => new Mola(0, 120, 11))
-  let ay = 0
-  return (t, dt, c) => {
-    const p = c.ac, dist = t * 210, solo = (x) => chaoAlt(x + dist)
-    const G = []; for (let x = -200; x <= 820; x += 34) G.push([x, solo(x)]); const fim = (g) => { const k = Math.max(0, (g[0] - 470) / 220); return [g[0], g[1] + k * k * 190] }; d(chao, linhaLisa(G.map(fim)) + 'L820 2400L-200 2400Z')
-    const M = []; for (let x = -200; x <= 660; x += 43) M.push([x, 748 + Math.sin((x + dist * 0.25) * 0.009) * 46 + Math.max(0, x - 380) ** 2 * 0.0042]); d(morros, linhaLisa(M) + 'L660 2400L-200 2400Z')
-    pedras.forEach((e, i) => { const x = ((i * 260 - dist) % 1040 + 1040) % 1040 - 240, y = fim([x, solo(x)])[1], s = 0.7 + (i % 3) * 0.3; d(e, `M${f(x - 26 * s)} ${f(y + 26)}Q${f(x - 22 * s)} ${f(y - 4)} ${f(x)} ${f(y + 4)}Q${f(x + 26 * s)} ${f(y + 2)} ${f(x + 30 * s)} ${f(y + 28)}Z`) })
-    const rx = [44, 226, 402], ry = rx.map((x, i) => alturas[i].passo(solo(x) - 54, dt))
-    // corpo comprido: a onda passa da frente para trás
-    const pulo = p * 34, B = [[-34, ry[0] - 142 + onda(t, 1.1, 1.7) * 10], [70, ry[0] - 150 + onda(t, 1.1, 1.2) * 9], [220, ry[1] - 150 + onda(t, 1.1, 0.6) * 8], [360, ry[2] - 150 + onda(t, 1.1) * 9 - pulo], [430, ry[2] - 158 - pulo]]
-    const S = []; for (let i = 0; i <= 18; i++) { const u = i / 18 * 4, k = Math.min(3, Math.floor(u)), a = B[Math.max(0, k - 1)], b = B[k], e = B[k + 1], g = B[Math.min(4, k + 2)], q = u - k; S.push([0, 1].map((j) => b[j] + 0.5 * q * (e[j] - a[j] + q * (2 * a[j] - 5 * b[j] + 4 * e[j] - g[j] + q * (3 * (b[j] - e[j]) + g[j] - a[j]))))) }
-    const w = (u) => 124 + Math.sin(u * 9) * 3; d(corpo, fita([[S[0][0] - 30, S[0][1]], ...S, [S[18][0] + 26, S[18][1]]], w)); const bl = []; for (let i = 0; i <= 12; i++) bl.push(aoLado(S, 0.02 + (i / 12) * 0.96, 40)); d(barriga, fita(bl, (u) => 44 * Math.sin(Math.PI * Math.min(0.97, u + 0.03)) ** 0.4)); d(aneis, manga(trecho(S, 0.27, 0.32, 3), () => 127) + manga(trecho(S, 0.62, 0.67, 3), () => 127))
-    juntas.forEach((j, i) => { const u = i ? 0.695 : 0.345; d(j, linhaLisa([aoLado(S, u, -56), aoLado(S, u + 0.012, 0), aoLado(S, u, 56)])) }); parafusos.forEach((s, i) => { const k = aoLado(S, [0.1, 0.2, 0.42, 0.55, 0.78, 0.88][i], 16); s.setAttribute('cx', f(k[0])); s.setAttribute('cy', f(k[1])) })
-    rodas.forEach((r, i) => { const u = [0.17, 0.52, 0.85][i], s = aoLado(S, u, 44); d(eixoF[i], `M${f(s[0])} ${f(s[1])}Q${f(s[0] - 20)} ${f((s[1] + ry[i]) / 2)} ${rx[i]} ${f(ry[i])}`); por(r, rx[i], ry[i]); r.querySelector('.g').setAttribute('transform', `rotate(${f((dist / 54) * 57.3 + i * 25)})`); const s2 = aoLado(S, u + 0.05, 40), y2 = solo(rx[i] + 40) - 60; d(eixoT[i], `M${f(s2[0])} ${f(s2[1])}L${rx[i] + 42} ${f(y2)}`); rodaT[i].setAttribute('cx', rx[i] + 42); rodaT[i].setAttribute('cy', f(y2)) })
-    const pl = aoLado(S, 0.4, -92), pa = aoLado(S, 0.3, -60), pb = aoLado(S, 0.5, -60); por(placa, pl[0], pl[1], (Math.atan2(pb[1] - pa[1], pb[0] - pa[0]) * 180) / Math.PI + onda(t, 1.1) * 2); d(placaS, `M${f(aoLado(S, 0.33, -56)[0])} ${f(aoLado(S, 0.33, -56)[1])}L${f(pl[0] - 40)} ${f(pl[1])}M${f(aoLado(S, 0.47, -56)[0])} ${f(aoLado(S, 0.47, -56)[1])}L${f(pl[0] + 40)} ${f(pl[1])}`)
-    const N = aoLado(S, 0.93, -18), H = [470 + onda(t, 2.2) * 8, ry[2] - 306 - pulo * 1.4 + onda(t, 1.1, -0.6) * 9], pe = espinha(N, [N[0] + 26, H[1] + 90], [H[0] - 26, H[1] + 18], 12, 0.8); d(pesc, fita(pe, (u) => lerp(104, 84, u))); pescL.forEach((e, i) => { const u = 0.32 + i * 0.17; d(e, linhaLisa([aoLado(pe, u, -44), aoLado(pe, u + 0.03, 0), aoLado(pe, u, 44)])) })
-    const vy = (H[1] - ay) / Math.max(dt, 0.001); ay = H[1]; const gc = -7 + onda(t, 2.2, 0.8) * 4 - p * 10; por(cab, H[0], H[1], gc)
-    const e1 = oe.passo(Math.max(-90, Math.min(90, vy)) * -0.42 + onda(t, 0.55) * 9 + 16, dt), e2 = of.passo(Math.max(-90, Math.min(90, vy)) * -0.36 + onda(t, 0.55, 0.9) * 8 + 10, dt)
-    const orelha = (x, y, m, k) => espinha([x, y], [x - 82 * k, y - 26 - m * 0.5], [x - 128 * k - m * 0.4, y + 66 - m * 2.1], 12, 0.8); d(orT, fita(orelha(-40, -78, e2, 0.86), (u) => 34 + Math.sin(u * 2.6) * 42)); const oF = orelha(-44, -70, e1, 1); d(orF, fita(oF, (u) => 38 + Math.sin(u * 2.6) * 50)); d(orL, linhaLisa(trecho(oF, 0.4, 0.82, 5)))
-    const ab = 18 + Math.abs(onda(t, 0.8)) * 9 + p * 12; d(queixo, `M24 32C60 ${f(30 + ab)} 96 ${f(34 + ab)} 120 34C122 ${f(48 + ab)} 84 ${f(60 + ab)} 48 ${f(54 + ab)}C30 ${f(50 + ab)} 20 44 24 32Z`); d(focinho, 'M20 32C70 40 120 26 158 24'); const li = espinha([64, 34], [70, 62 + ab], [34 - e1 * 0.5, 84 + ab - onda(t, 0.55) * 8], 8, 0.8); d(lingua, fita(li, (u) => 34 + u * 10)); d(linL, linhaLisa(trecho(li, 0.1, 0.7, 4)))
-    lentes.forEach((l, i) => { por(l.o, c.olhar[0] * l.r * 0.32, c.olhar[1] * l.r * 0.32); const a = c.pisca(i), y = lerp(l.r - 8, -(l.r - 8) * 0.62, a), k = l.r - 8, q = Math.sqrt(Math.max(0, k * k - y * y)); d(l.l, `M${f(-q)} ${f(y)}A${k} ${k} 0 ${y > 0 ? 1 : 0} 1 ${f(q)} ${f(y)}Z`) })
-    const ra = rb.passo(onda(t, 0.42) * 24, dt), r0 = aoLado(S, 0.02, -44), r1 = [r0[0] - 8 + ra, r0[1] - 128]; d(rabo, `M${f(r0[0])} ${f(r0[1])}Q${f(r0[0] - 34)} ${f(r0[1] - 60)} ${f(r1[0])} ${f(r1[1])}`); por(pisca, r1[0], r1[1]); const ap = (t * 1.1) % 1; d(aro, `M${f(r1[0] + 34 + ap * 24)} ${f(r1[1] - 20 - ap * 10)}A${f(36 + ap * 24)} ${f(36 + ap * 24)} 0 0 1 ${f(r1[0] + 34 + ap * 24)} ${f(r1[1] + 20 + ap * 10)}`); aro.setAttribute('stroke-opacity', f((1 - ap) * 10) / 10)
-    poeira.forEach((q, i) => { const u = (t * 1.1 + i / 9) % 1, k = i % 3; q.setAttribute('cx', f(rx[k] - 40 - u * 84)); q.setAttribute('cy', f(solo(rx[k] - 40) - 8 - Math.sin(u * 2.6) * 34)); q.setAttribute('r', f((1 - u) * 15)) })
-    por(sat, 236 + onda(t, 6.2) * 16, 190 + onda(t, 5) * 10, onda(t, 6.2, 1) * 9)
+export function rover(svg) {
+  const sat = arte(svg, `<g transform="rotate(-12)"><path d="M-52 0H52" stroke="${TINTA}" stroke-width="9"/><rect §c x="-118" y="-25" width="70" height="50" rx="5" fill="${AZUL}"/><rect §c x="48" y="-25" width="70" height="50" rx="5" fill="${AZUL}"/><path d="M-94 -22V22M-71 -22V22M-115 0H-51M72 -22V22M95 -22V22M51 0H115" stroke="${CREME}" stroke-width="4"/><rect §c x="-27" y="-30" width="54" height="60" rx="11" fill="${CREME}"/><circle §c r="11" fill="${ROSA}"/><path d="M0 -30V-50" stroke="${TINTA}" stroke-width="7"/><circle §c cy="-56" r="9" fill="${AMARELO}"/></g>`)
+  const est = arte(svg, `<path §c fill="${CREME}" d="${brilho(520, 214, 26)}"/><path §c fill="${AMARELO}" d="${brilho(70, 336, 20)}"/>`)
+  const chao = vol(svg, CHAO), pedras = [0, 1, 2, 3].map((i) => arte(svg, `<path §c fill="${CHAO2}" d="M-30 14C-30 -10 -14 -22 4 -20C24 -18 32 -4 32 14Z"/>`))
+  const cena = el('g', { transform: 'translate(0 64.5) scale(.92)' }, svg), RODAS = [118, 262, 406], R = 50
+  const roda = (pai, longe) => { const g = el('g', {}, pai), gira = el('g', {}, g); let dentes = ''; for (let i = 0; i < 10; i++) dentes += `<rect §c x="-10" y="${-R - 6}" width="20" height="16" rx="4" fill="${longe ? '#141942' : '#37408F'}" transform="rotate(${i * 36})"/>`; arte(gira, `${dentes}<circle §c r="${R}" fill="${longe ? '#141942' : '#37408F'}"/>${longe ? '' : `<circle §c r="27" fill="${CREME}"/><path d="M0 -18V18M-15.6 -9L15.6 9M-15.6 9L15.6 -9" stroke="${VERDE}" stroke-width="7" stroke-linecap="round"/><circle §c r="8" fill="${ROSA}"/>`}`); return { g, gira } }
+  const longe = RODAS.map(() => ({ e: traco(cena, TINTA, 19), r: roda(cena, true) }))
+  const rabo = [traco(cena, TINTA, 19), traco(cena, VERDE, 8)], bolinha = arte(cena, `<circle §c r="17" fill="${AMARELO}"/><circle cx="-5" cy="-5" r="4" fill="#fff"/>`)
+  const pescoco = peca(cena, VERDE, () => 76, { barra: false }), aneis = traco(cena, TINTA, 4.5)
+  const corpo = el('g', {}, cena), id = novoId('rover'), CASCO = 'M-168 -66C-196 -66 -206 -44 -206 0C-206 44 -196 64 -168 64H158C190 64 204 44 204 6C204 -40 190 -66 158 -66Z'
+  arte(corpo, `<path §c fill="${TINTA}" d="M-128 -66V-92M46 -66V-92"/><path §c fill="${AZUL}" d="M-176 -122H86L104 -84H-190Z"/><path d="M-116 -119L-122 -87M-50 -119L-50 -87M18 -119L26 -87M-182 -103H94" stroke="${CREME}" stroke-width="4.5"/>
+    <clipPath id="${id}"><path d="${CASCO}"/></clipPath><path fill="${CREME}" d="${CASCO}"/><g clip-path="url(#${id})"><rect x="-210" y="26" width="420" height="50" fill="${TINTA}" opacity=".13"/><rect §c x="-138" y="-80" width="38" height="160" fill="${VERDE}"/><rect §c x="70" y="-80" width="38" height="160" fill="${VERDE}"/><path d="M-186 -34C-184 -44 -178 -50 -168 -50" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/></g><path §c fill="none" d="${CASCO}"/>
+    <rect §c x="-74" y="-34" width="116" height="52" rx="14" fill="${TINTA}"/><path d="M-58 -8H-38L-28 -24L-14 8L-4 -8H26" fill="none" stroke="${AMARELO}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="142" cy="-6" r="6" fill="${TINTA}"/><circle cx="168" cy="-6" r="6" fill="${TINTA}"/>`)
+  const perto = RODAS.map(() => ({ e: traco(cena, TINTA, 26), v: traco(cena, VERDE, 14), r: roda(cena, false) }))
+  const orelhaL = el('g', {}, cena)
+  const cab = el('g', {}, cena)
+  arte(orelhaL, `<path §c fill="${VERDE2}" d="M10 -8C-20 -34 -76 -34 -104 -8C-118 14 -98 40 -70 36C-40 32 -12 26 10 8Z"/>`)
+  const queixo = arte(cab, `<path §c fill="#E9DCC0" d="M24 40C32 82 104 96 128 62C134 52 134 40 128 30Z"/>`), lingua = arte(cab, `<path §c fill="${ROSA}" d="M-18 -4C-22 30 -20 58 0 60C20 58 22 30 18 -4Z"/><path §l d="M0 6V34"/>`)
+  arte(cab, `<path §c fill="${CREME}" d="M-84 2C-84 -58 -44 -88 6 -88C44 -88 70 -70 84 -44C112 -40 150 -36 162 -10C172 16 160 42 128 48C100 53 70 50 44 58C0 74 -84 74 -84 2Z"/><path d="M-62 -26C-54 -48 -38 -62 -18 -68" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path §l d="M150 40C120 40 92 34 66 20"/><circle cx="96" cy="6" r="4.5" fill="${TINTA}"/><circle cx="112" cy="12" r="4.5" fill="${TINTA}"/><circle cx="112" cy="-4" r="4.5" fill="${TINTA}"/><ellipse §c cx="150" cy="-26" rx="26" ry="19" fill="${TINTA}"/><path d="M138 -34Q146 -40 156 -36" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path d="M-84 -30C-50 -44 -20 -44 10 -34" fill="none" stroke="${TINTA}" stroke-width="22"/><path d="M-80 -31C-50 -43 -20 -43 10 -34" fill="none" stroke="${VERDE}" stroke-width="10"/><circle §c cx="72" cy="-40" r="31" fill="${VERDE}"/><circle §c cx="18" cy="-32" r="42" fill="${VERDE}"/>`)
+  const o2 = olho(cab, { r: 20, ry: 21, pele: VERDE2, contorno: 5, meia: 0.08 }), o1 = olho(cab, { r: 29, ry: 30, pele: VERDE2, contorno: 5, meia: 0.08 })
+  const orelha = arte(cab, `<path §c fill="${VERDE}" d="M14 -16C-22 -44 -88 -42 -118 -10C-134 16 -110 46 -78 42C-44 38 -10 30 14 10Z"/><path §l d="M-24 -6C-46 -14 -68 -14 -88 -4"/>`)
+  const poeira = [0, 1, 2, 3].map(() => arte(svg, `<circle §c r="15" fill="#FFB3A3"/>`))
+  const mo = new Mola(0, 40, 4), ml = new Mola(0, 50, 5), mc = new Mola(0, 40, 6)
+
+  return (t, dt, { olhar, ac, pisca }) => {
+    const x0 = t * 150, alt = (x) => 806 + Math.sin((x + x0) / 118) * 10 + Math.sin((x + x0) / 47) * 4
+    por(sat, 168 + onda(t, 7) * 10, 176 + onda(t, 4.4) * 8, onda(t, 6) * 5); por(est, 0, onda(t, 3.2) * 7)
+    const pts = []; for (let x = -420; x <= 440; x += 20) pts.push([x, alt(x)])
+    pts.push([500, alt(440) + 22], [560, alt(440) + 74], [610, 960], [690, 1300], [720, 2400], [-420, 2400]); d(chao, linhaLisa(pts) + 'Z')
+    pedras.forEach((p, i) => { const x = 520 - ((x0 + i * 173) % 700); por(p, x, 852 + i % 2 * 24 + (x > 430 ? (x - 430) * 0.7 : 0), 0, i % 2 ? 0.7 : 0.95) })
+    const y = RODAS.map((x) => alt(x) - R - 5), sobe = ac * 20, cy = (y[0] + y[2]) / 2 - 172 - sobe, incl = Math.atan2(y[2] - y[0], RODAS[2] - RODAS[0]) * 57.3 - ac * 7 + onda(t, 0.9) * 0.8, C = [252, cy]
+    const co = Math.cos(rad(incl)), si = Math.sin(rad(incl)), no = (x, yy) => [C[0] + x * co - yy * si, C[1] + x * si + yy * co]
+    por(corpo, ...C, incl)
+    RODAS.forEach((x, i) => {
+      const yy = y[i] - (i === 2 ? ac * 34 : i === 1 ? ac * 8 : 0), k = no(x - 252, 46), c = `M${f(k[0])} ${f(k[1])}L${f(x)} ${f(yy)}`; d(perto[i].e, c); d(perto[i].v, c); por(perto[i].r.g, x, yy); por(perto[i].r.gira, 0, 0, (x0 / R) * 57.3 % 360)
+      const xl = x + 44, yl = alt(xl) - R - 16 - (i === 2 ? ac * 30 : 0), kl = no(x - 230, 40); d(longe[i].e, `M${f(kl[0])} ${f(kl[1])}L${f(xl)} ${f(yl)}`); por(longe[i].r.g, xl, yl); por(longe[i].r.gira, 0, 0, (x0 / R) * 57.3 % 360)
+    })
+    const rb = no(-196, -34), ab = onda(t, 0.42) * 16, pr = [rb[0] - 14 + ab * 0.5, rb[1] - 96 - Math.abs(ab) * 0.4], cr = `M${f(rb[0])} ${f(rb[1])}Q${f(rb[0] - 34)} ${f(rb[1] - 40)} ${f(pr[0])} ${f(pr[1])}`; d(rabo[0], cr); d(rabo[1], cr); por(bolinha, ...pr)
+    const g = mc.passo(onda(t, 1.8) * 3 - ac * 9, dt), pe = no(160, -20), K = [pe[0] + 28, pe[1] - 178 + onda(t, 0.9) * 4 - ac * 6], esp = Array.from({ length: 9 }, (_, i) => mix(pe, [K[0] - 24, K[1] + 40], i / 8)); pescoco(esp)
+    d(aneis, [2, 3.6, 5.2].map((k) => { const p = mix(esp[0], esp[8], k / 8); return `M${f(p[0] - 36)} ${f(p[1] - 6)}Q${f(p[0] + 2)} ${f(p[1] + 12)} ${f(p[0] + 37)} ${f(p[1] - 2)}` }).join(''))
+    por(cab, ...K, g)
+    const vento = mo.passo(12 + onda(t, 0.7) * 9 + ac * 22, dt); por(orelha, -34, -56, vento); por(orelhaL, K[0] + 2, K[1] - 66, vento * 1.2 + 10)
+    por(queixo, 0, 0, 4 + onda(t, 0.45) * 3 + ac * 6); por(lingua, 84, 56, ml.passo(26 + onda(t, 0.5) * 12, dt), 1, 0.92 + ac * 0.3)
+    o1.ver(18, -32, olhar, pisca(0)); o2.ver(72, -40, olhar, pisca(0))
+    poeira.forEach((p, i) => { const q = (t * 1.1 + i / 4) % 1; por(p, 62 - q * 120, alt(60) - 14 - q * 46 - i * 5, 0, 0.35 + q * 0.95); p.setAttribute('opacity', q < 0.92 ? 1 : 0) })
   }
 }
 
 export function olhudo(svg) {
-  const est = el('g', {}, svg); grupo(est, `<path fill="${AMARELO}" d="${estouro(112, 12, 0.56, 1.1)}"/>`); grupo(est, `<path d="M-6 -74Q4 -40 0 -10" stroke="#2E6B22" stroke-width="8" fill="none" stroke-linecap="round"/><path fill="#4E9A32" d="M-6 -68C20 -98 62 -92 78 -66C50 -52 16 -48 -6 -68Z"/>`)
-  const frutas = [[-34, 18, 40], [36, 28, 34]].map(([x, y, r]) => { const g = grupo(est, `<circle r="${r}" fill="${VERM}"/><path fill="${CREME}" d="M${-r * 0.7} ${-r * 0.05}Q0 ${-r * 0.9} ${r * 0.7} ${-r * 0.05}Q0 ${r * 0.8} ${-r * 0.7} ${-r * 0.05}Z"/><g class="o"><circle r="${r * 0.32}" fill="${TINTA}"/><circle cx="${r * 0.1}" cy="${-r * 0.12}" r="${r * 0.1}" fill="#fff"/></g>`); return { g, x, y, o: g.querySelector('.o') } })
-  const piso = grupo(svg, `<ellipse rx="250" ry="34" fill="${VINHO}" fill-opacity=".35"/>`)
-  const radio = grupo(svg, `<path d="M-66 -62Q0 -112 66 -62" stroke="${TINTA}" stroke-width="13" fill="none"/><rect x="-108" y="-66" width="216" height="132" rx="20" fill="${TINTA}"/><rect x="-96" y="-54" width="192" height="26" rx="8" fill="${TURQ}"/><path d="M-82 -41H-40" stroke="${CREME}" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="-41" r="7" fill="${ROSA}"/><circle cx="82" cy="-41" r="7" fill="${AMARELO}"/><rect x="-22" y="-14" width="44" height="34" rx="6" fill="${CREME}"/><path d="M-12 4H12" stroke="${TINTA}" stroke-width="5" stroke-linecap="round"/>`), cones = [-62, 62].map((x) => ({ x, g: grupo(radio, `<circle r="37" fill="${ROSA}"/><circle r="26" fill="${TINTA}"/><circle r="11" fill="${AMARELO}"/>`) })), ondas = [0, 1, 2, 3].map(() => traco(svg, CREME, 8))
-  const tudo = el('g', {}, svg)
-  const pernas = [0, 1].map((i) => ({ p: forma(tudo, i ? TINTA : '#2A3275'), l: forma(tudo, i ? CREME : CREME2), m: forma(tudo, i ? AMARELO : '#E5B62C'), b: null })); pernas.forEach((k, i) => { k.b = tenis(tudo, { cor: i ? ROSA : '#D93B80', faixa: AMARELO, sola: CREME, k: 1.06 }) })
-  const bracoL = forma(tudo, TURQ2), punL = forma(tudo, CREME2), maoL = luva(tudo, VERM, CREME)
-  const quad = forma(tudo, TINTA), tronco = forma(tudo, TURQ), barra = forma(tudo, TURQ2), ziper = traco(tudo, CREME, 5), bolso = traco(tudo, TURQ2, 6), estampa = grupo(tudo, `<path d="${brilho(0, 0, 34)}" fill="${AMARELO}"/>`)
-  const bracoA = forma(tudo, TURQ), punA = forma(tudo, CREME), maoA = luva(tudo, VERM, CREME)
-  // cabeça: guaraná aberto; o capuz é a casca, com a semente preta de pupila
-  const cab = el('g', {}, tudo), id = novoId('g')
-  grupo(cab, `<path fill="${TURQ2}" d="M-140 12C-150 -84 -84 -146 4 -144C96 -142 150 -76 140 18C130 104 72 142 0 140C-76 138 -132 96 -140 12Z"/><path fill="${TURQ}" d="M-128 8C-136 -76 -78 -132 2 -132C84 -130 134 -72 126 12C118 90 66 126 0 126C-68 124 -120 86 -128 8Z"/><path fill="${VERM}" d="M-108 6C-114 -66 -64 -112 2 -110C70 -110 112 -60 106 10C98 76 56 104 0 104C-58 104 -100 72 -108 6Z"/><path fill="#A81A12" d="M106 10C98 76 56 104 0 104C-20 104 -38 100 -54 92C16 92 72 52 78 -78C100 -56 110 -26 106 10Z"/>`)
-  const glob = el('g', {}, cab); glob.innerHTML = `<clipPath id="${id}"><ellipse cx="0" cy="-14" rx="74" ry="66"/></clipPath><ellipse cx="0" cy="-14" rx="74" ry="66" fill="${CREME}"/>`
-  const dentro = el('g', { 'clip-path': `url(#${id})` }, glob), pup = grupo(dentro, `<circle r="40" fill="${TINTA}"/><circle r="40" fill="none" stroke="#fff" stroke-width="0"/><circle cx="14" cy="-15" r="13" fill="#fff"/><circle cx="-14" cy="16" r="5" fill="#fff"/>`), lidC = forma(dentro, VERM), lidB = forma(dentro, '#A81A12'), cil = traco(cab, TINTA, 6), sorr = traco(cab, TINTA, 7), dente = forma(cab, CREME), cord = [0, 1].map(() => ({ e: traco(tudo, CREME, 8), m: new Mola(0, 30, 2.6), p: el('circle', { r: 8, fill: AMARELO }, tudo) }))
-  const l1 = new Mola(0, 40, 4.4), lp = [new Mola(0, 34, 4), new Mola(0, 34, 4)]
-  return (t, dt, c) => {
-    // parado de ponta-cabeça numa mão só: o quadril gira e as pernas cortam o ar com atraso
-    const p = c.ac, w = onda(t, 4.8), w2 = onda(t, 2.4, 0.7), bat = Math.pow(Math.max(0, onda(t, 1.2)), 3)
-    const mao = [486, 806], om = [446 + w * 12, 596 + w2 * 7 + bat * 4], q = [432 + w * 34 - p * 14, 398 + w2 * 6], l = l1.passo(w * 16, dt)
-    por(piso, 456, 838, 0, 1 - w2 * 0.03, 1)
-    const et = espinha(q, [lerp(q[0], om[0], 0.5) - 26 - w * 10, lerp(q[1], om[1], 0.5)], om, 14, 0.6), lt = (u) => lerp(150, 172, u)
-    const alvos = [[244 + w * 22 + lp[0].passo(w2 * 16, dt) + p * -30, 262 - w * 46 - p * 34], [650 + w * 14 + lp[1].passo(-w2 * 16, dt), 196 + w * 56 - p * 40]]
-    pernas.forEach((k, i) => { const s = i ? 1 : -1, a = [q[0] + s * 34, q[1] - 14], r = doisOssos(a, alvos[i], 158, 154, i ? 1 : 1), e = espinha(a, r.junta, r.fim, 18), lw = (u) => lerp(104, 74, u); d(k.p, fita(e, lw)); const fx = []; for (let j = 0; j <= 9; j++) fx.push(aoLado(e, 0.04 + (j / 9) * 0.86, 24 - j * 0.8)); d(k.l, manga(fx, () => 15)); d(k.m, manga(trecho(e, 0.86, 0.97, 3), () => 84)); const g = anguloFim(e) - 90; por(k.b, r.fim[0] + Math.sin(rad(-g)) * 26, r.fim[1] + Math.cos(rad(-g)) * 26, g + (i ? -14 : 12) + l * 0.4, i ? 1 : -1, 1) })
-    d(quad, liso([[q[0] - 78, q[1] - 40], [q[0], q[1] - 58], [q[0] + 78, q[1] - 40], [q[0] + 80, q[1] + 24], [q[0], q[1] + 40], [q[0] - 80, q[1] + 24]]))
-    d(tronco, fita([[q[0], q[1] - 6], ...et.slice(1), [om[0], om[1] + 30]], lt)); d(barra, manga(trecho(et, 0.02, 0.13, 3), () => 156)); d(ziper, linhaLisa([0.14, 0.4, 0.7, 0.95].map((u) => aoLado(et, u, 0)))); const s1 = aoLado(et, 0.24, -52), s2 = aoLado(et, 0.5, -56); d(bolso, `M${f(s1[0])} ${f(s1[1])}L${f(s2[0])} ${f(s2[1])}`); const es = aoLado(et, 0.42, 44); por(estampa, es[0], es[1], w * 20, 0.9 + bat * 0.25)
-    const ba = doisOssos([om[0] + 44, om[1] + 6], [mao[0], mao[1] - 34], 104, 104, -1), ea = espinha([om[0] + 36, om[1]], ba.junta, ba.fim); d(bracoA, fita(ea, (u) => lerp(82, 62, u))); d(punA, manga(trecho(ea, 0.84, 0.96, 3), () => 72)); por(maoA, mao[0], mao[1] - 24, 84, 1, 1.18)
-    const al = [262 - w * 18 - p * 26, 560 - w * 46 - p * 70], bl = doisOssos([om[0] - 54, om[1] - 4], al, 104, 100, 1), el2 = espinha([om[0] - 40, om[1] - 4], bl.junta, bl.fim); d(bracoL, fita(el2, (u) => lerp(78, 60, u))); d(punL, manga(trecho(el2, 0.84, 0.96, 3), () => 70)); por(maoL, bl.fim[0], bl.fim[1], anguloFim(el2) + w2 * 8)
-    const C = [372 + w * 8 - l * 0.7, 690 + w2 * 6]; por(cab, C[0], C[1], -12 + l * 0.8 + w * 4)
-    por(pup, c.olhar[0] * 28, -14 + c.olhar[1] * 20, 0, 1 + bat * 0.06); const ab = c.pisca(0) * (1 - p * 0.1), y0 = lerp(54, -56 + 10 * (1 - p), ab), y1 = lerp(54, 42, ab); d(lidC, `M-90 -110H90V${f(y0)}Q0 ${f(y0 + 24)} -90 ${f(y0)}Z`); d(lidB, `M-90 90H90V${f(y1)}Q0 ${f(y1 + 14)} -90 ${f(y1)}Z`); d(cil, `M-46 ${f(y0 - 12)}L-56 ${f(y0 - 30)}M-4 ${f(y0 - 16)}L-4 ${f(y0 - 36)}M38 ${f(y0 - 12)}L50 ${f(y0 - 30)}`); d(sorr, `M-34 70Q0 ${f(88 + p * 10)} 34 66`); d(dente, `M8 ${f(78 + p * 4)}L22 ${f(75 + p * 3)}L20 ${f(88 + p * 4)}L10 ${f(89 + p * 4)}Z`)
-    cord.forEach((k, i) => { const x = C[0] + (i ? 34 : -20), m = k.m.passo(-w * 26 - l, dt), y = C[1] + 122; d(k.e, `M${f(x)} ${f(y - 10)}Q${f(x + m * 0.4)} ${f(y + 16)} ${f(x + m)} ${f(y + 36 - Math.abs(m) * 0.3)}`); k.p.setAttribute('cx', f(x + m)); k.p.setAttribute('cy', f(y + 38 - Math.abs(m) * 0.3)) })
-    por(radio, 634, 786 - bat * 5, 0, 0.86 * (1 + bat * 0.02), 0.86 * (1 - bat * 0.03)); cones.forEach((k) => por(k.g, k.x, 24, 0, 1 + bat * 0.13)); ondas.forEach((e, i) => { const s = i < 2 ? -1 : 1, u = ((t / 1.2 + (i % 2) * 0.5) % 1), r = 30 + u * 40, x = 634 + s * 88; d(e, `M${f(x + s * r * 0.5)} ${f(772 - r)}Q${f(x + s * r * 1.1)} 772 ${f(x + s * r * 0.5)} ${f(772 + r)}`); e.setAttribute('stroke-opacity', f((1 - u) * 10) / 10) })
-    por(est, 432, 142 + onda(t, 5) * 8, onda(t, 4.4) * 8, 0.8); frutas.forEach((k, i) => { por(k.g, k.x, k.y, onda(t, 3.4, i) * 9); por(k.o, c.olhar[0] * 7, c.olhar[1] * 5) })
+  const est = arte(svg, `<path §c fill="${CREME}" d="${brilho(214, 330, 26)}"/><path §c fill="${AMARELO}" d="${brilho(206, 700, 24)}"/><circle §c cx="210" cy="430" r="10" fill="${VERDE}"/>`)
+  arte(svg, `<path §c fill="#C98F4E" d="M146 866V884H772V866Z"/><path §c fill="#E8B878" d="M206 788H708L772 868H146Z"/><path d="M300 788L262 868M560 788L596 868" stroke="#C98F4E" stroke-width="6"/><path fill="${TINTA}" opacity=".18" d="M300 838C300 822 380 814 440 814C510 814 570 824 570 838C570 852 500 858 436 858C370 858 300 854 300 838Z"/>`)
+  const notas = [0, 1].map((i) => arte(svg, `<path d="M0 0V-46M34 -8V-54" stroke="${TINTA}" stroke-width="7" stroke-linecap="round"/><path d="M0 -46L34 -54V-40L0 -32Z" fill="${TINTA}"/><ellipse cx="-9" cy="2" rx="13" ry="10" fill="${TINTA}"/><ellipse cx="25" cy="-6" rx="13" ry="10" fill="${TINTA}"/>`))
+  const som = arte(svg, `<path d="M-58 -58C-58 -92 58 -92 58 -58" fill="none" stroke="${TINTA}" stroke-width="20"/><path d="M-58 -58C-58 -92 58 -92 58 -58" fill="none" stroke="${CREME}" stroke-width="8"/><rect §c x="-92" y="-60" width="184" height="116" rx="16" fill="${VERDE}"/><rect §c x="-72" y="-46" width="144" height="22" rx="7" fill="${TINTA}"/><path d="M-60 -35H6" stroke="${AMARELO}" stroke-width="6" stroke-linecap="round"/><circle cx="34" cy="-35" r="5.5" fill="${ROSA}"/><circle cx="54" cy="-35" r="5.5" fill="${CREME}"/><rect §c x="-15" y="-10" width="30" height="42" rx="6" fill="${CREME}"/>`)
+  const falantes = [-52, 52].map((x) => arte(som, `<circle §c r="31" fill="${ROSA}"/><circle §c r="13" fill="${AMARELO}"/>`)); por(som, 632, 756)
+  const cena = el('g', {}, svg)
+  const larg = (u) => lerp(74, 62, u), VERMC = '#F2503C'
+  const perna = () => ({ s: peca(cena, AMARELO, () => 50, { barra: false }), pe: tenis(cena, { cor: ROSA, faixa: AMARELO }), c: peca(cena, AZUL, larg), v: traco(cena, CREME, 8) })
+  const pernas = [perna(), perna()]
+  const bracoL = peca(cena, VERMC, (u) => lerp(52, 44, u), { barra: false }), maoL = luva(cena, CREME, { punho: VERDE, lado: -1 }), bracoA = peca(cena, VERMC, (u) => lerp(56, 48, u), { barra: false }), maoA = arte(cena, `<path §c fill="${CREME}" d="M-40 22C-62 26 -78 8 -62 -4C-54 -10 -46 -8 -40 -6C-32 -24 -18 -32 2 -32C34 -32 60 -14 60 6C60 18 52 22 42 22Z"/><path §l d="M-40 -6C-34 -2 -30 4 -30 10"/><rect §c x="-27" y="-50" width="54" height="24" rx="10" fill="${VERDE}"/>`)
+  const corpo = el('g', {}, cena), id = novoId('guarana'), R = 148
+  arte(corpo, `<path d="M4 -142C0 -168 6 -184 18 -196" fill="none" stroke="${TINTA}" stroke-width="21" stroke-linecap="round"/><path d="M4 -142C0 -168 6 -184 18 -196" fill="none" stroke="#7A5230" stroke-width="10" stroke-linecap="round"/><path §c fill="#4C9A2E" d="M6 -166C-14 -204 -62 -206 -92 -186C-74 -156 -34 -146 6 -166Z"/><path §l d="M-10 -172C-30 -182 -48 -184 -66 -182"/>
+    <clipPath id="${id}"><circle r="${R}"/></clipPath><circle r="${R}" fill="${VERM}"/><g clip-path="url(#${id})"><path fill="${VERM2}" d="M-120 -110C-170 40 -60 170 90 130L60 200H-200V-110Z" opacity=".75"/><path d="M121 -58C128 -44 131 -30 131 -14" fill="none" stroke="#FF9C8C" stroke-width="15" stroke-linecap="round"/></g><circle §c r="${R}" fill="none"/>
+    <path §c fill="${CREME}" d="M-122 -14C-84 -92 84 -92 122 -14C84 62 -84 62 -122 -14Z"/><ellipse cx="-100" cy="54" rx="20" ry="13" fill="${ROSA}"/><ellipse cx="100" cy="54" rx="20" ry="13" fill="${ROSA}"/>`)
+  const ido = novoId('iris'), AMEN = 'M-122 -14C-84 -92 84 -92 122 -14C84 62 -84 62 -122 -14Z'
+  arte(corpo, `<clipPath id="${ido}"><path d="${AMEN}"/></clipPath>`)
+  const dentro = el('g', { 'clip-path': `url(#${ido})` }, corpo), semente = arte(dentro, `<circle r="50" fill="${TINTA}"/><circle r="50" fill="none" stroke="#5A3A2A" stroke-width="7"/><circle cx="16" cy="-18" r="13" fill="#fff"/><circle cx="-16" cy="16" r="7" fill="#fff"/>`), palp = forma(dentro, VERM2), risca = traco(dentro, TINTA, 7)
+  arte(corpo, `<path §c fill="none" d="${AMEN}"/><path d="M-84 -66L-100 -88M-34 -84L-40 -110M34 -84L40 -110M84 -66L100 -88" stroke="${TINTA}" stroke-width="9" stroke-linecap="round"/>`)
+  const boca = arte(corpo, `<path §c fill="${TINTA}" d="M-46 0C-20 10 20 10 46 0C42 34 22 44 0 44C-22 44 -42 34 -46 0Z"/><path fill="#fff" d="M-39 6C-18 13 18 13 39 6L35 19C14 25 -14 25 -35 19Z"/>`)
+  const giraM = new Mola(0, 40, 6), pM = [new Mola(0, 40, 5), new Mola(0, 40, 5)]
+
+  return (t, dt, { olhar, ac, pisca }) => {
+    const bat = onda(t, 1.3), v = giraM.passo(bat, dt)
+    por(est, 0, onda(t, 3.4) * 7); falantes.forEach((g, i) => por(g, i ? 52 : -52, 12, 0, 1 + 0.07 * Math.max(0, onda(t, 0.65)))); por(som, 632, 758 - Math.max(0, onda(t, 0.65)) * 4)
+    notas.forEach((n, i) => { const q = (t * 0.3 + i / 2) % 1; por(n, 640 + onda(t, 2.2, i * 2) * 22, 640 - q * 170, onda(t, 2, i) * 12, 0.5 + 0.45 * Math.sin(q * Math.PI)); n.setAttribute('opacity', f(Math.min(1, Math.sin(q * Math.PI) * 3))) })
+    // parada: o peso fica na mão do chão e o corpo oscila por cima dela
+    const mao = [408, 820], C = [436 + v * 12, 506 - Math.abs(v) * 5 - ac * 6], g = 140 + v * 6 + ac * 12, gi = v * 4
+    const co = Math.cos(rad(gi)), si = Math.sin(rad(gi)), no = (x, y) => [C[0] + x * co - y * si, C[1] + x * si + y * co]
+    por(corpo, ...C, g)
+    const eA = membro(no(-14, 92), [mao[0], mao[1] - 40], 96, 92, 1, 70); bracoA(eA); por(maoA, ...mao)
+    const oL = no(-112, 30), eL = membro(oL, [oL[0] - 104 - ac * 10, oL[1] + 60 + bat * 16 - ac * 90], 76, 72, 1, 44); bracoL(eL); por(maoL, ...eL.fim, anguloFim(eL))
+    // pernas no ar: uma dobra, a outra chuta
+    const alvos = [[C[0] - 160 + pM[0].passo(bat * 26, dt) - ac * 40, C[1] - 306 + bat * 10 - ac * 34], [C[0] + 152 + pM[1].passo(-bat * 22, dt) + ac * 14, C[1] - 296 - bat * 16 - ac * 46]], raiz = [no(-58, -98), no(58, -98)]
+    pernas.forEach((p, i) => {
+      const e = membro(raiz[i], alvos[i], 116, 112, i ? 1 : -1, 60), a = anguloFim(e) + 90, s = i ? 1 : -1
+      p.s(trecho(e, 0.76, 1, 6)); por(p.pe, e.fim[0], e.fim[1], a + 180 + (i ? -8 : 8), -s, 1); p.c(trecho(e, 0, 0.84, 20)); d(p.v, linhaLisa(trecho(e, 0.2, 0.8, 9).map((q, k, l) => q)))
+    })
+    const ab = Math.max(0, pisca(0)) * (1 - ac * 0.15), y0 = lerp(48, -64, ab), ol = [-olhar[0], -olhar[1]]; por(semente, ol[0] * 40, -14 + ol[1] * 20)
+    d(palp, `M-130 -100H130V${f(y0)}Q0 ${f(y0 + 22)} -130 ${f(y0)}Z`); d(risca, `M-130 ${f(y0)}Q0 ${f(y0 + 22)} 130 ${f(y0)}`)
+    por(boca, 0, 72, 0, 0.9 + ac * 0.12, 0.85 + ac * 0.3)
   }
 }

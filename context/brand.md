@@ -64,3 +64,8 @@ Cores fixas: tinta espacial #1E2459 (texto e formas escuras), creme lunar #FFF4D
 - Paleta comum: tinta #1E2459, creme #FFF4DE, rosa #FF5FA2, estrela #FFD447, azul #3E63E8, mais a cor do sabor.
 - Reprovado antes: mãos com dedos (seguem redondas).
 - Lata: o lacre atravessava a tampa ao abrir e o bocal era serrilhado; os dois foram refeitos.
+
+## Rodada 12: personagens refeitos com contorno (reprovação do André)
+- **Reprovado:** o elenco da rodada 11, sem contorno. "O Tito tá com 4 pernas", "o alien tá com o tornozelo fora do tênis", "camadas que parecem estar erradas". A lata foi aprovada: não mexer.
+- O que mudou: contorno único de tinta (6 unidades em 720 × 900), uma cor por peça, poses mais simples de ler, objetos separados do corpo. Tito agora usa a boia na cintura; a Lua é o corpo inteiro; o Olhudo é a própria fruta.
+- Método: regras de desenho das skills de ilustração em SVG do MengTo (github.com/MengTo/Skills, `agent-skills/illustration`, MIT): construção de membro, contato, ordem das camadas e revisão com zoom em mãos, pés e contatos. Nenhum desenho de lá foi usado.

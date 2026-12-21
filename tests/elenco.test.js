@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll } from 'vitest'
-import { Mola, doisOssos, espinha, trecho, fita, manga, listras } from '../src/motion/elenco/traco.js'
+import { Mola, doisOssos, osso, membro, trecho, tubo, calca } from '../src/motion/elenco/traco.js'
 import { readFileSync } from 'node:fs'
 
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1])
@@ -21,12 +21,33 @@ describe('dois ossos', () => {
   })
 })
 
-describe('fitas e roupas', () => {
-  const e = espinha([0, 0], [80, -30], [140, 40])
-  it('a espinha começa e termina no lugar certo', () => { expect(e[0]).toEqual([0, 0]); expect(e.at(-1)).toEqual([140, 40]) })
-  it('um trecho da espinha fica sobre ela', () => { const t = trecho(e, 0, 1, 16); t.forEach((p, i) => expect(dist(p, e[i])).toBeLessThan(0.01)) })
-  it('os contornos são fechados e só têm números válidos', () => {
-    for (const d of [fita(e, () => 40), manga(e, () => 40), listras(e, () => 40, 5)]) { expect(d.endsWith('Z')).toBe(true); expect(numeros(d).every(Number.isFinite)).toBe(true) }
+describe('membros com contorno', () => {
+  const larg = () => 48
+  it('começa e termina no lugar certo: o tornozelo cai no cano do tênis, o pulso no punho', () => {
+    const e = membro([0, 0], [60, 150], 110, 100, 1, 40)
+    expect(dist(e[0], [0, 0])).toBeLessThan(0.01); expect(dist(e.at(-1), [60, 150])).toBeLessThan(0.01); expect(dist(e.fim, e.at(-1))).toBeLessThan(0.01)
+  })
+  it('nas dobras que os personagens usam, a junta não fecha mais que o raio pedido (senão a borda de dentro dá um nó)', () => {
+    for (let x = 70; x <= 200; x += 10) {
+      const e = osso([0, 0], [0, 110], [x, 110 - x * 0.4], 30)
+      for (let i = 1; i < e.length - 1; i++) {
+        const [a, b, c] = [e[i - 1], e[i], e[i + 1]], area = Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])) / 2
+        if (area > 0.01) expect((dist(a, b) * dist(b, c) * dist(a, c)) / (4 * area), `x=${x}`).toBeGreaterThan(24)
+      }
+    }
+  })
+  it('o contorno pode começar aberto na raiz, mas a cor é sempre fechada', () => {
+    const e = membro([0, 0], [120, 60], 90, 80), t = tubo(e, larg, { e: 0.2, d: 0.2 }), r = tubo(e, larg, { reta: true })
+    for (const q of [t, r]) { expect(q.cheio.endsWith('Z')).toBe(true); expect(numeros(q.cheio).every(Number.isFinite)).toBe(true) }
+    expect(numeros(t.linha).length).toBeLessThan(numeros(t.cheio).length)
+  })
+  it('um trecho do membro fica sobre ele', () => { const e = membro([0, 0], [120, 60], 90, 80), n = e.length - 1; trecho(e, 0, 1, n).forEach((p, i) => expect(dist(p, e[i])).toBeLessThan(0.01)) })
+  it('calça: nada sobra acima do cós, mesmo com a perna dobrada para fora', () => {
+    const pe = (s, y) => trecho(membro([s * 32, 8], [s * 130, y], 112, 104, -s, 46), 0, 0.5, 14)
+    for (let y = 130; y <= 200; y += 10) {
+      const ys = numeros(calca(pe(-1, y), pe(1, y), () => 78, [[-69, -22], [69, -22]], [0, 48])).filter((_, i) => i % 2)
+      expect(Math.min(...ys), `y=${y}`).toBeGreaterThan(-40)
+    }
   })
 })
 
