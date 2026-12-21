@@ -3,7 +3,7 @@
  * scroll): as ilustrações saem voando, o fundo sobe com a borda curva, a pergunta aparece, a lata
  * abre, os cartões atravessam a tela, a frase em arco passa e a lata afunda. O progresso de cada
  * etapa vai para `historia`, que lata.js usa para posicionar a lata.
- * Também anima as ilustrações em laço (piscar, acenar, balançar) enquanto o hero está no topo.
+ * Também liga o elenco (bichos.js) enquanto o hero está no topo.
  */
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -15,36 +15,12 @@ import { montarBichos } from './bichos.js'
 const $ = (s, r = document) => r.querySelector(s)
 const $$ = (s, r = document) => [...r.querySelectorAll(s)]
 
-function lacos() {
-  const t = []
-  const laco = (alvo, vars) => { const tw = gsap.to(alvo, { repeat: -1, yoyo: true, ease: 'sine.inOut', paused: true, ...vars }); t.push(tw); return tw }
-
-  // Zuzu e Tito: esqueletos que deformam o desenho a cada quadro (bichos.js)
-  t.push(...montarBichos())
-
-  // flores balançam no caule (cada uma no seu tempo) e a cabeça balança um pouco mais
-  $$('.arte--flor').forEach((f, i) => {
-    laco($('.flor', f), { rotation: i % 2 ? -6 : 6, duration: 2 + i * 0.5, startAt: { rotation: i % 2 ? 4 : -4 } })
-    laco($('.flor__cabeca', f), { rotation: i % 2 ? 9 : -9, duration: 1.4 + i * 0.3 })
-  })
-
-  // fruta do sabor balança na estrela que gira devagar
-  laco('.fruta__item', { rotation: 9, duration: 1.3, startAt: { rotation: -7 } })
-  t.push(gsap.to('.fruta__estouro', { rotation: 360, duration: 24, ease: 'none', repeat: -1, paused: true }))
-
-  // planeta boia na frente do sol; escotilha com estrelas passando
-  laco('.planetinha__corpo', { y: -12, duration: 2.8 })
-  t.push(gsap.to('.planetinha__sol', { rotation: -360, duration: 30, ease: 'none', repeat: -1, paused: true }))
-  t.push(gsap.fromTo('.escotilha__ceu', { y: 0 }, { y: -300, duration: 14, ease: 'none', repeat: -1, paused: true }))
-  return t
-}
-
 export function montarHero({ reduzido }) {
   const hero = $('.hero')
   const historia = { progresso: 0, desce: 0, tampa: 0, cartoes: 0, afunda: 0, ativo: true }
   const gatilhos = []
 
-  const animacoes = reduzido ? [] : lacos()
+  const animacoes = montarBichos({ reduzido }) // o elenco de cada sabor (src/motion/elenco/)
   let tocando = false
   const tocar = (sim) => { if (sim !== tocando) { tocando = sim; animacoes.forEach((a) => (sim ? a.play() : a.pause())) } }
 

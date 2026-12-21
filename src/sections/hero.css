@@ -13,38 +13,16 @@
 .hero__arte { position: absolute; inset: 0; pointer-events: none; transform-origin: 50% 300%; } /* roda: centro 3 telas abaixo (MANA) */
 .hero__painel { position: absolute; inset: 0; transform-origin: 50% 300%; visibility: hidden; }
 .hero__painel.visivel { visibility: visible; } /* só o painel do sabor atual (e o que entra na troca) aparece */
-.arte { position: absolute; will-change: transform; }
-.arte svg { width: 100%; height: auto; overflow: visible; display: block; }
 .hero__metade { position: absolute; top: 0; width: 50%; height: 100%; will-change: transform; }
 .hero__metade--esq { left: 0; transform-origin: 0 100%; }
 .hero__metade--dir { right: 0; transform-origin: 100% 100%; }
 .hero__entra { position: absolute; inset: 0; }
 .hero__metade--esq .hero__entra { transform-origin: 0 100%; }
 .hero__metade--dir .hero__entra { transform-origin: 100% 100%; }
-/* posições em % da metade; os personagens são grandes e cortados pela borda, como na MANA */
-.arte--zuzu { left: -14%; top: 13%; width: clamp(240px, 40vw, 720px); }
-.arte--planeta { left: 60%; top: 3%; width: clamp(110px, 13vw, 220px); }
-.arte--flor1 { left: 4%; bottom: -7%; width: clamp(80px, 9vw, 150px); }
-.arte--flor2 { left: 24%; bottom: -13%; width: clamp(60px, 7vw, 120px); }
-.arte--tito { right: 14%; top: 11%; width: clamp(150px, 25vw, 440px); }
-.arte--escotilha { right: 3%; top: 9%; width: clamp(70px, 8vw, 130px); }
-.arte--flor3 { right: -3%; top: 52%; width: clamp(60px, 7vw, 120px); }
-.arte--fruta { right: 10%; bottom: 3%; width: clamp(130px, 17vw, 280px); }
-/* elenco dos outros sabores: o da esquerda no lugar do Zuzu, o da direita perto do Tito, maiores */
-.arte--bicho-esq { left: -16%; top: 10%; width: clamp(240px, 40vw, 720px); }
-.arte--bicho-dir { right: 8%; top: 6%; width: clamp(200px, 30vw, 540px); }
-.bicho { width: 100%; height: auto; overflow: visible; display: block; }
-
-.zuzu__olhos { transform-box: fill-box; transform-origin: 50% 55%; }
-.zuzu__antena { transform-box: view-box; transform-origin: 172px 40px; }
-.zuzu__mao { transform-box: view-box; transform-origin: 252px 190px; }
-.flor { transform-box: view-box; transform-origin: 80px 320px; }
-.flor__cabeca { transform-box: view-box; transform-origin: 80px 80px; }
-.fruta__estouro { transform-box: fill-box; transform-origin: 50% 50%; }
-.fruta__item { transform-box: view-box; transform-origin: 130px 130px; }
-.fruta__item:not(.ativa) { opacity: 0; }
-.planetinha__sol { transform-box: fill-box; transform-origin: 50% 50%; }
-.escotilha__ceu { will-change: transform; }
+/* Personagens: cada metade é um quadro de 720 × 900 preso na borda de fora, cortado por ela (como na MANA) */
+.elenco { position: absolute; inset-block: 0; margin-block: auto; width: min(80vh, 50vw); aspect-ratio: 720 / 900; height: auto; max-width: none; overflow: visible; display: block; }
+.hero__metade--esq .elenco { left: 0; }
+.hero__metade--dir .elenco { right: 0; }
 
 /* Carrossel de sabores */
 .hero__controles { position: absolute; left: 50%; bottom: clamp(1.2rem, 4vh, 2.6rem); bottom: calc(100lvh - 100svh + clamp(1.2rem, 4svh, 2.6rem)); /* fica acima da barra do navegador quando ela aparece */ translate: -50% 0; display: flex; align-items: center; gap: clamp(.8rem, 3vw, 2.4rem); z-index: 6; }
@@ -88,17 +66,18 @@
 .sem-webgl .lata__plana { display: block; }
 .sem-webgl .lata3d { display: none; }
 
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  /* maiores que a metade: o rosto fica ao lado da lata e o corpo passa por trás dela, um embaixo e outro em cima */
+  .elenco { width: 86vw; margin-block: 0; inset-block: auto; }
+  .hero__metade--esq .elenco { left: var(--sai, -17vw); bottom: 9%; }
+  .hero__metade--dir .elenco { right: var(--sai, -17vw); top: 13%; }
+  .elenco[data-bicho="zuzu"] { --sai: -23vw; }
+  .elenco[data-bicho="rover"] { --sai: -35vw; }
+  .elenco[data-bicho="tito"] { --sai: -20vw; }
+  .elenco[data-bicho="lua"] { --sai: -26vw; }
+  .elenco[data-bicho="olhudo"] { --sai: -25vw; }
+}
 @media (max-width: 760px) {
-  .arte--zuzu { left: -30%; top: 22%; width: 48vw; }
-  .arte--planeta { left: 6%; top: 15%; width: 24vw; }
-  .arte--flor1 { left: 8%; bottom: 4%; width: 16vw; }
-  .arte--flor2 { display: none; }
-  .arte--tito { right: 6%; top: 15%; width: 24vw; }
-  .arte--escotilha { display: none; }
-  .arte--flor3 { right: -8%; top: 52%; width: 15vw; }
-  .arte--fruta { right: -8%; bottom: 13%; width: 32vw; }
-  .arte--bicho-esq { left: -34%; top: 20%; width: 52vw; }
-  .arte--bicho-dir { right: -6%; top: 14%; width: 34vw; }
   .hero__pilula { min-width: 8.5em; font-size: 1rem; }
   .cartao { width: 74vw; left: 13vw; min-height: 300px; top: 12%; }
   .hero__arco { width: 300%; max-width: none; top: 12%; }

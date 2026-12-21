@@ -1,21 +1,21 @@
 /**
  * lata3d.js — a lata em three.js, feita por código, na proporção de uma lata fina de 350 ml:
  * corpo com o rótulo, ombro com uma faixa de texto na cor do sabor, tampa com recravação, painel
- * rebaixado, abertura marcada, aba com furo presa por um rebite, e fundo com o domo. Tudo num
+ * rebaixado, abertura marcada, lacre que dobra à frente da lingueta presa ao rebite, e fundo com o domo. Tudo num
  * grupo que gira junto.
  * O rótulo é um canvas composto em 36 faixas (lata-math.js). Com `fixo`, o rótulo inteiro é de um
  * sabor só (a lata pode girar à vontade); sem ele, cada faixa mostra o sabor do seu próximo
  * momento de frente (troca de sabor no carrossel, sempre de costas).
  */
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, CylinderGeometry, LatheGeometry, ExtrudeGeometry,
-  Shape, Path, ShapeGeometry, CircleGeometry, SphereGeometry, TubeGeometry, CatmullRomCurve3, MeshStandardMaterial, MeshPhysicalMaterial, CanvasTexture, SRGBColorSpace, ACESFilmicToneMapping,
+  WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, CylinderGeometry, LatheGeometry, TubeGeometry, CatmullRomCurve3, MeshStandardMaterial, MeshPhysicalMaterial, CanvasTexture, SRGBColorSpace, ACESFilmicToneMapping,
   Vector2, Vector3, PMREMGenerator, DirectionalLight, HemisphereLight, MathUtils, DoubleSide, RepeatWrapping,
   Object3D, BufferGeometry, BufferAttribute, Float32BufferAttribute,
 } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { faixasDoRotulo, deslocamentoTextura, saborNaTroca } from './lata-math.js'
 import { ROTULO } from './rotulos.js'
+import { angulosDoLacre, pesoDoAnel, girarNaDobra } from './lacre-math.js'
 
 const R = 0.5
 const ROT = (2 * Math.PI * R) / (ROTULO.largura / ROTULO.altura) // altura do rótulo
@@ -127,7 +127,6 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total, tampa
   const aluminioEscuro = new MeshStandardMaterial({ color: 0x9aa1ad, metalness: 1, roughness: 0.3, side: DoubleSide })
   const rotuloMat = new MeshPhysicalMaterial({ map: textura, metalness: 0.25, roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.2 })
   const faixaMat = new MeshPhysicalMaterial({ map: texFaixas[0], metalness: 0.3, roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.2, side: DoubleSide })
-  const furoMat = new MeshStandardMaterial({ color: 0x07080b, metalness: 0, roughness: 1, envMapIntensity: 0 })
 
   // ---------- modelo ----------
   const lata = new Group()
@@ -157,26 +156,23 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total, tampa
   const aluTampa = new MeshPhysicalMaterial({ color: 0xdde1e7, metalness: 1, roughness: 0.26, clearcoat: 0.3, clearcoatRoughness: 0.3, side: DoubleSide })
   tampaGrupo.add(new Mesh(malha('tampa'), aluTampa)) // borda, painel e relevos, já com o furo recortado
 
-  // bocal: paredes que descem do contorno do corte, clareando em cima e escurecendo no fundo
-  const YA = man.yAbertura, FUNDO_FURO = 0.17
-  const contorno = man.contorno // [x, z] na nossa lata
-  const paredes = (() => {
-    const pos = [], cor = [], idx = [], n = contorno.length
-    contorno.forEach(([x, z]) => {
-      pos.push(x, YA + 0.002, z, x * 0.88, YA - FUNDO_FURO, z * 0.96 + 0.006)
-      cor.push(0.4, 0.42, 0.46, 0.02, 0.02, 0.03)
-    })
-    for (let i = 0; i < n; i++) { const j = (i + 1) % n; idx.push(2 * i, 2 * j, 2 * i + 1, 2 * j, 2 * j + 1, 2 * i + 1) }
-    const g = new BufferGeometry()
-    g.setAttribute('position', new Float32BufferAttribute(pos, 3))
+  // interior: um poço escuro embaixo do painel, mais largo que o bocal; nada do fundo da página aparece
+  const YA = man.yAbertura, POCO_R = 0.35, POCO_ALTO = YA - 0.012, POCO_BAIXO = YA - 0.42
+  const poco = (() => {
+    const g = new LatheGeometry([[POCO_R, POCO_ALTO], [POCO_R, YA - 0.16], [POCO_R, POCO_BAIXO], [0, POCO_BAIXO]].map(([x, y]) => new Vector2(x, y)), 48)
+    const pos = g.attributes.position, cor = []
+    for (let i = 0; i < pos.count; i++) { const k = MathUtils.clamp((pos.getY(i) - (YA - 0.2)) / 0.2, 0, 1); cor.push(0.02 + 0.2 * k, 0.022 + 0.21 * k, 0.03 + 0.24 * k) }
     g.setAttribute('color', new Float32BufferAttribute(cor, 3))
-    g.setIndex(idx); g.computeVertexNormals()
-    return new Mesh(g, new MeshStandardMaterial({ vertexColors: true, metalness: 0, roughness: 1, envMapIntensity: 0.3, side: DoubleSide }))
+    return new Mesh(g, new MeshStandardMaterial({ vertexColors: true, metalness: 0, roughness: 1, envMapIntensity: 0.25, side: DoubleSide }))
   })()
-  const fundoFuro = new Mesh(new ShapeGeometry(new Shape(contorno.map(([x, z]) => new Vector2(x * 0.88, -(z * 0.96 + 0.006))))), furoMat)
-  fundoFuro.rotation.x = -Math.PI / 2
-  fundoFuro.position.y = YA - FUNDO_FURO
-  tampaGrupo.add(paredes, fundoFuro)
+  tampaGrupo.add(poco)
+
+  // borda do bocal: um filete fino que dá espessura à chapa cortada (só aparece com a lata aberta)
+  const filete = new Mesh(
+    new TubeGeometry(new CatmullRomCurve3(man.contorno.map(([x, z]) => new Vector3(x, YA - 0.0016, z)), true, 'centripetal'), 160, 0.0022, 6, true),
+    aluminioFosco,
+  )
+  tampaGrupo.add(filete)
 
   // plaqueta: o pedaço recortado do painel; dobra para dentro numa dobradiça na borda perto do rebite
   const dobraPlaqueta = new Group()
@@ -188,26 +184,48 @@ export function criarLata3D({ canvas, rotulos, faixas: faixasSabor, total, tampa
   dobraPlaqueta.add(plaqueta)
   tampaGrupo.add(dobraPlaqueta)
 
-  // aba: gira em volta do rebite; a argola sobe atrás e o nariz entra no bocal
-  const dobradica = new Group()
-  const [, ry, rz] = man.rebite
-  dobradica.position.set(0, ry, rz)
-  const pecaAba = new Mesh(malha('aba'), aluTampa)
-  pecaAba.position.set(0, -ry, -rz)
-  dobradica.add(pecaAba)
-  tampaGrupo.add(dobradica)
+  // lacre: a lingueta e o rebite ficam presos no painel; o anel dobra na linha à frente da lingueta e a
+  // ponta desce por dentro do bocal (lacre-math.js). Girar a peça inteira no rebite atravessava a chapa.
+  const mAba = man.aba, dobraY = YA, dobraZ = mAba.dobra + mAba.avanco
+  const geoAba = malha('aba')
+  const posAba = geoAba.attributes.position, norAba = geoAba.attributes.normal
+  const pos0 = posAba.array.slice(), nor0 = norAba.array.slice(), pesos = new Float32Array(posAba.count)
+  for (let i = 0; i < posAba.count; i++) {
+    pesos[i] = pesoDoAnel(pos0[3 * i], pos0[3 * i + 2], mAba)
+    pos0[3 * i + 1] += mAba.sobe
+    pos0[3 * i + 2] += mAba.avanco
+  }
+  const pecaAba = new Mesh(geoAba, aluTampa)
+  pecaAba.frustumCulled = false
+  tampaGrupo.add(pecaAba)
+  let anelAtual = null
+  function dobrarAnel(ang) {
+    if (ang === anelAtual) return
+    anelAtual = ang
+    for (let i = 0; i < pesos.length; i++) {
+      const k = 3 * i, a = ang * pesos[i]
+      const [y, z] = girarNaDobra(pos0[k + 1], pos0[k + 2], dobraY, dobraZ, a)
+      const [ny, nz] = girarNaDobra(nor0[k + 1], nor0[k + 2], 0, 0, a)
+      posAba.array[k] = pos0[k]; posAba.array[k + 1] = y; posAba.array[k + 2] = z
+      norAba.array[k] = nor0[k]; norAba.array[k + 1] = ny; norAba.array[k + 2] = nz
+    }
+    posAba.needsUpdate = true
+    norAba.needsUpdate = true
+  }
 
   // de onde saem as bolhas: o meio do bocal
   const saidaBolhas = new Object3D()
   saidaBolhas.position.set(...man.bolhas)
   tampaGrupo.add(saidaBolhas)
 
-  /** Abre a lata (0–1): a argola levanta em volta do rebite e, passada a metade, o nariz empurra a plaqueta para dentro. */
+  /** Abre a lata (0–1): o anel levanta, a ponta empurra a plaqueta e ela dobra para dentro. */
   function abrir(t) {
-    dobradica.rotation.x = t * 1.5 // a argola (atrás) sobe até quase em pé
-    const rompe = MathUtils.clamp((t - 0.35) / 0.45, 0, 1)
-    dobraPlaqueta.rotation.x = rompe * 1.9 // a ponta da frente da plaqueta desce para dentro da lata
-    plaqueta.material = rompe > 0 ? plaquetaEscura : aluTampa
+    const { anel, plaqueta: dentro } = angulosDoLacre(t)
+    dobrarAnel(anel)
+    dobraPlaqueta.rotation.x = dentro
+    const aberta = dentro > 0.02
+    plaqueta.material = aberta ? plaquetaEscura : aluTampa
+    filete.visible = poco.visible = aberta
   }
   abrir(0)
 

@@ -57,3 +57,10 @@ Cores fixas: tinta espacial #1E2459 (texto e formas escuras), creme lunar #FFF4D
 - Referências: ilustrações da MANA (Camille Charbonneau: formas chapadas, cores vivas, aventura otimista); Lottie da MANA (24 fps, voltas de 4 a 6,3 s, giros de 5° a 12°, partes presas umas às outras); princípios de sobreposição e ação secundária.
 - Limão: Zuzu e Tito. Laranja (Laranjúpiter): Sol (raios girando, óculos na testa) e Jupi (Júpiter de faixas, mancha vermelha, duas luas em órbita). Uva (Uvano): Cacho (bagos com balanço atrasado, gavinha em mola) e Lua (touca com pompom, estrelinha na mão). Guaraná (Guaranarte): Rover (rodas, câmera, antena, garra) e Olhudo (o guaraná aberto parece um olho; a casca é a pálpebra).
 - Gerador: `tools/elenco.py` fora do repositório; os desenhos ficam em `src/sections/hero.html` com marcas b-* que o motor de `bichos.js` anima.
+
+## Rodada 11: personagens reconstruídos e lacre (pedido do André)
+- Pedido: reconstruir os personagens inspirados nos da MANA. O elenco da rodada 10 (bolinhas com rosto e braços de palito, paradas) saiu; ficaram os nomes e a ideia de um par por sabor.
+- O que foi trazido da MANA, olhando o site no ar: figuras em ação e fora de escala, cortadas pela borda; roupa e estampa; cor chapada com poucas cores fortes por cena; linha fina escura só nos detalhes. Nenhum personagem, pose ou desenho deles foi copiado.
+- Paleta comum: tinta #1E2459, creme #FFF4DE, rosa #FF5FA2, estrela #FFD447, azul #3E63E8, mais a cor do sabor.
+- Reprovado antes: mãos com dedos (seguem redondas).
+- Lata: o lacre atravessava a tampa ao abrir e o bocal era serrilhado; os dois foram refeitos.

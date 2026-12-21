@@ -12,8 +12,15 @@
 
 ## Em aberto
 
-## Personagens animados (rodada 8)
-- Zuzu e Tito usam "esqueletos" em `src/motion/bichos.js`: a cada quadro do ticker do GSAP o código recalcula atributos do SVG (braço com curva, mão/luva na ponta, antenas e pernas em mola, squash e stretch, piscadas, pupilas no mouse). A geometria pura fica em `bichos-math.js` (testada). Decidido no lugar de Lottie (a MANA usa Lottie do After Effects): mesma fluidez, sem biblioteca nova.
+## Personagens animados (rodada 11)
+- `src/motion/bichos.js` é o motor (relógio, olhar, piscadas, gesto); os desenhos ficam em `src/motion/elenco/`, um arquivo por sabor, e `traco.js` tem as ferramentas (fita, cinemática inversa, mola, roupa, olho, luva, tênis). Cada personagem é uma função que desenha num SVG de 720 × 900 e devolve `quadro(t, dt, { olhar, ac, pisca })`. Menos de 1 ms por quadro cada um.
+- Personagem novo: escreva a função, registre em `elenco/index.js` e ponha `<svg class="elenco" data-bicho="nome">` no painel do sabor em `hero.html`. `tests/elenco.test.js` roda 40 s de cada um procurando números inválidos.
+- `public/img/tito.webp` (tela Missão) é um print do Tito com fundo transparente; mudou o desenho, gere de novo.
+
+## Lacre da lata (rodada 11)
+- `tools/recortar-tampa.py` corta o bocal no contorno liso e regrava `public/modelos/tampa.{json,bin}`. `lacre-math.js` tem os ângulos e o peso de cada vértice (lingueta parada, anel dobrando); `lata3d.js` aplica na malha só quando o ângulo muda.
+
+## Troca de sabor
 - Troca de sabor da lata copiada da MANA (lida no código deles): 0,3 s de antecipação + `elastic.out(0.34, 0.26)` 1,3 s, 540° por passo, escorregão lateral, trava de 1 s. `saborNaTroca` mantém a troca do rótulo só de costas.
 
 ## Hero clonado da MANA (rodada 9, skill reanimate)
