@@ -68,14 +68,19 @@
 
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   /* maiores que a metade: o rosto fica ao lado da lata e o corpo passa por trás dela, um embaixo e outro em cima */
-  .elenco { width: 86vw; margin-block: 0; inset-block: auto; }
-  .hero__metade--esq .elenco { left: var(--sai, -17vw); bottom: 9%; }
-  .hero__metade--dir .elenco { right: var(--sai, -17vw); top: 13%; }
-  .elenco[data-bicho="zuzu"] { --sai: -21vw; }
-  .elenco[data-bicho="rover"] { --sai: -32vw; }
-  .elenco[data-bicho="tito"] { --sai: -20vw; }
-  .elenco[data-bicho="lua"] { --sai: -21vw; }
-  .elenco[data-bicho="olhudo"] { --sai: -20vw; }
+  .elenco { --l: min(86vw, 62vh); --k: .2; width: var(--l); margin-block: 0; inset-block: auto; }
+  .hero__metade--esq .elenco { left: calc(var(--l) * var(--k) * -1); bottom: 9%; }
+  .hero__metade--dir .elenco { right: calc(var(--l) * var(--k) * -1); top: 13%; }
+  .elenco[data-bicho="zuzu"] { --k: .244; }
+  .elenco[data-bicho="rover"] { --k: .372; }
+  .elenco[data-bicho="tito"] { --k: .233; }
+  .elenco[data-bicho="lua"] { --k: .244; }
+  .elenco[data-bicho="olhudo"] { --k: .233; }
+}
+/* janela quase quadrada (tablet deitado, painel ao lado de outra coisa): sobra largura, eles entram mais na tela */
+@media (min-aspect-ratio: 3/4) and (max-aspect-ratio: 1/1) {
+  .hero__painel .elenco { --k: .08; }
+  .hero__painel .elenco[data-bicho="rover"] { --k: .2; }
 }
 @media (max-width: 760px) {
   .hero__pilula { min-width: 8.5em; font-size: 1rem; }

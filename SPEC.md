@@ -88,7 +88,7 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
 ## 9. Celular (telas até 760 px de largura)
 - Nenhum elemento empurra a página para os lados (sem rolagem horizontal).
 - A lata do hero cabe na largura com folga: altura até 48% da tela e nunca mais que 1,1× a largura. Pode passar na frente do corpo dos personagens, mas os rostos ficam ao lado dela.
-- Os personagens ficam maiores que a metade da tela: o da esquerda embaixo e o da direita em cima. Vale também para telas em pé (tablet).
+- Os personagens ficam maiores que a metade da tela: o da esquerda embaixo e o da direita em cima. Vale também para telas em pé (tablet). Em janela quase quadrada eles entram mais na tela e nunca cobrem o logo nem o menu.
 - Os cards da descida só entram na tela quando chega a vez deles (nenhum aparece na borda no hero parado).
 - Na etapa dos cards, a lata continua visível embaixo deles: a tampa e o topo do rótulo aparecem entre 60% e 100% da altura da tela.
 - A frase em arco "Gás que sobe até a Lua" passa com letra grande (~70 px). "Você beberia todo dia?" vira dois arcos, com letra de pelo menos 34 px.
