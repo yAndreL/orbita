@@ -2,3 +2,5 @@ node_modules/
 dist/
 _teste/
 .reanimate/
+__pycache__/
+tools/elenco/mapa-*.jpg

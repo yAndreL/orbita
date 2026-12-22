@@ -12,14 +12,15 @@
 
 ## Em aberto
 
-## Personagens animados (rodada 13)
-- `src/motion/bichos.js` é o motor (relógio, olhar, piscadas, gesto); os desenhos ficam em `src/motion/elenco/`, um arquivo por sabor. Cada personagem é uma função que desenha num SVG de 720 × 900 e devolve `quadro(t, dt, { olhar, ac, pisca })`.
-- `traco.js` tem as ferramentas: `membro` (dois ossos + junta em arco), `curva` (espinha do tronco), `tubo` e `peca` (massa em volta da espinha, com `linhas` soltas opcionais), `calca` (duas pernas numa forma só), `risco` (a linha fina), `recorte` + `rabisco` (estampa), `mao`, `punho`, `sapato`, `olho`, `sorriso`, `reflexo`, `Mola`. Em `arte()`, `§l` é a linha de tinta e `§b` a branca.
-- `mao(..., { lado })`: com a palma para a gente, mão esquerda do personagem = 1, direita = -1. Costas da mão: inverta.
-- Regras: desenhe de trás para a frente; a ponta do membro termina na origem do sapato ou da mão, que vêm por cima; duas massas da mesma cor pedem uma linha entre elas; braço aberto dobra o cotovelo para baixo (`lado` 1 à direita, -1 à esquerda); a barra da calça cai por cima do sapato. Antes de entregar, veja mãos, pés e contatos ampliados em vários instantes e com `ac` = 1.
-- Posição por tamanho de tela: `--k` por personagem em `hero.css` (quanto ele sai pela borda).
-- Personagem novo: escreva a função, registre em `elenco/index.js` e ponha `<svg class="elenco" data-bicho="nome">` no painel do sabor em `hero.html`. `tests/elenco.test.js` roda 40 s de cada um procurando números inválidos.
-- `public/img/tito.webp` (tela Missão) é um print do Tito com fundo transparente; mudou o desenho, gere de novo.
+## Personagens animados (rodada 14)
+- Origem: seis ilustrações do André em `tools/elenco/originais/`. `tools/elenco/tracar.py` passa cada uma para SVG (uma peça por cor, 520 a 710 curvas, ~25 KB) e grava `src/motion/elenco/desenhos/*.json` e `public/img/tito.svg`. As peças, a ordem e o que cada uma tem por baixo das vizinhas estão em `tools/elenco/pecas.py`; `--mapa` mostra o número de cada região.
+- `src/motion/elenco/boneco.js` é o motor: cada ponto das curvas segue um ou dois ossos (`boneco-math.js`), e por isso braço, perna e antena dobram sem emenda. Peça presa a um osso só gira inteira por `transform`; só a peça mole reescreve o `d`.
+- `esqueletos.js` tem ossos, membros (`eixo`, `juntas`, `folga` = trecho em que dois ossos se misturam), pele (peça → osso ou membro) e o `quadro(t, dt, { olhar, ac, pisca })` de cada personagem. Coordenadas do desenho original (1254 × 1254); ângulos em graus; tudo em zero = desenho original.
+- `frutas.js`: cenário desenhado por código (`massa`, `folha`, `meiaRodela`, `guarana`). `index.js`: quem entra em cada metade e em que posição. `src/motion/bichos.js`: relógio, olhar, piscadas e gesto.
+- Se aparecer uma pontinha na raiz de um membro quando ele gira, a peça está mais larga por baixo do que o membro: em `pecas.py`, troque `sob` por `prolonga`. Se aparecer buraco, falta `poli` na peça de baixo. Confira sempre em vários instantes e com `ac` = 1.
+- Um ponto segue o membro cujo eixo está mais perto. Se uma parte longe entortar junto (aconteceu com o focinho da Zuzu e a antena), dê a ela um eixo próprio.
+- Cor trocada por sabor: `cores` no esqueleto (vestido da Zuzu, pernas da Lua, antena, mão e pingos do Pires).
+- Posição em tela estreita: `--k` por personagem em `hero.css` (quanto ele sai pela borda, para o rosto cair ao lado da lata).
 
 ## Lacre da lata (rodada 11)
 - `tools/recortar-tampa.py` corta o bocal no contorno liso e regrava `public/modelos/tampa.{json,bin}`. `lacre-math.js` tem os ângulos e o peso de cada vértice (lingueta parada, anel dobrando); `lata3d.js` aplica na malha só quando o ângulo muda.

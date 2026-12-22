@@ -1,13 +1,12 @@
 /**
- * bichos.js — o motor dos personagens do hero. Os desenhos ficam em elenco/ (um arquivo por sabor):
- * cada um recalcula o SVG a cada quadro (membros com cinemática inversa, roupa que acompanha, molas).
- * Aqui ficam o relógio, o olhar que segue o mouse, as piscadas e o gesto que se repete de tempos em tempos.
+ * bichos.js — o motor dos personagens do hero. Os desenhos ficam em elenco/desenhos/ e o esqueleto de cada um em
+ * elenco/esqueletos.js; elenco/boneco.js dobra as curvas a cada quadro. Aqui ficam o relógio, o olhar que segue o mouse, as piscadas e o gesto que se repete de tempos em tempos.
  * Devolve objetos com play() e pause(), como os outros laços do hero.
  */
 import gsap from 'gsap'
 import { ELENCO } from './elenco/index.js'
 import { piscador, direcao } from './bichos-math.js'
-import { Mola } from './elenco/traco.js'
+import { Mola } from './elenco/boneco-math.js'
 
 export function montarBichos({ reduzido = false } = {}) {
   const bichos = [...document.querySelectorAll('svg.elenco')].map((svg, i) => {
@@ -15,10 +14,10 @@ export function montarBichos({ reduzido = false } = {}) {
     const quadro = ELENCO[svg.dataset.bicho](svg)
     return { svg, c, quadro, pisca, painel: svg.closest('.hero__painel'), x: new Mola(0, 60, 12), y: new Mola(0, 60, 12), fase: i * 1.7 }
   })
+  if (reduzido) return [] // sem nenhum quadro, cada um fica na pose do desenho original
   const desenhar = (b, t, dt) => b.quadro(t + b.fase, dt, b.c)
-  // primeira pose pronta (as molas assentam antes de alguém ver); com movimento reduzido, é a única
+  // as molas assentam antes de alguém ver
   bichos.forEach((b) => { for (let k = 0; k < 40; k++) desenhar(b, k / 30, 1 / 30) })
-  if (reduzido) return []
 
   // o gesto de cada um (pulo, gole, nota aguda, golpe de break): sobe rápido, segura e volta
   const gestos = bichos.map((b, i) => gsap.timeline({ repeat: -1, repeatDelay: 3 + (i % 3) * 0.7, paused: true, delay: 1.2 + (i % 2) * 1.6 })

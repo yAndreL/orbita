@@ -3,7 +3,7 @@
 > **Read only when needed:** antes de qualquer UI ou peça visual. Fora dessas situações, não leia.
 
 - Marca fictícia de refrigerante, inventada para este estudo (o André pediu "uma marca de refrigerantes aleatória").
-- Nome: Órbita. Mascote: Tito, um astronauta que segura a lata.
+- Nome: Órbita. Mascote: Tito, o astronauta (desde a rodada 14, o do desenho do André: flutua, acena e mostra a língua; não segura mais a lata).
 - Cada sabor é um planeta e tem o próprio "chão" de cor; a página inteira muda de cor junto com o sabor.
 
 ## Sabores e cores
@@ -76,3 +76,9 @@ Cores fixas: tinta espacial #1E2459 (texto e formas escuras), creme lunar #FFF4D
 - Paletas: limão (coral, amarelo, marinho, rosa, branco, verdes); laranja (branco, coral, amarelo, azul-céu, marinho, rosa); uva (amarelo, pink, uva, azul-céu, branco); guaraná (carmim, marinho, amarelo, azul-céu, branco).
 - Mãos: agora têm dedinhos curtos, como as da MANA. Substitui a regra antiga de mão sem dedos.
 - Nada de personagem, pose ou cena da MANA: só a linguagem do traço.
+
+## Rodada 14: elenco do André (dezembro de 2026)
+- O André mandou seis ilustrações prontas (astronauta, alienígena, planeta com anel, foguete, disco voador e lua) para entrar **no lugar** do elenco anterior, em SVG. Substitui os personagens das rodadas 10 a 13.
+- Traço: massas chapadas sem contorno, membros de mangueira, mãos e tênis grandes, ondas, pintinhas e tracinhos por cima da cor, olho de "fatia de torta", creme no lugar do branco.
+- Nomes: Tito e Zuzu continuam; os outros são sugestão, sem confirmação do André: Faísca (foguete), Pires (disco voador), Bambo (planeta), Lua.
+- São seis para oito metades de tela: Laranja e Guaraná têm um personagem e, do outro lado, a fruta como cenário, no mesmo traço e sem rosto.

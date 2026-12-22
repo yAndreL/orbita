@@ -1,72 +1,35 @@
 import { describe, it, expect, beforeAll } from 'vitest'
-import { Mola, doisOssos, osso, membro, trecho, tubo, curva, calca } from '../src/motion/elenco/traco.js'
 import { readFileSync } from 'node:fs'
+import { Mola, lerCaminho, escreverCaminho, emVolta, vezes, aplicar, mundo, preparar, projetar, pesos, IGUAL } from '../src/motion/elenco/boneco-math.js'
+import * as esqueletos from '../src/motion/elenco/esqueletos.js'
+import * as frutas from '../src/motion/elenco/frutas.js'
 
-const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1])
-const numeros = (d) => d.match(/-?\d+(\.\d+)?/g).map(Number)
+const desenho = (n) => JSON.parse(readFileSync(`src/motion/elenco/desenhos/${n}.json`, 'utf8'))
+const BICHOS = ['tito', 'faisca', 'pires', 'lua', 'bambo', 'zuzu']
+const parado = { olhar: [0, 0], ac: 0, pisca: () => 1 }
 
-describe('dois ossos', () => {
-  it('a mão chega no alvo e os ossos não mudam de tamanho', () => {
-    const { junta, fim } = doisOssos([0, 0], [120, 60], 100, 90)
-    expect(dist(fim, [120, 60])).toBeLessThan(0.01)
-    expect(dist([0, 0], junta)).toBeCloseTo(100); expect(dist(junta, fim)).toBeCloseTo(90)
+describe('contas do esqueleto', () => {
+  it('ler e escrever um caminho não muda o desenho', () => {
+    const { cmd, pts } = lerCaminho('M1 2C3 4 5 6 7.5 -8L-.5 9Z')
+    expect(cmd).toEqual(['M', 'C', 'L', 'Z']); expect([...pts]).toEqual([1, 2, 3, 4, 5, 6, 7.5, -8, -0.5, 9])
+    expect([...lerCaminho(escreverCaminho(cmd, pts)).pts]).toEqual([...pts])
   })
-  it('alvo longe demais: o membro estica até o limite, sem quebrar', () => {
-    const { junta, fim } = doisOssos([0, 0], [900, 0], 100, 90)
-    expect(dist([0, 0], fim)).toBeCloseTo(189)
-    expect(junta.every(Number.isFinite)).toBe(true)
+  it('girar em volta de um ponto não tira esse ponto do lugar', () => {
+    const [x, y] = aplicar(emVolta([40, 70], { g: 33, sx: 1.2, sy: 0.7 }), 40, 70)
+    expect(x).toBeCloseTo(40); expect(y).toBeCloseTo(70)
+    expect(aplicar(emVolta([0, 0], { g: 90 }), 10, 0)[1]).toBeCloseTo(10) // positivo gira no sentido do relógio, como no SVG
   })
-  it('o lado escolhe para onde a junta dobra', () => {
-    expect(doisOssos([0, 0], [120, 0], 100, 90, 1).junta[1]).toBeCloseTo(-doisOssos([0, 0], [120, 0], 100, 90, -1).junta[1])
+  it('o filho soma o movimento do pai', () => {
+    const m = mundo({ a: [null, [0, 0]], b: ['a', [100, 0]] }, { a: { g: 90 }, b: { g: 90 } }), p = aplicar(m.b, 200, 0)
+    expect(p[0]).toBeCloseTo(-100); expect(p[1]).toBeCloseTo(100)
+    expect(vezes(IGUAL, IGUAL)).toEqual(IGUAL)
   })
-})
-
-describe('massas e membros', () => {
-  const larg = () => 80
-  it('começa e termina no lugar certo: o tornozelo cai no sapato, o pulso na mão', () => {
-    const e = membro([0, 0], [60, 150], 110, 100, 1, 60)
-    expect(dist(e[0], [0, 0])).toBeLessThan(0.01); expect(dist(e.at(-1), [60, 150])).toBeLessThan(0.01); expect(dist(e.fim, e.at(-1))).toBeLessThan(0.01)
-  })
-  it('nas dobras que os personagens usam, a junta não fecha mais que o raio pedido', () => {
-    for (let x = 70; x <= 200; x += 10) {
-      const e = osso([0, 0], [0, 110], [x, 110 - x * 0.4], 30)
-      for (let i = 1; i < e.length - 1; i++) {
-        const [a, b, c] = [e[i - 1], e[i], e[i + 1]], area = Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])) / 2
-        if (area > 0.01) expect((dist(a, b) * dist(b, c) * dist(a, c)) / (4 * area), `x=${x}`).toBeGreaterThan(24)
-      }
-    }
-  })
-  it('o tubo é fechado; ponta redonda passa do fim, corte reto não', () => {
-    const e = curva([0, 0], [100, 0], [200, 0]), maxX = (q) => Math.max(...numeros(q).filter((_, i) => i % 2 === 0))
-    const reto = tubo(e, larg, { a: '|', b: '|' }), redondo = tubo(e, larg, { b: 'o' })
-    for (const q of [reto, redondo]) { expect(q.endsWith('Z')).toBe(true); expect(numeros(q).every(Number.isFinite)).toBe(true) }
-    expect(maxX(reto)).toBeCloseTo(200, 0); expect(maxX(redondo)).toBeGreaterThan(232)
-  })
-  it('calça: nada sobra acima do cós e o vão entre as pernas sai liso', () => {
-    const pe = (s, y) => trecho(membro([s * 42, 6], [s * 130, y], 118, 106, -s, 78), 0, 1, 26)
-    for (let y = 150; y <= 200; y += 10) {
-      const q = numeros(calca(pe(-1, y), pe(1, y), () => 110, [[-100, -40], [100, -40]], [0, 78])), ys = q.filter((_, i) => i % 2)
-      expect(Math.min(...ys), `y=${y}`).toBeGreaterThanOrEqual(-56)
-    }
-  })
-  it('braço aberto dobra para baixo: o cotovelo fica abaixo da linha entre ombro e mão', () => {
-    for (const s of [1, -1]) { const j = doisOssos([0, 0], [s * 170, -40], 112, 106, s).junta, reta = (j[0] / (s * 170)) * -40; expect(j[1]).toBeGreaterThan(reta) }
-  })
-  it('um trecho do membro fica sobre ele', () => { const e = membro([0, 0], [120, 60], 90, 80), n = e.length - 1; trecho(e, 0, 1, n).forEach((p, i) => expect(dist(p, e[i])).toBeLessThan(0.01)) })
-})
-
-describe('mãos', () => {
-  // tabela de lateralidade: com a palma para quem olha, o polegar da mão esquerda fica no sentido anti-horário dos dedos
-  // (na tela) e o da direita, no horário. mao() aponta os dedos para +x; lado 1 põe o polegar para cima (-y).
-  it('o polegar nasce do lado que `lado` pede', () => {
-    const src = readFileSync('src/motion/elenco/traco.js', 'utf8'), corpo = src.slice(src.indexOf('export const mao'), src.indexOf('export const punho'))
-    expect(corpo).toContain('scale(1 ${lado})'); expect(corpo).toMatch(/M12 \$\{f\(-w \+ 12\)\}L27 \$\{f\(-w - 13\)\}/)
-  })
-  it('Tito: acena com a esquerda e segura a lata com a direita, por trás dela', () => {
-    const src = readFileSync('src/motion/elenco/limao.js', 'utf8').split('export function tito')[1]
-    expect(src).toMatch(/maoD = mao\(cena, \w+, \{ lado: 1,/)
-    const ordem = ['const palma', 'const lata', 'const dedos'].map((k) => src.indexOf(k))
-    expect(ordem[0]).toBeGreaterThan(0); expect(ordem).toEqual([...ordem].sort((a, b) => a - b))
+  it('o peso passa de um osso para o outro sem degrau', () => {
+    const m = preparar({ eixo: [[0, 0], [100, 0], [200, 0]], ossos: ['a', 'b'], juntas: [1], folga: [40] })
+    expect(pesos([m], 10, 5)).toEqual(['a', 'b', 0]); expect(pesos([m], 100, 5)[2]).toBeCloseTo(0.5); expect(pesos([m], 190, 5)).toEqual(['b', 'b', 0])
+    let antes = 0
+    for (let x = 60; x <= 140; x++) { const [, , w] = pesos([m], x, 0), v = x > 140 ? 1 : w; expect(v).toBeGreaterThanOrEqual(antes); expect(v - antes).toBeLessThan(0.03); antes = v }
+    expect(projetar(m, 50, 30)).toEqual({ dist: 30, onde: 50 })
   })
 })
 
@@ -84,32 +47,80 @@ describe('mola', () => {
   })
 })
 
+describe('esqueletos', () => {
+  const todos = [...BICHOS.map((n) => [n, desenho(n), esqueletos[n]()]), ...Object.keys(frutas).filter((k) => k !== 'massa').map((n) => { const f = frutas[n](); return [n, f.desenho, f.esq] })]
+  it('todo nome usado existe: peças, ossos, membros, recortes e cores', () => {
+    for (const [n, d, e] of todos) {
+      const pecas = new Set(d.pecas.map((p) => p[0])), ossos = Object.keys(e.ossos)
+      ossos.forEach((o, i) => { const pai = e.ossos[o][0]; if (pai) expect(ossos.indexOf(pai), `${n}: pai de ${o}`).toBeLessThan(i); expect(pai === null || ossos.includes(pai), `${n}: ${o}`).toBe(true) })
+      for (const [k, m] of Object.entries(e.membros ?? {})) { m.ossos.forEach((o) => expect(ossos, `${n}.${k}`).toContain(o)); expect(m.juntas).toHaveLength(m.ossos.length - 1); expect(m.folga).toHaveLength(m.juntas.length) }
+      for (const [p, v] of Object.entries(e.pele ?? {})) { expect(pecas, n).toContain(p); (Array.isArray(v) ? v : []).forEach((m) => expect(Object.keys(e.membros), `${n}.${p}`).toContain(m)); if (!Array.isArray(v)) expect(ossos, `${n}.${p}`).toContain(v) }
+      for (const [a, b] of Object.entries(e.recortes ?? {})) { expect(pecas, n).toContain(a); expect(pecas, n).toContain(b) }
+      for (const p of Object.keys(e.cores ?? {})) expect(pecas, n).toContain(p)
+      for (const [, cor] of d.pecas) expect(d.cores[cor], `${n}: cor ${cor}`).toMatch(/^#[0-9A-F]{6}$/i)
+      const q = e.quadro(1.3, 0.016, { ...parado, ac: 1 })
+      for (const o of Object.keys(q.pose)) expect(ossos, n).toContain(o)
+      for (const p of [...Object.keys(q.mods ?? {}), ...Object.keys(q.ondas ?? {})]) expect(pecas, `${n}: ${p}`).toContain(p)
+    }
+  })
+  it('as juntas ficam dentro do osso: os trechos de mistura não se atropelam', () => {
+    for (const [n, , e] of todos) for (const [k, m] of Object.entries(e.membros ?? {})) {
+      const p = preparar(m)
+      p.juntas.forEach((s, i) => { expect(s - p.folga[i], `${n}.${k}`).toBeGreaterThanOrEqual(i ? p.juntas[i - 1] + p.folga[i - 1] - 30 : -60) })
+    }
+  })
+})
+
 describe('personagens', () => {
   // DOM mínimo: basta para desenhar e ler os atributos
   class No {
-    constructor(tag) { this.tag = tag; this.at = {}; this.childNodes = []; this.classList = { contains: () => false } }
-    setAttribute(k, v) { if (/NaN|undefined|Infinity/.test(String(v))) throw new Error(`${this.tag} ${k}="${v}"`); this.at[k] = String(v) }
-    getAttribute(k) { return this.at[k] ?? null }
-    appendChild(n) { n.parentNode?.tira(n); this.childNodes.push(n); n.parentNode = this; return n }
-    append(...n) { n.forEach((x) => this.appendChild(x)) }
-    insertBefore(n, ref) { n.parentNode?.tira(n); this.childNodes.splice(this.childNodes.indexOf(ref), 0, n); n.parentNode = this; return n }
-    tira(n) { this.childNodes = this.childNodes.filter((x) => x !== n) }
-    get firstChild() { return this.childNodes[0] ?? null }
-    get lastElementChild() { return this.childNodes.at(-1) }
-    set innerHTML(m) { if (/NaN|undefined/.test(m)) throw new Error('markup: ' + m.slice(0, 120)) }
-    querySelector() { return new No('q') }
+    constructor(tag) { this.tag = tag; this.at = {}; this.childNodes = [] }
+    setAttribute(k, v) { if (/NaN|undefined|Infinity/.test(String(v))) throw new Error(`${this.tag} ${k}="${String(v).slice(0, 80)}"`); this.at[k] = String(v) }
+    appendChild(n) { this.childNodes.push(n); return n }
+    todos() { return [this, ...this.childNodes.flatMap((n) => n.todos())] }
   }
-  let ELENCO, PARES
-  beforeAll(async () => { globalThis.document = { createElementNS: (_, t) => new No(t) }; ({ ELENCO, PARES } = await import('../src/motion/elenco/index.js')) })
-  it('todo personagem do HTML existe no elenco', () => {
-    const html = readFileSync('src/sections/hero.html', 'utf8')
-    for (const [, n] of html.matchAll(/data-bicho="([a-z]+)"/g)) expect(ELENCO[n], n).toBeTypeOf('function')
-    expect(Object.values(PARES).flat().sort()).toEqual(Object.keys(ELENCO).sort())
+  let ELENCO, PARES, boneco
+  beforeAll(async () => { globalThis.document = { createElementNS: (_, t) => new No(t) }; ({ ELENCO, PARES } = await import('../src/motion/elenco/index.js')); ({ boneco } = await import('../src/motion/elenco/boneco.js')) })
+
+  it('todo personagem do HTML existe, e as seis ilustrações do André estão no site', () => {
+    const html = readFileSync('src/sections/hero.html', 'utf8'), nomes = [...html.matchAll(/data-bicho="([a-z]+)"/g)].map((m) => m[1])
+    nomes.forEach((n) => expect(ELENCO[n], n).toBeTypeOf('function'))
+    expect(Object.values(PARES).flat()).toEqual(nomes)
+    BICHOS.forEach((n) => expect(nomes).toContain(n))
+    for (const velho of ['sol', 'jupi', 'cacho', 'rover', 'olhudo']) expect(nomes).not.toContain(velho)
+  })
+  it('sem nenhum quadro (movimento reduzido), o desenho é o original', () => {
+    for (const n of BICHOS) {
+      const svg = new No('svg'); boneco(svg, desenho(n), esqueletos[n]())
+      const pintados = svg.todos().filter((x) => x.tag === 'path' && x.at.fill)
+      expect(pintados.map((x) => x.at.d)).toEqual(desenho(n).pecas.map((p) => p[2]))
+      expect(pintados.some((x) => x.at.transform)).toBe(false)
+    }
+  })
+  it('com os ângulos em zero, a pele não deforma nada', () => {
+    for (const n of BICHOS) {
+      const svg = new No('svg'), esq = esqueletos[n](), q = boneco(svg, desenho(n), { ...esq, quadro: () => ({ pose: {} }) }); q(0, 0.016, parado)
+      const pintados = svg.todos().filter((x) => x.tag === 'path' && x.at.fill)
+      desenho(n).pecas.forEach(([nome, , d], i) => { const a = lerCaminho(d).pts, b = lerCaminho(pintados[i].at.d).pts; a.forEach((v, k) => { if (Math.abs(v - b[k]) > 0.11) throw new Error(`${n}.${nome}`) }) })
+    }
   })
   it('desenham 40 s seguidos, com gesto e piscada, sem nenhum número inválido', () => {
     for (const [nome, montar] of Object.entries(ELENCO)) {
       const quadro = montar(new No('svg'))
       for (let t = 0; t < 40; t += 0.05) expect(() => quadro(t, 0.05, { olhar: [Math.sin(t), Math.cos(t)], ac: Math.max(0, Math.sin(t * 0.8)), pisca: () => Math.abs(Math.sin(t * 3)) }), nome).not.toThrow()
+    }
+  })
+  it('ninguém se desmancha: nenhum ponto anda mais que um palmo do desenho', () => {
+    for (const n of BICHOS) {
+      const svg = new No('svg'), q = boneco(svg, desenho(n), esqueletos[n]()), d = desenho(n)
+      for (let t = 0; t < 12; t += 0.35) {
+        q(t, 0.05, { olhar: [1, -1], ac: Math.max(0, Math.sin(t)), pisca: () => 1 })
+        const pintados = svg.todos().filter((x) => x.tag === 'path' && x.at.fill)
+        d.pecas.forEach(([nome, , orig], i) => {
+          const m = (pintados[i].at.transform ?? '').match(/-?[\d.e-]+/g)?.map(Number) ?? IGUAL, a = lerCaminho(orig).pts, b = lerCaminho(pintados[i].at.d).pts
+          for (let k = 0; k < a.length; k += 2) { const [x, y] = aplicar(m, b[k], b[k + 1]), dist = Math.hypot(x - a[k], y - a[k + 1]); if (dist > 330) throw new Error(`${n}.${nome} andou ${Math.round(dist)} em t=${t}`) }
+        })
+      }
     }
   })
 })

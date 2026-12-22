@@ -12,7 +12,7 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
 
 ## 2. Telas e rotas
 - As telas são: `inicio`, `sabores`, `missao`, `onde`.
-- Na tela `missao`, o Tito aparece como ilustração em imagem parada (public/img/tito.webp, fundo transparente, com contorno).
+- Na tela `missao`, o Tito aparece como ilustração parada em SVG (public/img/tito.svg, fundo transparente), gerada do mesmo desenho do hero.
 - A rota vem do hash: `""`, `"#"`, `"#/"` → `inicio`; `"#/sabores"` → `sabores`; barras extras e maiúsculas são aceitas (`"#/Sabores/"` → `sabores`). Hash desconhecido → `inicio`.
 - Trocar de tela passa pela transição do foguete (seção 3). Pedir a tela atual não faz nada.
 - Ao trocar, a nova tela abre no topo, o título da aba muda e o foco vai para o título da tela (acessibilidade).
@@ -48,18 +48,19 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
 - Sem WebGL, aparece a lata em 2D (o rótulo do sabor atual).
 
 ## 5. Personagens do hero
-- **Cada sabor tem o próprio par** (um painel por sabor na roda do hero, como a MANA):
-  - Limão (Limercúrio): **Zuzu**, alienígena de três olhos e moletom rabiscado, surfa numa rodela de limão em cima de uma onda de refri; **Tito**, o astronauta, flutua com uma boia na cintura, acena e toma a lata de canudinho.
-  - Laranja (Laranjúpiter): **Sol** dança de patins, de macacão branco boca de sino e óculos escuros, ao lado de um globo de espelhos; **Jupi**, Júpiter de testeira, bamboleia o próprio anel (a mancha vermelha é a boca) com duas luas de maraca.
-  - Uva (Uvano): **Cacho** canta ao microfone, de terno amarelo, com um black power de bagos de uva; **Lua**, crescente de touca e pijama listrado, cochila sentada num balanço.
-  - Guaraná (Guaranarte): **Rover**, cachorro robô de seis rodas com painel solar, corre pelo terreno; **Olhudo**, o guaraná que parece um olho, faz parada de break numa mão só, em cima de um papelão, com o rádio ao lado.
-- **Traço** (a linguagem da MANA, com personagens nossos): massas chapadas sem contorno fechado; uma linha fina quase preta, interrompida e um pouco fora da borda, acompanha só parte da forma; cabeça pequena, corpo e pernas enormes, joelho e cotovelo em arco; sapato em meia-lua; mão da largura do braço com quatro dedinhos curtos e polegar; corte reto entre as cores; rosto de poucos traços (olho redondo, nariz de uma linha, boca em faixa); rabiscos na roupa; brilho branco em "!".
-- **Anatomia:** número certo de braços e pernas; a perna entra no sapato; o que está atrás é desenhado antes; peças vizinhas têm cores diferentes ou a linha entre elas. O polegar segue a lateralidade: com a palma para a gente, aponta para o lado da cabeça.
-- **Quem segura a lata:** a palma fica atrás dela; na frente só aparecem as pontas dos dedos, de um lado, e o polegar, do outro.
-- O desenho é recalculado a cada quadro (não são peças giradas): braços e pernas dobram com cinemática inversa, a roupa acompanha o membro, e antenas, cabelo, orelhas e touca são molas que chegam atrasadas.
-- De tempos em tempos cada um faz um gesto maior (salto da prancha, gole, nota aguda, a Lua acorda, golpe de break).
-- Com o mouse, os olhos seguem o ponteiro; no toque, olham em volta sozinhos. As piscadas são fora de sincronia.
-- Só o painel visível anima, e tudo para quando o hero sai da tela. Com `prefers-reduced-motion`, cada personagem aparece numa pose pronta e parada.
+- O elenco é o que o André desenhou (seis ilustrações quadradas, guardadas em `tools/elenco/originais/`), passado para SVG: cada cor é uma peça, no contorno do original. **Nenhum personagem do elenco anterior aparece mais no site.**
+- **Quem fica em cada sabor** (um painel por sabor na roda do hero, como a MANA):
+  - Limão (Limercúrio): **Faísca**, o foguete, corre à esquerda; **Tito**, o astronauta, flutua à direita. Uma rodela de limão passa perto dele.
+  - Laranja (Laranjúpiter): **Pires**, o disco voador, paira à esquerda com a garra aberta; à direita, as laranjas que ele veio buscar.
+  - Uva (Uvano): **Lua**, sentada de pernas balançando, à esquerda; **Bambo**, o planeta que bamboleia o próprio anel, à direita, com um cacho de uva.
+  - Guaraná (Guaranarte): **Zuzu**, o alienígena de três olhos, dança à esquerda e chuta um guaraná; à direita, o ramo de guaraná.
+- As frutas são cenário (sem rosto), no mesmo traço: massas chapadas, ondas brancas, pintinhas e tracinhos.
+- **Cor:** as do original. Só muda a peça que sumiria no fundo do sabor: o vestido da Zuzu (vira creme com riscos laranja no fundo vermelho), as pernas da Lua (violeta-escuro no fundo lilás), a antena, a mão e os pingos do Pires (azul e creme no fundo laranja).
+- **Movimento de mangueira:** cada personagem tem um esqueleto, e as curvas dobram junto com ele. Braço, perna, antena e nariz entortam sem emenda e sem abrir buraco nas juntas; embaixo do que se mexe há sempre desenho.
+- Na pose parada (ângulos zero), o desenho é idêntico ao original.
+- De tempos em tempos cada um faz um gesto maior (Tito acena com força, Faísca acelera, Pires fecha a garra, Zuzu chuta, Lua pisca devagar, Bambo rebola).
+- Com o mouse, as pupilas seguem o ponteiro sem sair do olho; no toque, olham em volta sozinhas. As piscadas são fora de sincronia. O Tito tem os olhos fechados de riso: não pisca, mexe a língua.
+- Só o painel visível anima, e tudo para quando o hero sai da tela. Com `prefers-reduced-motion`, cada personagem aparece na pose do original, parado.
 - Cada metade é um quadro de 720 × 900 preso na borda de fora (altura até 80% da tela, largura até metade dela).
 
 ## 6. Início — depois do hero
