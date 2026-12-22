@@ -32,7 +32,7 @@ export function cacho(svg) {
     ;[[-1, 128], [1, 456]].forEach(([s, x], i) => { const e = membro([H[0] + s * 44, H[1] + 24], [x, 878 - PE], 126, 112, -s, 84); pernas[i].p(e); por(pernas[i].s, e.fim[0], e.fim[1], (anguloFim(e) - 90) * 0.4, s, 1) })
     tronco(esp); d(lado, linhaLisa(Array.from({ length: 11 }, (_, i) => aoLado(esp, 0.1 + i * 0.075, -LT(0.1 + i * 0.075) / 2 - 5 + i * 0.8))))
     const inc = (Math.atan2(H[1] - T[1], H[0] - T[0]) * 180) / Math.PI - 90; por(roupa, T[0], T[1] - 60, inc)
-    const eE = membro([T[0] - 62, T[1] + 12], [T[0] - 196 + bat * 8, T[1] - 46 - bat * 18 - ac * 70], 118, 106, 1, 66); bracoE(eE); punE(trecho(eE, 0.86, 1, 3)); por(maoE, ...eE.fim, anguloFim(eE))
+    const eE = membro([T[0] - 62, T[1] + 12], [T[0] - 204 + bat * 8, T[1] - 62 - bat * 18 - ac * 54], 116, 108, -1, 66); bracoE(eE); punE(trecho(eE, 0.86, 1, 3)); por(maoE, ...eE.fim, anguloFim(eE))
     const K = [T[0] + 2 - ac * 6, T[1] - 146], gc = -4 + v * 4 - ac * 9; por(cab, ...K, gc)
     const ca = cabM.passo(gc + bat * 3, dt); por(cabelo, K[0], K[1] - 8, ca, 1 + ac * 0.03); por(topete, 0, 0, (ca - gc) * 0.4); por(folhas, 0, 0, (ca - gc) * 0.8)
     const cg = Math.cos(rad(gc)), sg = Math.sin(rad(gc)), M = [K[0] + 96 * cg - (134 - ac * 6) * sg, K[1] + 96 * sg + (134 - ac * 6) * cg], gm = -32 + gc; por(mic, ...M, gm)

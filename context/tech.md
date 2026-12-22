@@ -14,9 +14,9 @@
 
 ## Personagens animados (rodada 13)
 - `src/motion/bichos.js` é o motor (relógio, olhar, piscadas, gesto); os desenhos ficam em `src/motion/elenco/`, um arquivo por sabor. Cada personagem é uma função que desenha num SVG de 720 × 900 e devolve `quadro(t, dt, { olhar, ac, pisca })`.
-- `traco.js` tem as ferramentas: `membro` (dois ossos + junta em arco), `curva` (espinha do tronco), `tubo` e `peca` (massa em volta da espinha, com `linhas` soltas opcionais), `risco` (a linha fina), `recorte` + `rabisco` (estampa), `mao`, `punho`, `sapato`, `olho`, `sorriso`, `reflexo`, `Mola`. Em `arte()`, `§l` é a linha de tinta e `§b` a branca.
+- `traco.js` tem as ferramentas: `membro` (dois ossos + junta em arco), `curva` (espinha do tronco), `tubo` e `peca` (massa em volta da espinha, com `linhas` soltas opcionais), `calca` (duas pernas numa forma só), `risco` (a linha fina), `recorte` + `rabisco` (estampa), `mao`, `punho`, `sapato`, `olho`, `sorriso`, `reflexo`, `Mola`. Em `arte()`, `§l` é a linha de tinta e `§b` a branca.
 - `mao(..., { lado })`: com a palma para a gente, mão esquerda do personagem = 1, direita = -1. Costas da mão: inverta.
-- Regras: desenhe de trás para a frente; a ponta do membro termina na origem do sapato ou da mão, que vêm por cima; duas massas da mesma cor pedem uma linha entre elas. Antes de entregar, veja mãos, pés e contatos ampliados em vários instantes e com `ac` = 1.
+- Regras: desenhe de trás para a frente; a ponta do membro termina na origem do sapato ou da mão, que vêm por cima; duas massas da mesma cor pedem uma linha entre elas; braço aberto dobra o cotovelo para baixo (`lado` 1 à direita, -1 à esquerda); a barra da calça cai por cima do sapato. Antes de entregar, veja mãos, pés e contatos ampliados em vários instantes e com `ac` = 1.
 - Posição por tamanho de tela: `--k` por personagem em `hero.css` (quanto ele sai pela borda).
 - Personagem novo: escreva a função, registre em `elenco/index.js` e ponha `<svg class="elenco" data-bicho="nome">` no painel do sabor em `hero.html`. `tests/elenco.test.js` roda 40 s de cada um procurando números inválidos.
 - `public/img/tito.webp` (tela Missão) é um print do Tito com fundo transparente; mudou o desenho, gere de novo.

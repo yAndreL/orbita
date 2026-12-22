@@ -135,6 +135,15 @@ export function peca(pai, cor, larg, { a, b, linhas = [] } = {}) {
     return q
   }
 }
+/**
+ * Calça numa forma só: duas pernas (espinhas da raiz à barra), cós em [esq, dir] e o cavalo. O vão sai liso, sem as
+ * emendas de duas pernas e um quadril sobrepostos.
+ */
+export function calca(esq, dir, larg, cos, cavalo) {
+  const [e1, d1] = bordas(esq, larg), [e2, d2] = bordas(dir, larg), n = e1.length
+  const abaixo = (b, c) => { let i = 3; while (i < n * 0.4 && b[i][1] < c[1] + 8) i++; return b.slice(i) }, vao = Math.round(n * 0.42)
+  return linhaLisa([cos[0], ...abaixo(e1, cos[0])]) + 'L' + linhaLisa([...[...d1.slice(vao)].reverse(), cavalo, ...e2.slice(vao)]).slice(1) + 'L' + linhaLisa([...abaixo(d2, cos[1]).reverse(), cos[1]]).slice(1) + 'Z'
+}
 /** Espinha curva (Bézier de um ponto) com n + 1 pontos iguais. */
 export const curva = (p, c, q, n = 20) => repartir(Array.from({ length: 41 }, (_, i) => { const t = i / 40, u = 1 - t; return [0, 1].map((k) => u * u * p[k] + 2 * u * t * c[k] + t * t * q[k]) }), n)
 

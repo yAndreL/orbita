@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll } from 'vitest'
-import { Mola, doisOssos, osso, membro, trecho, tubo, curva } from '../src/motion/elenco/traco.js'
+import { Mola, doisOssos, osso, membro, trecho, tubo, curva, calca } from '../src/motion/elenco/traco.js'
 import { readFileSync } from 'node:fs'
 
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1])
@@ -41,6 +41,16 @@ describe('massas e membros', () => {
     const reto = tubo(e, larg, { a: '|', b: '|' }), redondo = tubo(e, larg, { b: 'o' })
     for (const q of [reto, redondo]) { expect(q.endsWith('Z')).toBe(true); expect(numeros(q).every(Number.isFinite)).toBe(true) }
     expect(maxX(reto)).toBeCloseTo(200, 0); expect(maxX(redondo)).toBeGreaterThan(232)
+  })
+  it('calça: nada sobra acima do cós e o vão entre as pernas sai liso', () => {
+    const pe = (s, y) => trecho(membro([s * 42, 6], [s * 130, y], 118, 106, -s, 78), 0, 1, 26)
+    for (let y = 150; y <= 200; y += 10) {
+      const q = numeros(calca(pe(-1, y), pe(1, y), () => 110, [[-100, -40], [100, -40]], [0, 78])), ys = q.filter((_, i) => i % 2)
+      expect(Math.min(...ys), `y=${y}`).toBeGreaterThanOrEqual(-56)
+    }
+  })
+  it('braço aberto dobra para baixo: o cotovelo fica abaixo da linha entre ombro e mão', () => {
+    for (const s of [1, -1]) { const j = doisOssos([0, 0], [s * 170, -40], 112, 106, s).junta, reta = (j[0] / (s * 170)) * -40; expect(j[1]).toBeGreaterThan(reta) }
   })
   it('um trecho do membro fica sobre ele', () => { const e = membro([0, 0], [120, 60], 90, 80), n = e.length - 1; trecho(e, 0, 1, n).forEach((p, i) => expect(dist(p, e[i])).toBeLessThan(0.01)) })
 })
