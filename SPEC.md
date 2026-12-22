@@ -48,14 +48,15 @@ A tela Início segue a estrutura e o ritmo do site da MANA yerba mate (referênc
 - Sem WebGL, aparece a lata em 2D (o rótulo do sabor atual).
 
 ## 5. Personagens do hero
-- **Cada sabor tem o próprio par** (um painel por sabor na roda do hero, como a MANA). São figuras em ação, com roupa e objeto, em cor chapada com um contorno único de tinta (o mesmo desenho do letreiro da lata):
-  - Limão (Limercúrio): **Zuzu**, alienígena de três olhos, surfa numa rodela de limão; **Tito**, o astronauta, flutua com uma boia listrada na cintura, acena e toma a lata de canudinho.
-  - Laranja (Laranjúpiter): **Sol** dança de patins, de macacão branco boca de sino e óculos escuros, embaixo de um globo de espelhos; **Jupi**, Júpiter de testeira, bamboleia o próprio anel (a mancha vermelha é a boca) com duas luas de maraca.
-  - Uva (Uvano): **Cacho** canta ao microfone, de terno amarelo, com um black power de bagos de uva; **Lua**, crescente de touca listrada, cochila sentada num balanço.
-  - Guaraná (Guaranarte): **Rover**, cachorro robô de seis rodas com painel solar, corre pelo terreno; **Olhudo**, o guaraná aberto que parece um olho, faz parada de break numa mão só, em cima de um papelão, com o rádio ao lado.
-- Anatomia: cada figura tem o número certo de braços e pernas, sempre legíveis; a perna entra pelo cano do tênis e a mão pelo punho; o que está atrás é desenhado antes. Nada do corpo tem a mesma cor do objeto que o cobre sem contorno entre os dois.
-- As mãos são luvas redondas com polegar, sem dedos separados.
-- O desenho é recalculado a cada quadro (não são peças giradas): braços e pernas dobram com cinemática inversa, a roupa acompanha o membro, e antenas, cabelo, orelhas, touca e raios são molas que chegam atrasadas.
+- **Cada sabor tem o próprio par** (um painel por sabor na roda do hero, como a MANA):
+  - Limão (Limercúrio): **Zuzu**, alienígena de três olhos e moletom rabiscado, surfa numa rodela de limão em cima de uma onda de refri; **Tito**, o astronauta, flutua com uma boia na cintura, acena e toma a lata de canudinho.
+  - Laranja (Laranjúpiter): **Sol** dança de patins, de macacão branco boca de sino e óculos escuros, ao lado de um globo de espelhos; **Jupi**, Júpiter de testeira, bamboleia o próprio anel (a mancha vermelha é a boca) com duas luas de maraca.
+  - Uva (Uvano): **Cacho** canta ao microfone, de terno amarelo, com um black power de bagos de uva; **Lua**, crescente de touca e pijama listrado, cochila sentada num balanço.
+  - Guaraná (Guaranarte): **Rover**, cachorro robô de seis rodas com painel solar, corre pelo terreno; **Olhudo**, o guaraná que parece um olho, faz parada de break numa mão só, em cima de um papelão, com o rádio ao lado.
+- **Traço** (a linguagem da MANA, com personagens nossos): massas chapadas sem contorno fechado; uma linha fina quase preta, interrompida e um pouco fora da borda, acompanha só parte da forma; cabeça pequena, corpo e pernas enormes, joelho e cotovelo em arco; sapato em meia-lua; mão da largura do braço com quatro dedinhos curtos e polegar; corte reto entre as cores; rosto de poucos traços (olho redondo, nariz de uma linha, boca em faixa); rabiscos na roupa; brilho branco em "!".
+- **Anatomia:** número certo de braços e pernas; a perna entra no sapato; o que está atrás é desenhado antes; peças vizinhas têm cores diferentes ou a linha entre elas. O polegar segue a lateralidade: com a palma para a gente, aponta para o lado da cabeça.
+- **Quem segura a lata:** a palma fica atrás dela; na frente só aparecem as pontas dos dedos, de um lado, e o polegar, do outro.
+- O desenho é recalculado a cada quadro (não são peças giradas): braços e pernas dobram com cinemática inversa, a roupa acompanha o membro, e antenas, cabelo, orelhas e touca são molas que chegam atrasadas.
 - De tempos em tempos cada um faz um gesto maior (salto da prancha, gole, nota aguda, a Lua acorda, golpe de break).
 - Com o mouse, os olhos seguem o ponteiro; no toque, olham em volta sozinhos. As piscadas são fora de sincronia.
 - Só o painel visível anima, e tudo para quando o hero sai da tela. Com `prefers-reduced-motion`, cada personagem aparece numa pose pronta e parada.

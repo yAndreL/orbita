@@ -69,3 +69,10 @@ Cores fixas: tinta espacial #1E2459 (texto e formas escuras), creme lunar #FFF4D
 - **Reprovado:** o elenco da rodada 11, sem contorno. "O Tito tá com 4 pernas", "o alien tá com o tornozelo fora do tênis", "camadas que parecem estar erradas". A lata foi aprovada: não mexer.
 - O que mudou: contorno único de tinta (6 unidades em 720 × 900), uma cor por peça, poses mais simples de ler, objetos separados do corpo. Tito agora usa a boia na cintura; a Lua é o corpo inteiro; o Olhudo é a própria fruta.
 - Método: regras de desenho das skills de ilustração em SVG do MengTo (github.com/MengTo/Skills, `agent-skills/illustration`, MIT): construção de membro, contato, ordem das camadas e revisão com zoom em mãos, pés e contatos. Nenhum desenho de lá foi usado.
+
+## Rodada 13: elenco no traço da MANA (pedido do André)
+- A rodada 12 (contorno grosso em tudo) melhorou, mas o pedido foi seguir os traços artísticos da MANA. Correções pontuais dele: a mão do Tito fica atrás do refri e o polegar estava do lado errado.
+- O que define o traço, visto no site no ar: ver "Traço" na SPEC, seção 5. Cada sabor usa 4 ou 5 cores fortes.
+- Paletas: limão (coral, amarelo, marinho, rosa, branco, verdes); laranja (branco, coral, amarelo, azul-céu, marinho, rosa); uva (amarelo, pink, uva, azul-céu, branco); guaraná (carmim, marinho, amarelo, azul-céu, branco).
+- Mãos: agora têm dedinhos curtos, como as da MANA. Substitui a regra antiga de mão sem dedos.
+- Nada de personagem, pose ou cena da MANA: só a linguagem do traço.

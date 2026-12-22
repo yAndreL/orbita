@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll } from 'vitest'
-import { Mola, doisOssos, osso, membro, trecho, tubo, calca } from '../src/motion/elenco/traco.js'
+import { Mola, doisOssos, osso, membro, trecho, tubo, curva } from '../src/motion/elenco/traco.js'
 import { readFileSync } from 'node:fs'
 
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1])
@@ -21,13 +21,13 @@ describe('dois ossos', () => {
   })
 })
 
-describe('membros com contorno', () => {
-  const larg = () => 48
-  it('começa e termina no lugar certo: o tornozelo cai no cano do tênis, o pulso no punho', () => {
-    const e = membro([0, 0], [60, 150], 110, 100, 1, 40)
+describe('massas e membros', () => {
+  const larg = () => 80
+  it('começa e termina no lugar certo: o tornozelo cai no sapato, o pulso na mão', () => {
+    const e = membro([0, 0], [60, 150], 110, 100, 1, 60)
     expect(dist(e[0], [0, 0])).toBeLessThan(0.01); expect(dist(e.at(-1), [60, 150])).toBeLessThan(0.01); expect(dist(e.fim, e.at(-1))).toBeLessThan(0.01)
   })
-  it('nas dobras que os personagens usam, a junta não fecha mais que o raio pedido (senão a borda de dentro dá um nó)', () => {
+  it('nas dobras que os personagens usam, a junta não fecha mais que o raio pedido', () => {
     for (let x = 70; x <= 200; x += 10) {
       const e = osso([0, 0], [0, 110], [x, 110 - x * 0.4], 30)
       for (let i = 1; i < e.length - 1; i++) {
@@ -36,18 +36,27 @@ describe('membros com contorno', () => {
       }
     }
   })
-  it('o contorno pode começar aberto na raiz, mas a cor é sempre fechada', () => {
-    const e = membro([0, 0], [120, 60], 90, 80), t = tubo(e, larg, { e: 0.2, d: 0.2 }), r = tubo(e, larg, { reta: true })
-    for (const q of [t, r]) { expect(q.cheio.endsWith('Z')).toBe(true); expect(numeros(q.cheio).every(Number.isFinite)).toBe(true) }
-    expect(numeros(t.linha).length).toBeLessThan(numeros(t.cheio).length)
+  it('o tubo é fechado; ponta redonda passa do fim, corte reto não', () => {
+    const e = curva([0, 0], [100, 0], [200, 0]), maxX = (q) => Math.max(...numeros(q).filter((_, i) => i % 2 === 0))
+    const reto = tubo(e, larg, { a: '|', b: '|' }), redondo = tubo(e, larg, { b: 'o' })
+    for (const q of [reto, redondo]) { expect(q.endsWith('Z')).toBe(true); expect(numeros(q).every(Number.isFinite)).toBe(true) }
+    expect(maxX(reto)).toBeCloseTo(200, 0); expect(maxX(redondo)).toBeGreaterThan(232)
   })
   it('um trecho do membro fica sobre ele', () => { const e = membro([0, 0], [120, 60], 90, 80), n = e.length - 1; trecho(e, 0, 1, n).forEach((p, i) => expect(dist(p, e[i])).toBeLessThan(0.01)) })
-  it('calça: nada sobra acima do cós, mesmo com a perna dobrada para fora', () => {
-    const pe = (s, y) => trecho(membro([s * 32, 8], [s * 130, y], 112, 104, -s, 46), 0, 0.5, 14)
-    for (let y = 130; y <= 200; y += 10) {
-      const ys = numeros(calca(pe(-1, y), pe(1, y), () => 78, [[-69, -22], [69, -22]], [0, 48])).filter((_, i) => i % 2)
-      expect(Math.min(...ys), `y=${y}`).toBeGreaterThan(-40)
-    }
+})
+
+describe('mãos', () => {
+  // tabela de lateralidade: com a palma para quem olha, o polegar da mão esquerda fica no sentido anti-horário dos dedos
+  // (na tela) e o da direita, no horário. mao() aponta os dedos para +x; lado 1 põe o polegar para cima (-y).
+  it('o polegar nasce do lado que `lado` pede', () => {
+    const src = readFileSync('src/motion/elenco/traco.js', 'utf8'), corpo = src.slice(src.indexOf('export const mao'), src.indexOf('export const punho'))
+    expect(corpo).toContain('scale(1 ${lado})'); expect(corpo).toMatch(/M12 \$\{f\(-w \+ 12\)\}L27 \$\{f\(-w - 13\)\}/)
+  })
+  it('Tito: acena com a esquerda e segura a lata com a direita, por trás dela', () => {
+    const src = readFileSync('src/motion/elenco/limao.js', 'utf8').split('export function tito')[1]
+    expect(src).toMatch(/maoD = mao\(cena, \w+, \{ lado: 1,/)
+    const ordem = ['const palma', 'const lata', 'const dedos'].map((k) => src.indexOf(k))
+    expect(ordem[0]).toBeGreaterThan(0); expect(ordem).toEqual([...ordem].sort((a, b) => a - b))
   })
 })
 

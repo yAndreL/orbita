@@ -1,97 +1,83 @@
 /** Guaraná: Rover é um cachorro robô de seis rodas; Olhudo, o guaraná que parece um olho, dança break. */
-import { TINTA, f, lerp, mix, rad, onda, el, forma, traco, por, d, Mola, trecho, anguloFim, linhaLisa, brilho, novoId, olho, vol, arte, membro, peca, luva, tenis, CREME, ROSA, AMARELO } from './traco.js'
+import { TINTA, f, lerp, mix, rad, onda, el, forma, traco, por, d, Mola, trecho, anguloFim, linhaLisa, brilho, novoId, membro, LINHA, risco, peca, arte, reflexo, mao, sapato, olho, rabisco, BRANCO } from './traco.js'
 
-const VERDE = '#1FB8A3', VERDE2 = '#128272', AZUL = '#3E63E8', CHAO = '#B8352A', CHAO2 = '#8E2318', VERM = '#E3281C', VERM2 = '#B3170F'
+const CARMIM = '#C4182F', CARMIM2 = '#8E0F24', MARINHO = '#2A3583', CEU = '#8CC4FA', AZUL = '#5E9BEA', AMARELO = '#FFD84F', ROSA = '#FFA9C6', KRAFT = '#E9B57C', KRAFT2 = '#C98C4F', VERDE = '#2E8B4A'
 
 export function rover(svg) {
-  const sat = arte(svg, `<g transform="rotate(-12)"><path d="M-52 0H52" stroke="${TINTA}" stroke-width="9"/><rect §c x="-118" y="-25" width="70" height="50" rx="5" fill="${AZUL}"/><rect §c x="48" y="-25" width="70" height="50" rx="5" fill="${AZUL}"/><path d="M-94 -22V22M-71 -22V22M-115 0H-51M72 -22V22M95 -22V22M51 0H115" stroke="${CREME}" stroke-width="4"/><rect §c x="-27" y="-30" width="54" height="60" rx="11" fill="${CREME}"/><circle §c r="11" fill="${ROSA}"/><path d="M0 -30V-50" stroke="${TINTA}" stroke-width="7"/><circle §c cy="-56" r="9" fill="${AMARELO}"/></g>`)
-  const est = arte(svg, `<path §c fill="${CREME}" d="${brilho(520, 214, 26)}"/><path §c fill="${AMARELO}" d="${brilho(70, 336, 20)}"/>`)
-  const chao = vol(svg, CHAO), pedras = [0, 1, 2, 3].map((i) => arte(svg, `<path §c fill="${CHAO2}" d="M-30 14C-30 -10 -14 -22 4 -20C24 -18 32 -4 32 14Z"/>`))
-  const cena = el('g', { transform: 'translate(0 64.5) scale(.92)' }, svg), RODAS = [118, 262, 406], R = 50
-  const roda = (pai, longe) => { const g = el('g', {}, pai), gira = el('g', {}, g); let dentes = ''; for (let i = 0; i < 10; i++) dentes += `<rect §c x="-10" y="${-R - 6}" width="20" height="16" rx="4" fill="${longe ? '#141942' : '#37408F'}" transform="rotate(${i * 36})"/>`; arte(gira, `${dentes}<circle §c r="${R}" fill="${longe ? '#141942' : '#37408F'}"/>${longe ? '' : `<circle §c r="27" fill="${CREME}"/><path d="M0 -18V18M-15.6 -9L15.6 9M-15.6 9L15.6 -9" stroke="${VERDE}" stroke-width="7" stroke-linecap="round"/><circle §c r="8" fill="${ROSA}"/>`}`); return { g, gira } }
-  const longe = RODAS.map(() => ({ e: traco(cena, TINTA, 19), r: roda(cena, true) }))
-  const rabo = [traco(cena, TINTA, 19), traco(cena, VERDE, 8)], bolinha = arte(cena, `<circle §c r="17" fill="${AMARELO}"/><circle cx="-5" cy="-5" r="4" fill="#fff"/>`)
-  const pescoco = peca(cena, VERDE, () => 76, { barra: false }), aneis = traco(cena, TINTA, 4.5)
-  const corpo = el('g', {}, cena), id = novoId('rover'), CASCO = 'M-168 -66C-196 -66 -206 -44 -206 0C-206 44 -196 64 -168 64H158C190 64 204 44 204 6C204 -40 190 -66 158 -66Z'
-  arte(corpo, `<path §c fill="${TINTA}" d="M-128 -66V-92M46 -66V-92"/><path §c fill="${AZUL}" d="M-176 -122H86L104 -84H-190Z"/><path d="M-116 -119L-122 -87M-50 -119L-50 -87M18 -119L26 -87M-182 -103H94" stroke="${CREME}" stroke-width="4.5"/>
-    <clipPath id="${id}"><path d="${CASCO}"/></clipPath><path fill="${CREME}" d="${CASCO}"/><g clip-path="url(#${id})"><rect x="-210" y="26" width="420" height="50" fill="${TINTA}" opacity=".13"/><rect §c x="-138" y="-80" width="38" height="160" fill="${VERDE}"/><rect §c x="70" y="-80" width="38" height="160" fill="${VERDE}"/><path d="M-186 -34C-184 -44 -178 -50 -168 -50" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/></g><path §c fill="none" d="${CASCO}"/>
-    <rect §c x="-74" y="-34" width="116" height="52" rx="14" fill="${TINTA}"/><path d="M-58 -8H-38L-28 -24L-14 8L-4 -8H26" fill="none" stroke="${AMARELO}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="142" cy="-6" r="6" fill="${TINTA}"/><circle cx="168" cy="-6" r="6" fill="${TINTA}"/>`)
-  const perto = RODAS.map(() => ({ e: traco(cena, TINTA, 26), v: traco(cena, VERDE, 14), r: roda(cena, false) }))
-  const orelhaL = el('g', {}, cena)
+  const sat = arte(svg, `<g transform="rotate(-12)"><path §l d="M-56 0H56"/><path fill="${AZUL}" d="M-138 -30H-58V30H-138ZM58 -30H138V30H58Z"/><path §b d="M-112 -30V30M-85 -30V30M-138 0H-58M85 -30V30M112 -30V30M58 0H138"/><rect x="-33" y="-37" width="66" height="74" rx="18" fill="${BRANCO}"/><circle r="15" fill="${CARMIM}"/><path §l d="M0 -37V-62"/><circle cy="-68" r="10" fill="${AMARELO}"/><path §l stroke-dasharray="40 10 90" d="M40 -24V34C38 42 32 44 24 44"/></g>`)
+  const est = arte(svg, `<path fill="${BRANCO}" d="${brilho(520, 196, 30)}"/><path fill="${BRANCO}" d="${brilho(64, 330, 20)}"/>`)
+  const chao = forma(svg, CARMIM), beira = risco(svg, TINTA, '170 18 50 15 260 20 90 16'), pedras = [0, 1, 2, 3].map(() => arte(svg, `<path fill="${CARMIM2}" d="M-34 14C-34 -12 -16 -26 4 -24C28 -22 36 -6 36 14Z"/><path fill="none" stroke="${ROSA}" stroke-width="${LINHA}" stroke-linecap="round" d="M-20 -4C-16 -13 -8 -17 0 -17"/>`))
+  const cena = el('g', { transform: 'translate(-8 104.8) scale(.87)' }, svg), RODAS = [120, 272, 424], R = 60
+  const roda = (longe) => { const g = el('g', {}, cena), gira = el('g', {}, g); arte(gira, `<circle r="${R}" fill="${longe ? TINTA : MARINHO}"/>${longe ? '' : `<circle r="${R - 7}" fill="none" stroke="${CEU}" stroke-width="${LINHA}" stroke-dasharray="16 14"/><circle r="27" fill="${AMARELO}"/><circle r="8" fill="${TINTA}"/><path §l d="M0 -13V-22M11 7L19 12M-11 7L-19 12"/>`}`); return { g, gira } }
+  const longe = RODAS.map(() => ({ e: traco(cena, TINTA, 15), r: roda(true) }))
+  const rabo = traco(cena, BRANCO, 20), raboL = risco(cena, TINTA, '30 9 60'), bola = arte(cena, `<circle r="17" fill="${CARMIM}"/>`)
+  const orelhaL = arte(cena, `<path fill="${AZUL}" d="M10 -10C-26 -46 -104 -44 -132 -6C-146 28 -112 56 -78 44C-42 32 -10 24 10 10Z"/>`)
+  const pescoco = peca(cena, CEU, (u) => lerp(116, 96, u)), gomo = risco(cena, MARINHO, '')
+  const corpo = el('g', {}, cena), id = novoId('rover'), CASCO = 'M-142 -88C-196 -88 -222 -54 -222 -4C-222 50 -196 80 -146 80H146C200 80 224 46 222 -4C220 -58 192 -88 142 -88Z'
+  arte(corpo, `<path §l d="M-120 -88V-112M58 -88V-112"/><path fill="${AZUL}" d="M-176 -150H96L118 -106H-194Z"/><path §b d="M-108 -150L-116 -106M-40 -150V-106M28 -150L38 -106M-186 -128H108"/><path §l stroke-dasharray="120 14 200" d="M104 -154L128 -104"/>
+    <clipPath id="${id}"><path d="${CASCO}"/></clipPath><path fill="${BRANCO}" d="${CASCO}"/><g clip-path="url(#${id})"><rect x="-150" y="-100" width="46" height="200" fill="${CARMIM}"/><rect x="84" y="-100" width="46" height="200" fill="${CARMIM}"/></g><path §l stroke-dasharray="150 16 40 13 260 16 80" d="M-229 -10C-229 58 -200 88 -146 88H140C200 88 230 54 230 6"/>${reflexo(-186, -44, 24, 0.85)}
+    <rect x="-78" y="-46" width="136" height="68" rx="19" fill="${MARINHO}"/><path d="M-58 -12H-34L-22 -32L-6 10L6 -12H40" fill="none" stroke="${AMARELO}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>${rabisco.astro(166, -30, 12, CARMIM)}${rabisco.mola(-10, 54, 0.8, AZUL, 0)}${rabisco.ponto(168, 20, 6, AZUL)}`)
+  const perto = RODAS.map(() => ({ e: traco(cena, CEU, 24), r: roda(false) }))
   const cab = el('g', {}, cena)
-  arte(orelhaL, `<path §c fill="${VERDE2}" d="M10 -8C-20 -34 -76 -34 -104 -8C-118 14 -98 40 -70 36C-40 32 -12 26 10 8Z"/>`)
-  const queixo = arte(cab, `<path §c fill="#E9DCC0" d="M24 40C32 82 104 96 128 62C134 52 134 40 128 30Z"/>`), lingua = arte(cab, `<path §c fill="${ROSA}" d="M-18 -4C-22 30 -20 58 0 60C20 58 22 30 18 -4Z"/><path §l d="M0 6V34"/>`)
-  arte(cab, `<path §c fill="${CREME}" d="M-84 2C-84 -58 -44 -88 6 -88C44 -88 70 -70 84 -44C112 -40 150 -36 162 -10C172 16 160 42 128 48C100 53 70 50 44 58C0 74 -84 74 -84 2Z"/><path d="M-62 -26C-54 -48 -38 -62 -18 -68" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path §l d="M150 40C120 40 92 34 66 20"/><circle cx="96" cy="6" r="4.5" fill="${TINTA}"/><circle cx="112" cy="12" r="4.5" fill="${TINTA}"/><circle cx="112" cy="-4" r="4.5" fill="${TINTA}"/><ellipse §c cx="150" cy="-26" rx="26" ry="19" fill="${TINTA}"/><path d="M138 -34Q146 -40 156 -36" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
-    <path d="M-84 -30C-50 -44 -20 -44 10 -34" fill="none" stroke="${TINTA}" stroke-width="22"/><path d="M-80 -31C-50 -43 -20 -43 10 -34" fill="none" stroke="${VERDE}" stroke-width="10"/><circle §c cx="72" cy="-40" r="31" fill="${VERDE}"/><circle §c cx="18" cy="-32" r="42" fill="${VERDE}"/>`)
-  const o2 = olho(cab, { r: 20, ry: 21, pele: VERDE2, contorno: 5, meia: 0.08 }), o1 = olho(cab, { r: 29, ry: 30, pele: VERDE2, contorno: 5, meia: 0.08 })
-  const orelha = arte(cab, `<path §c fill="${VERDE}" d="M14 -16C-22 -44 -88 -42 -118 -10C-134 16 -110 46 -78 42C-44 38 -10 30 14 10Z"/><path §l d="M-24 -6C-46 -14 -68 -14 -88 -4"/>`)
-  const poeira = [0, 1, 2, 3].map(() => arte(svg, `<circle §c r="15" fill="#FFB3A3"/>`))
+  const queixo = arte(cab, `<path fill="${BRANCO}" d="M10 44C26 96 116 112 152 70C160 58 158 44 150 32Z"/><path §l stroke-dasharray="60 10 90" d="M44 96C84 112 132 104 156 76"/>`), lingua = arte(cab, `<path fill="${CARMIM}" d="M-21 -6C-26 36 -24 72 1 74C26 72 28 36 21 -6Z"/><path fill="none" stroke="${CARMIM2}" stroke-width="${LINHA}" stroke-linecap="round" d="M1 8V44"/>`)
+  arte(cab, `<path fill="${BRANCO}" d="M-104 6C-106 -64 -56 -104 8 -104C54 -104 86 -84 102 -52C140 -50 186 -44 200 -12C210 20 194 50 156 56C122 62 88 58 56 68C0 88 -102 90 -104 6Z"/><path §l stroke-dasharray="130 14 34 12 200" d="M-112 -6C-112 60 -60 88 0 84C40 80 70 68 110 66"/><path §l d="M182 48C146 50 112 42 82 24"/><path §l d="M74 32C70 26 72 18 80 16"/><circle cx="122" cy="8" r="4.5" fill="${TINTA}"/><circle cx="142" cy="16" r="4.5" fill="${TINTA}"/><circle cx="140" cy="-4" r="4.5" fill="${TINTA}"/><path fill="${TINTA}" d="M154 -46C158 -66 206 -68 218 -44C224 -22 200 -10 184 -14C166 -16 152 -28 154 -46Z"/><path d="M172 -48C180 -54 190 -54 198 -50" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path d="M-102 -30C-66 -50 -30 -52 6 -42" fill="none" stroke="${CARMIM}" stroke-width="19"/><circle cx="86" cy="-46" r="38" fill="${CARMIM}"/><circle cx="20" cy="-36" r="51" fill="${CARMIM}"/>`)
+  const o2 = olho(cab, { r: 26 }), o1 = olho(cab, { r: 37 }); arte(cab, `<path §b stroke-dasharray="26 9 40" d="M-22 -60C-14 -72 -2 -80 12 -82"/>`)
+  const orelha = arte(cab, `<path fill="${CEU}" d="M18 -20C-24 -56 -112 -54 -148 -10C-166 26 -132 64 -92 54C-52 44 -10 34 18 14Z"/><path fill="none" stroke="${MARINHO}" stroke-width="${LINHA}" stroke-linecap="round" d="M-22 -12C-52 -24 -84 -24 -112 -8"/><path §l stroke-dasharray="80 12 24 10 120" d="M-156 -8C-172 30 -138 72 -92 62"/>`)
+  const poeira = [0, 1, 2, 3].map(() => arte(svg, `<circle r="17" fill="${ROSA}"/>`))
   const mo = new Mola(0, 40, 4), ml = new Mola(0, 50, 5), mc = new Mola(0, 40, 6)
 
   return (t, dt, { olhar, ac, pisca }) => {
     const x0 = t * 150, alt = (x) => 806 + Math.sin((x + x0) / 118) * 10 + Math.sin((x + x0) / 47) * 4
-    por(sat, 168 + onda(t, 7) * 10, 176 + onda(t, 4.4) * 8, onda(t, 6) * 5); por(est, 0, onda(t, 3.2) * 7)
+    por(sat, 176 + onda(t, 7) * 10, 168 + onda(t, 4.4) * 8, onda(t, 6) * 5); por(est, 0, onda(t, 3.2) * 7)
     const pts = []; for (let x = -420; x <= 440; x += 20) pts.push([x, alt(x)])
-    pts.push([500, alt(440) + 22], [560, alt(440) + 74], [610, 960], [690, 1300], [720, 2400], [-420, 2400]); d(chao, linhaLisa(pts) + 'Z')
-    pedras.forEach((p, i) => { const x = 520 - ((x0 + i * 173) % 700); por(p, x, 852 + i % 2 * 24 + (x > 430 ? (x - 430) * 0.7 : 0), 0, i % 2 ? 0.7 : 0.95) })
-    const y = RODAS.map((x) => alt(x) - R - 5), sobe = ac * 20, cy = (y[0] + y[2]) / 2 - 172 - sobe, incl = Math.atan2(y[2] - y[0], RODAS[2] - RODAS[0]) * 57.3 - ac * 7 + onda(t, 0.9) * 0.8, C = [252, cy]
-    const co = Math.cos(rad(incl)), si = Math.sin(rad(incl)), no = (x, yy) => [C[0] + x * co - yy * si, C[1] + x * si + yy * co]
+    const fim = [[500, alt(440) + 22], [560, alt(440) + 74], [610, 960], [690, 1300], [720, 2400]]; d(chao, linhaLisa([...pts, ...fim, [-420, 2400]]) + 'Z'); d(beira, linhaLisa([...pts.slice(18), ...fim.slice(0, 3)].map(([x, y]) => [x + 3, y - 7])))
+    pedras.forEach((p, i) => { const x = 520 - ((x0 + i * 173) % 700); por(p, x, 858 + (i % 2) * 24 + (x > 430 ? (x - 430) * 0.7 : 0), 0, i % 2 ? 0.7 : 0.95) })
+    const y = RODAS.map((x) => alt(x) - R + 1), cy = (y[0] + y[2]) / 2 - 178 - ac * 20, incl = Math.atan2(y[2] - y[0], RODAS[2] - RODAS[0]) * 57.3 - ac * 7 + onda(t, 0.9) * 0.8, C = [262, cy], co = Math.cos(rad(incl)), si = Math.sin(rad(incl)), no = (x, yy) => [C[0] + x * co - yy * si, C[1] + x * si + yy * co]
     por(corpo, ...C, incl)
     RODAS.forEach((x, i) => {
-      const yy = y[i] - (i === 2 ? ac * 34 : i === 1 ? ac * 8 : 0), k = no(x - 252, 46), c = `M${f(k[0])} ${f(k[1])}L${f(x)} ${f(yy)}`; d(perto[i].e, c); d(perto[i].v, c); por(perto[i].r.g, x, yy); por(perto[i].r.gira, 0, 0, (x0 / R) * 57.3 % 360)
-      const xl = x + 44, yl = alt(xl) - R - 16 - (i === 2 ? ac * 30 : 0), kl = no(x - 230, 40); d(longe[i].e, `M${f(kl[0])} ${f(kl[1])}L${f(xl)} ${f(yl)}`); por(longe[i].r.g, xl, yl); por(longe[i].r.gira, 0, 0, (x0 / R) * 57.3 % 360)
+      const yy = y[i] - (i === 2 ? ac * 34 : i === 1 ? ac * 8 : 0), k = no(x - 262, 58); d(perto[i].e, `M${f(k[0])} ${f(k[1])}L${f(x)} ${f(yy)}`); por(perto[i].r.g, x, yy); por(perto[i].r.gira, 0, 0, ((x0 / R) * 57.3) % 360)
+      const xl = x + 48, yl = alt(xl) - R - 14 - (i === 2 ? ac * 30 : 0), kl = no(x - 240, 40); d(longe[i].e, `M${f(kl[0])} ${f(kl[1])}L${f(xl)} ${f(yl)}`); por(longe[i].r.g, xl, yl)
     })
-    const rb = no(-196, -34), ab = onda(t, 0.42) * 16, pr = [rb[0] - 14 + ab * 0.5, rb[1] - 96 - Math.abs(ab) * 0.4], cr = `M${f(rb[0])} ${f(rb[1])}Q${f(rb[0] - 34)} ${f(rb[1] - 40)} ${f(pr[0])} ${f(pr[1])}`; d(rabo[0], cr); d(rabo[1], cr); por(bolinha, ...pr)
-    const g = mc.passo(onda(t, 1.8) * 3 - ac * 9, dt), pe = no(160, -20), K = [pe[0] + 28, pe[1] - 178 + onda(t, 0.9) * 4 - ac * 6], esp = Array.from({ length: 9 }, (_, i) => mix(pe, [K[0] - 24, K[1] + 40], i / 8)); pescoco(esp)
-    d(aneis, [2, 3.6, 5.2].map((k) => { const p = mix(esp[0], esp[8], k / 8); return `M${f(p[0] - 36)} ${f(p[1] - 6)}Q${f(p[0] + 2)} ${f(p[1] + 12)} ${f(p[0] + 37)} ${f(p[1] - 2)}` }).join(''))
-    por(cab, ...K, g)
-    const vento = mo.passo(12 + onda(t, 0.7) * 9 + ac * 22, dt); por(orelha, -34, -56, vento); por(orelhaL, K[0] + 2, K[1] - 66, vento * 1.2 + 10)
-    por(queixo, 0, 0, 4 + onda(t, 0.45) * 3 + ac * 6); por(lingua, 84, 56, ml.passo(26 + onda(t, 0.5) * 12, dt), 1, 0.92 + ac * 0.3)
-    o1.ver(18, -32, olhar, pisca(0)); o2.ver(72, -40, olhar, pisca(0))
-    poeira.forEach((p, i) => { const q = (t * 1.1 + i / 4) % 1; por(p, 62 - q * 120, alt(60) - 14 - q * 46 - i * 5, 0, 0.35 + q * 0.95); p.setAttribute('opacity', q < 0.92 ? 1 : 0) })
+    const rb = no(-206, -44), ab = onda(t, 0.42) * 16, pr = [rb[0] - 6 + ab * 0.5, rb[1] - 108 - Math.abs(ab) * 0.4], cr = `M${f(rb[0])} ${f(rb[1])}Q${f(rb[0] - 36)} ${f(rb[1] - 44)} ${f(pr[0])} ${f(pr[1])}`; d(rabo, cr); d(raboL, `M${f(rb[0] - 24)} ${f(rb[1] - 26)}Q${f(rb[0] - 42)} ${f(rb[1] - 60)} ${f(pr[0] - 17)} ${f(pr[1] + 6)}`); por(bola, ...pr)
+    const g = mc.passo(onda(t, 1.8) * 3 - ac * 9, dt), pe = no(150, -10), K = [pe[0] + 28, pe[1] - 206 + onda(t, 0.9) * 4 - ac * 6], esp = Array.from({ length: 9 }, (_, i) => mix(pe, [K[0] - 22, K[1] + 40], i / 8)); pescoco(esp)
+    d(gomo, [3, 4.6, 6.2].map((k) => { const p = mix(esp[0], esp[8], k / 8); return `M${f(p[0] - 48)} ${f(p[1] - 6)}Q${f(p[0] + 2)} ${f(p[1] + 14)} ${f(p[0] + 49)} ${f(p[1] - 2)}` }).join(''))
+    por(cab, ...K, g); const vento = mo.passo(12 + onda(t, 0.7) * 9 + ac * 22, dt); por(orelha, -44, -62, vento); por(orelhaL, K[0] + 2, K[1] - 82, vento * 1.2 + 14)
+    por(queixo, 0, 0, 3 + onda(t, 0.45) * 3 + ac * 6); por(lingua, 112, 66, ml.passo(20 + onda(t, 0.5) * 12, dt), 1, 0.92 + ac * 0.3)
+    const pi = pisca(0); o1.ver(20, -36, olhar, pi); o2.ver(86, -46, olhar, pi)
+    poeira.forEach((p, i) => { const q = (t * 1.1 + i / 4) % 1; por(p, 58 - q * 120, alt(60) - 14 - q * 46 - i * 5, 0, 0.35 + q * 0.95); p.setAttribute('opacity', q < 0.92 ? 1 : 0) })
   }
 }
 
 export function olhudo(svg) {
-  const est = arte(svg, `<path §c fill="${CREME}" d="${brilho(214, 330, 26)}"/><path §c fill="${AMARELO}" d="${brilho(206, 700, 24)}"/><circle §c cx="210" cy="430" r="10" fill="${VERDE}"/>`)
-  arte(svg, `<path §c fill="#C98F4E" d="M146 866V884H772V866Z"/><path §c fill="#E8B878" d="M206 788H708L772 868H146Z"/><path d="M300 788L262 868M560 788L596 868" stroke="#C98F4E" stroke-width="6"/><path fill="${TINTA}" opacity=".18" d="M300 838C300 822 380 814 440 814C510 814 570 824 570 838C570 852 500 858 436 858C370 858 300 854 300 838Z"/>`)
-  const notas = [0, 1].map((i) => arte(svg, `<path d="M0 0V-46M34 -8V-54" stroke="${TINTA}" stroke-width="7" stroke-linecap="round"/><path d="M0 -46L34 -54V-40L0 -32Z" fill="${TINTA}"/><ellipse cx="-9" cy="2" rx="13" ry="10" fill="${TINTA}"/><ellipse cx="25" cy="-6" rx="13" ry="10" fill="${TINTA}"/>`))
-  const som = arte(svg, `<path d="M-58 -58C-58 -92 58 -92 58 -58" fill="none" stroke="${TINTA}" stroke-width="20"/><path d="M-58 -58C-58 -92 58 -92 58 -58" fill="none" stroke="${CREME}" stroke-width="8"/><rect §c x="-92" y="-60" width="184" height="116" rx="16" fill="${VERDE}"/><rect §c x="-72" y="-46" width="144" height="22" rx="7" fill="${TINTA}"/><path d="M-60 -35H6" stroke="${AMARELO}" stroke-width="6" stroke-linecap="round"/><circle cx="34" cy="-35" r="5.5" fill="${ROSA}"/><circle cx="54" cy="-35" r="5.5" fill="${CREME}"/><rect §c x="-15" y="-10" width="30" height="42" rx="6" fill="${CREME}"/>`)
-  const falantes = [-52, 52].map((x) => arte(som, `<circle §c r="31" fill="${ROSA}"/><circle §c r="13" fill="${AMARELO}"/>`)); por(som, 632, 756)
+  const est = arte(svg, `<path fill="${BRANCO}" d="${brilho(196, 336, 30)}"/><path fill="${BRANCO}" d="${brilho(684, 520, 24)}"/>`)
+  arte(svg, `<path fill="${KRAFT2}" d="M128 862V884H790V862Z"/><path fill="${KRAFT}" d="M200 782H716L790 866H128Z"/><path d="M296 782L250 866M566 782L606 866" stroke="${KRAFT2}" stroke-width="5"/><path §l stroke-dasharray="190 17 50 14 260" d="M124 892H720"/><path fill="none" stroke="${KRAFT2}" stroke-width="${LINHA}" stroke-linecap="round" d="M632 846L648 822M642 850L660 824M668 822V848M660 830L668 820L677 830"/>`)
+  const notas = [0, 1].map(() => arte(svg, `<path d="M0 0V-52M40 -8V-60" stroke="${TINTA}" stroke-width="5" stroke-linecap="round"/><path d="M0 -52L40 -60V-46L0 -38Z" fill="${TINTA}"/><ellipse cx="-11" cy="2" rx="14" ry="10" transform="rotate(-14)" fill="${TINTA}"/><ellipse cx="29" cy="-4" rx="14" ry="10" transform="rotate(-14 29 -4)" fill="${TINTA}"/>`))
+  const som = arte(svg, `<path d="M-66 -62C-66 -104 66 -104 66 -62" fill="none" stroke="${MARINHO}" stroke-width="13"/><rect x="-106" y="-66" width="212" height="132" rx="24" fill="${AMARELO}"/><rect x="-82" y="-50" width="164" height="25" rx="9" fill="${MARINHO}"/><path §b d="M-68 -37H4"/><circle cx="38" cy="-37" r="6" fill="${CARMIM}"/><circle cx="60" cy="-37" r="6" fill="${BRANCO}"/><path §l stroke-dasharray="120 14 30 12 200" d="M-112 -30V50C-110 66 -98 74 -84 74H60"/><rect x="-15" y="-10" width="30" height="50" rx="8" fill="${BRANCO}"/><path §l d="M-7 8H7M-7 18H7"/>`)
+  const falas = [-60, 60].map(() => arte(som, `<circle r="35" fill="${MARINHO}"/><circle r="24" fill="none" stroke="${CEU}" stroke-width="${LINHA}" stroke-dasharray="14 9"/><circle r="11" fill="${CARMIM}"/>`))
   const cena = el('g', {}, svg)
-  const larg = (u) => lerp(74, 62, u), VERMC = '#F2503C'
-  const perna = () => ({ s: peca(cena, AMARELO, () => 50, { barra: false }), pe: tenis(cena, { cor: ROSA, faixa: AMARELO }), c: peca(cena, AZUL, larg), v: traco(cena, CREME, 8) })
-  const pernas = [perna(), perna()]
-  const bracoL = peca(cena, VERMC, (u) => lerp(52, 44, u), { barra: false }), maoL = luva(cena, CREME, { punho: VERDE, lado: -1 }), bracoA = peca(cena, VERMC, (u) => lerp(56, 48, u), { barra: false }), maoA = arte(cena, `<path §c fill="${CREME}" d="M-40 22C-62 26 -78 8 -62 -4C-54 -10 -46 -8 -40 -6C-32 -24 -18 -32 2 -32C34 -32 60 -14 60 6C60 18 52 22 42 22Z"/><path §l d="M-40 -6C-34 -2 -30 4 -30 10"/><rect §c x="-27" y="-50" width="54" height="24" rx="10" fill="${VERDE}"/>`)
-  const corpo = el('g', {}, cena), id = novoId('guarana'), R = 148
-  arte(corpo, `<path d="M4 -142C0 -168 6 -184 18 -196" fill="none" stroke="${TINTA}" stroke-width="21" stroke-linecap="round"/><path d="M4 -142C0 -168 6 -184 18 -196" fill="none" stroke="#7A5230" stroke-width="10" stroke-linecap="round"/><path §c fill="#4C9A2E" d="M6 -166C-14 -204 -62 -206 -92 -186C-74 -156 -34 -146 6 -166Z"/><path §l d="M-10 -172C-30 -182 -48 -184 -66 -182"/>
-    <clipPath id="${id}"><circle r="${R}"/></clipPath><circle r="${R}" fill="${VERM}"/><g clip-path="url(#${id})"><path fill="${VERM2}" d="M-120 -110C-170 40 -60 170 90 130L60 200H-200V-110Z" opacity=".75"/><path d="M121 -58C128 -44 131 -30 131 -14" fill="none" stroke="#FF9C8C" stroke-width="15" stroke-linecap="round"/></g><circle §c r="${R}" fill="none"/>
-    <path §c fill="${CREME}" d="M-122 -14C-84 -92 84 -92 122 -14C84 62 -84 62 -122 -14Z"/><ellipse cx="-100" cy="54" rx="20" ry="13" fill="${ROSA}"/><ellipse cx="100" cy="54" rx="20" ry="13" fill="${ROSA}"/>`)
-  const ido = novoId('iris'), AMEN = 'M-122 -14C-84 -92 84 -92 122 -14C84 62 -84 62 -122 -14Z'
-  arte(corpo, `<clipPath id="${ido}"><path d="${AMEN}"/></clipPath>`)
-  const dentro = el('g', { 'clip-path': `url(#${ido})` }, corpo), semente = arte(dentro, `<circle r="50" fill="${TINTA}"/><circle r="50" fill="none" stroke="#5A3A2A" stroke-width="7"/><circle cx="16" cy="-18" r="13" fill="#fff"/><circle cx="-16" cy="16" r="7" fill="#fff"/>`), palp = forma(dentro, VERM2), risca = traco(dentro, TINTA, 7)
-  arte(corpo, `<path §c fill="none" d="${AMEN}"/><path d="M-84 -66L-100 -88M-34 -84L-40 -110M34 -84L40 -110M84 -66L100 -88" stroke="${TINTA}" stroke-width="9" stroke-linecap="round"/>`)
-  const boca = arte(corpo, `<path §c fill="${TINTA}" d="M-46 0C-20 10 20 10 46 0C42 34 22 44 0 44C-22 44 -42 34 -46 0Z"/><path fill="#fff" d="M-39 6C-18 13 18 13 39 6L35 19C14 25 -14 25 -35 19Z"/>`)
-  const giraM = new Mola(0, 40, 6), pM = [new Mola(0, 40, 5), new Mola(0, 40, 5)]
+  const LP = (u) => lerp(126, 92, u)
+  const pernas = [0, 1].map((i) => ({ m: peca(cena, AMARELO, () => 74, { a: '|' }), s: sapato(cena, BRANCO, { larg: 94, brilha: false }), p: peca(cena, MARINHO, LP, { linhas: [{ lado: i ? 1 : -1, de: 0.12, ate: 0.95, dentro: -5, desvio: 11, vaos: '140 13 30 12 200' }] }), f: traco(cena, CEU, 9) }))
+  const bracoL = peca(cena, CARMIM, (u) => lerp(78, 64, u), { linhas: [{ lado: -1, de: 0.2, ate: 0.94, dentro: -5, desvio: 9, vaos: '70 11 22 9 120' }] }), maoL = mao(cena, CARMIM, { lado: 1, larg: 64 }), munL = peca(cena, AMARELO, () => 70, { a: '|' })
+  const bracoA = peca(cena, CARMIM, (u) => lerp(86, 72, u), { linhas: [{ lado: -1, de: 0.3, ate: 0.92, dentro: -5, desvio: 9, vaos: '70 11 22 9 120' }] }), maoA = arte(cena, `<g stroke="${CARMIM}" stroke-linecap="round"><path d="M-14 14L-30 -4" stroke-width="20"/><path d="M34 -4L70 2M36 12L84 14M30 27H74" stroke-width="13"/></g><path fill="${CARMIM}" d="M-36 -30H36C40 -8 56 4 56 18C56 28 48 34 38 34H-34C-46 34 -46 22 -42 10Z"/><path §l stroke-dasharray="7 7" d="M50 2C56 12 56 22 50 32"/><path §l d="M-26 38H46"/>`), munA = arte(cena, `<path fill="${AMARELO}" d="M-40 -46H40V-24H-40Z"/>`)
+  const corpo = el('g', {}, cena), R = 164, id = novoId('guarana'), AMEN = 'M-138 -12C-96 -100 96 -100 138 -12C96 72 -96 72 -138 -12Z', ido = novoId('iris')
+  arte(corpo, `<path d="M4 -156C0 -184 8 -204 24 -216" fill="none" stroke="#7A4B28" stroke-width="13" stroke-linecap="round"/><path fill="${VERDE}" d="M6 -184C-20 -232 -84 -234 -122 -206C-98 -168 -44 -158 6 -184Z"/><path §b d="M-14 -190C-40 -202 -66 -206 -92 -204M-44 -201L-52 -217M-58 -204L-52 -188"/>
+    <clipPath id="${id}"><circle r="${R}"/></clipPath><circle r="${R}" fill="${CARMIM}"/><g clip-path="url(#${id})">${rabisco.astro(96, 92, 13, ROSA)}${rabisco.raio(-4, 140, 0.8, CARMIM2, 0)}${rabisco.astro(-110, -92, 12, ROSA)}</g><path §l stroke-dasharray="180 16 40 13 240" d="M-172 -22C-176 70 -116 156 -22 170"/>${reflexo(-128, 58, -26, 0.9)}<path fill="${BRANCO}" d="${AMEN}"/><clipPath id="${ido}"><path d="${AMEN}"/></clipPath>`)
+  const dentro = el('g', { 'clip-path': `url(#${ido})` }, corpo), semente = arte(dentro, `<circle r="57" fill="${MARINHO}"/><circle r="34" fill="${TINTA}"/><path §b stroke-dasharray="9 8" d="M-46 0A46 46 0 0 1 46 0A46 46 0 0 1 -46 0"/><circle cx="17" cy="-19" r="13" fill="#fff"/><circle cx="-17" cy="15" r="6" fill="#fff"/>`), palp = forma(dentro, CARMIM2)
+  arte(corpo, `<path §l stroke-width="5" d="M-94 -78L-112 -100M-38 -98L-44 -124M38 -98L44 -124M94 -78L112 -100"/><path §l stroke-dasharray="150 14 30 12 200" d="M-132 8C-90 82 90 82 134 6"/>`)
+  const boca = arte(corpo, `<path fill="${CARMIM2}" d="M-52 0C-20 14 22 14 54 0C50 38 26 50 1 50C-26 50 -48 38 -52 0Z"/><path fill="#fff" d="M-46 4C-18 16 20 16 48 4L43 19C16 27 -16 27 -41 19Z"/>`)
+  const gM = new Mola(0, 40, 6), pM = [new Mola(0, 40, 5), new Mola(0, 40, 5)]
 
   return (t, dt, { olhar, ac, pisca }) => {
-    const bat = onda(t, 1.3), v = giraM.passo(bat, dt)
-    por(est, 0, onda(t, 3.4) * 7); falantes.forEach((g, i) => por(g, i ? 52 : -52, 12, 0, 1 + 0.07 * Math.max(0, onda(t, 0.65)))); por(som, 632, 758 - Math.max(0, onda(t, 0.65)) * 4)
-    notas.forEach((n, i) => { const q = (t * 0.3 + i / 2) % 1; por(n, 640 + onda(t, 2.2, i * 2) * 22, 640 - q * 170, onda(t, 2, i) * 12, 0.5 + 0.45 * Math.sin(q * Math.PI)); n.setAttribute('opacity', f(Math.min(1, Math.sin(q * Math.PI) * 3))) })
-    // parada: o peso fica na mão do chão e o corpo oscila por cima dela
-    const mao = [408, 820], C = [436 + v * 12, 506 - Math.abs(v) * 5 - ac * 6], g = 140 + v * 6 + ac * 12, gi = v * 4
-    const co = Math.cos(rad(gi)), si = Math.sin(rad(gi)), no = (x, y) => [C[0] + x * co - y * si, C[1] + x * si + y * co]
-    por(corpo, ...C, g)
-    const eA = membro(no(-14, 92), [mao[0], mao[1] - 40], 96, 92, 1, 70); bracoA(eA); por(maoA, ...mao)
-    const oL = no(-112, 30), eL = membro(oL, [oL[0] - 104 - ac * 10, oL[1] + 60 + bat * 16 - ac * 90], 76, 72, 1, 44); bracoL(eL); por(maoL, ...eL.fim, anguloFim(eL))
-    // pernas no ar: uma dobra, a outra chuta
-    const alvos = [[C[0] - 160 + pM[0].passo(bat * 26, dt) - ac * 40, C[1] - 306 + bat * 10 - ac * 34], [C[0] + 152 + pM[1].passo(-bat * 22, dt) + ac * 14, C[1] - 296 - bat * 16 - ac * 46]], raiz = [no(-58, -98), no(58, -98)]
-    pernas.forEach((p, i) => {
-      const e = membro(raiz[i], alvos[i], 116, 112, i ? 1 : -1, 60), a = anguloFim(e) + 90, s = i ? 1 : -1
-      p.s(trecho(e, 0.76, 1, 6)); por(p.pe, e.fim[0], e.fim[1], a + 180 + (i ? -8 : 8), -s, 1); p.c(trecho(e, 0, 0.84, 20)); d(p.v, linhaLisa(trecho(e, 0.2, 0.8, 9).map((q, k, l) => q)))
-    })
-    const ab = Math.max(0, pisca(0)) * (1 - ac * 0.15), y0 = lerp(48, -64, ab), ol = [-olhar[0], -olhar[1]]; por(semente, ol[0] * 40, -14 + ol[1] * 20)
-    d(palp, `M-130 -100H130V${f(y0)}Q0 ${f(y0 + 22)} -130 ${f(y0)}Z`); d(risca, `M-130 ${f(y0)}Q0 ${f(y0 + 22)} 130 ${f(y0)}`)
-    por(boca, 0, 72, 0, 0.9 + ac * 0.12, 0.85 + ac * 0.3)
+    const bat = onda(t, 1.3), v = gM.passo(bat, dt), bx = Math.max(0, onda(t, 0.65))
+    por(est, 0, onda(t, 3.4) * 7); por(som, 620, 762 - bx * 4); falas.forEach((g, i) => por(g, i ? 60 : -60, 16, 0, 1 + 0.07 * bx))
+    notas.forEach((n, i) => { const q = (t * 0.3 + i / 2) % 1; por(n, 646 + onda(t, 2.2, i * 2) * 20, 640 - q * 180, onda(t, 2, i) * 12, 0.5 + 0.45 * Math.sin(q * Math.PI)); n.setAttribute('opacity', f(Math.min(1, Math.sin(q * Math.PI) * 3))) })
+    const M = [396, 812], C = [426 + v * 12, 498 - Math.abs(v) * 5 - ac * 6], g = 142 + v * 6 + ac * 12, gi = rad(v * 4), no = (x, y) => [C[0] + x * Math.cos(gi) - y * Math.sin(gi), C[1] + x * Math.sin(gi) + y * Math.cos(gi)]; por(corpo, ...C, g)
+    const eA = membro(no(-18, 104), [M[0], M[1] - 34], 98, 94, 1, 74); bracoA(eA); por(maoA, ...M); por(munA, ...M)
+    const oL = no(-118, 34), eL = membro(oL, [oL[0] - 112 - ac * 8, oL[1] + 66 + bat * 16 - ac * 96], 84, 78, 1, 50); bracoL(eL); munL(trecho(eL, 0.84, 1, 3)); por(maoL, ...eL.fim, anguloFim(eL))
+    const alvos = [[C[0] - 150 + pM[0].passo(bat * 24, dt) - ac * 34, C[1] - 314 + bat * 10 - ac * 26], [C[0] + 160 + pM[1].passo(-bat * 20, dt) + ac * 12, C[1] - 300 - bat * 16 - ac * 36]], raiz = [no(-66, -96), no(66, -96)]
+    pernas.forEach((p, i) => { const e = membro(raiz[i], alvos[i], 126, 118, i ? 1 : -1, 80), s = i ? 1 : -1; p.m(trecho(e, 0.78, 1, 5)); por(p.s, e.fim[0], e.fim[1], anguloFim(e) + 90 + 180 + (i ? -8 : 8), -s, 1); p.p(trecho(e, 0, 0.86, 22)); d(p.f, linhaLisa(trecho(e, 0.24, 0.84, 10))) })
+    const ab = Math.max(0, pisca(0)) * (1 - ac * 0.15), y0 = lerp(66, -58, ab); por(semente, -olhar[0] * 42, -14 - olhar[1] * 20); d(palp, `M-146 -120H146V${f(y0)}Q0 ${f(y0 + 24)} -146 ${f(y0)}Z`)
+    por(boca, 0, 84, 0, 0.9 + ac * 0.12, 0.85 + ac * 0.3)
   }
 }

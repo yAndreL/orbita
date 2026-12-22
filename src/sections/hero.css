@@ -72,15 +72,17 @@
   .hero__metade--esq .elenco { left: calc(var(--l) * var(--k) * -1); bottom: 9%; }
   .hero__metade--dir .elenco { right: calc(var(--l) * var(--k) * -1); top: 13%; }
   .elenco[data-bicho="zuzu"] { --k: .244; }
-  .elenco[data-bicho="rover"] { --k: .372; }
+  .elenco[data-bicho="rover"] { --k: .39; }
   .elenco[data-bicho="tito"] { --k: .233; }
-  .elenco[data-bicho="lua"] { --k: .244; }
+  .elenco[data-bicho="lua"] { --k: .32; }
   .elenco[data-bicho="olhudo"] { --k: .233; }
+  .elenco[data-bicho="jupi"] { --k: .24; }
 }
 /* janela quase quadrada (tablet deitado, painel ao lado de outra coisa): sobra largura, eles entram mais na tela */
 @media (min-aspect-ratio: 3/4) and (max-aspect-ratio: 1/1) {
   .hero__painel .elenco { --k: .08; }
   .hero__painel .elenco[data-bicho="rover"] { --k: .2; }
+  .hero__painel .elenco[data-bicho="tito"] { --k: .17; }
 }
 @media (max-width: 760px) {
   .hero__pilula { min-width: 8.5em; font-size: 1rem; }
